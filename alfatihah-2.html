@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bedah Kata — Al-Fatihah 1:2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Nunito',sans-serif; background:#f6f3ea; color:#20302a; min-height:100vh; padding:20px 16px 40px; }
+  .wrap { max-width:520px; margin:0 auto; }
+  header { text-align:center; margin-bottom:18px; }
+  header .kicker { font-size:12px; letter-spacing:2px; font-weight:800; color:#2e7d5b; text-transform:uppercase; }
+  header h1 { font-size:24px; font-weight:800; margin-top:4px; }
+  header p { font-size:13px; color:#6b7a72; margin-top:4px; }
+  .card { background:#ffffff; border-radius:20px; padding:22px 18px; box-shadow:0 4px 18px rgba(32,48,42,.08); margin-bottom:16px; }
+  .ayah { direction:rtl; text-align:center; font-family:'Amiri Quran','Amiri',serif; font-size:34px; line-height:2.1; }
+  .ayah .w { cursor:pointer; padding:2px 6px; border-radius:10px; transition:background .2s,color .2s; }
+  .ayah .w:hover { background:#e8f3ec; }
+  .ayah .w.active { background:#2e7d5b; color:#fff; animation:pop .25s ease; }
+  @keyframes pop { 0%{transform:scale(1);} 40%{transform:scale(1.18);} 100%{transform:scale(1);} }
+  .ayah .w { display:inline-block; }
+  .hint { text-align:center; font-size:12.5px; color:#8a978f; margin-top:10px; }
+  .playrow { text-align:center; margin-top:14px; }
+  .playbtn { border:none; background:#2e7d5b; color:#fff; font-family:'Nunito',sans-serif; font-weight:800; font-size:14px; padding:10px 22px; border-radius:999px; cursor:pointer; box-shadow:0 3px 10px rgba(46,125,91,.35); }
+  .playbtn.playing { background:#b3543f; }
+  .detail .fadein { animation:fadeUp .3s ease; }
+  @keyframes fadeUp { from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+  .speakbtn { border:none; background:#eef4f0; color:#20503c; font-family:'Nunito',sans-serif; font-weight:800; font-size:13.5px; padding:8px 18px; border-radius:999px; cursor:pointer; margin-top:12px; }
+  .detail { text-align:center; }
+  .detail .big { font-family:'Amiri Quran','Amiri',serif; font-size:44px; direction:rtl; color:#20503c; line-height:1.6; }
+  .detail .translit { font-size:15px; font-style:italic; color:#2e7d5b; font-weight:700; margin-top:2px; }
+  .detail .meaning { font-size:20px; font-weight:800; margin-top:6px; }
+  .detail .note { font-size:13.5px; color:#5c6f66; margin-top:8px; line-height:1.55; }
+  .nav { display:flex; justify-content:space-between; align-items:center; margin-top:16px; }
+  .nav button { border:none; background:#eef4f0; color:#20503c; font-family:'Nunito',sans-serif; font-weight:800; font-size:13.5px; padding:9px 16px; border-radius:999px; cursor:pointer; }
+  .nav button:disabled { opacity:.35; cursor:default; }
+  .nav .pos { font-size:12.5px; color:#8a978f; font-weight:700; }
+  .terjemah { font-size:15.5px; line-height:1.65; text-align:center; }
+  .terjemah .lbl { display:block; font-size:11.5px; letter-spacing:1.5px; font-weight:800; color:#2e7d5b; text-transform:uppercase; margin-bottom:8px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .grid .g { background:#fbfaf6; border:1.5px solid #e7e2d2; border-radius:14px; padding:12px 10px; text-align:center; cursor:pointer; }
+  .grid .g.active { border-color:#2e7d5b; background:#eef6f1; }
+  .grid .g .a { font-family:'Amiri Quran','Amiri',serif; font-size:24px; direction:rtl; color:#20503c; }
+  .grid .g .t { font-size:11.5px; font-style:italic; color:#2e7d5b; font-weight:700; }
+  .grid .g .m { font-size:13.5px; font-weight:800; margin-top:2px; }
+  footer { text-align:center; font-size:11.5px; color:#9aa79f; line-height:1.6; margin-top:6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Bedah Kata</div>
+    <h1>Surah Al-Fatihah · Ayat 2</h1>
+    <p>Pahami arti setiap kata, satu per satu.</p>
+  </header>
+
+  <div class="card">
+    <div class="ayah" id="ayah"></div>
+    <div class="hint">Ketuk kata pada ayat untuk mendengar &amp; melihat artinya</div>
+    <div class="playrow"><button class="playbtn" id="ayahBtn">▶ Putar Ayat</button></div>
+  </div>
+
+  <div class="card detail">
+    <div id="dInner">
+      <div class="big" id="dWord"></div>
+      <div class="translit" id="dTranslit"></div>
+      <div class="meaning" id="dMeaning"></div>
+      <div class="note" id="dNote"></div>
+    </div>
+    <button class="speakbtn" id="speakBtn">🔊 Dengar Kata Ini</button>
+    <div class="nav">
+      <button id="prevBtn">← Sebelumnya</button>
+      <span class="pos" id="posLbl"></span>
+      <button id="nextBtn">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="terjemah"><span class="lbl">Terjemahan Ayat (Kemenag RI)</span>“Segala puji bagi Allah, Tuhan seluruh alam.”</div>
+  </div>
+
+  <div class="card">
+    <div class="terjemah" style="text-align:left;"><span class="lbl">Makna Mendalam</span>
+    Ayat ini adalah pembuka Al-Qur'an, dan isinya pernyataan besar: <b>semua pujian yang sempurna hanya milik Allah</b>. Kata <i>al-ḥamdu</i> memakai “al-” yang berarti keseluruhan — bukan sebagian pujian, melainkan segala puji, karena segala nikmat dan kebaikan pada akhirnya bersumber dari-Nya, baik lewat perantara manusia maupun tidak.
+    <br><br>
+    Allah lalu memperkenalkan diri-Nya sebagai <b>Rabb al-'ālamīn</b> — Pemelihara seluruh alam. Kata <i>Rabb</i> dalam tafsir berarti yang menciptakan, memiliki, mengatur, dan mendidik makhluk-Nya tahap demi tahap sampai sempurna, seperti pemelihara yang tidak pernah lepas tangan. <i>Al-'ālamīn</i> mencakup semua alam: manusia, jin, malaikat, hewan, dan seluruh ciptaan.
+    <br><br>
+    Karena itu ayat ini dibaca setiap rakaat salat: sebelum meminta apa pun, seorang hamba diajak mengakui dulu siapa yang ia hadapi — Pemberi segala nikmat yang memelihara seluruh alam, termasuk dirinya.
+    <br><br>
+    <i>Pelajaran (refleksi): bersyukur bukan sekadar ucapan, tapi kesadaran bahwa tidak ada satu pun kebaikan dalam hidup kita yang berdiri sendiri tanpa pemeliharaan-Nya.</i>
+    <br><br>
+    <span style="font-size:12px;color:#8a978f;">Diringkas dari Tafsir Kemenag RI dan Tafsir Ibnu Katsir, surah Al-Fatihah ayat 2.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <footer>Teks Arab &amp; terjemahan ayat: quran.com (terjemahan Kemenag RI).<br>Arti per kata diselaraskan dengan terjemahan resmi tersebut.<br>Audio kata: quran.com · Audio ayat: Mishary Alafasy (Islamic Network).</footer>
+</div>
+
+<script>
+const WORDS = [
+  { a:"ٱلْحَمْدُ", t:"al-ḥamdu", m:"Segala puji", n:"Pujian yang disertai cinta dan syukur — bukan sekadar memuji, tapi mengakui semua kebaikan berasal dari-Nya.", au:"https://audio.qurancdn.com/wbw/001_002_001.mp3" },
+  { a:"لِلَّهِ", t:"lillāhi", m:"bagi Allah", n:"Huruf lām di awal berarti kepemilikan: segala puji itu milik Allah, hanya untuk-Nya.", au:"https://audio.qurancdn.com/wbw/001_002_002.mp3" },
+  { a:"رَبِّ", t:"rabbi", m:"Tuhan (Pemelihara)", n:"Rabb bukan hanya pencipta — Dia yang memiliki, memelihara, mendidik, dan menopang seluruh makhluk-Nya.", au:"https://audio.qurancdn.com/wbw/001_002_003.mp3" },
+  { a:"ٱلْعَـٰلَمِينَ", t:"al-'ālamīn", m:"seluruh alam", n:"Bentuk jamak: semua alam dan semua makhluk di dalamnya — manusia, jin, malaikat, dan seluruh ciptaan.", au:"https://audio.qurancdn.com/wbw/001_002_004.mp3" }
+];
+const AYAH_AUDIO = "https://cdn.islamic.network/quran/audio/128/ar.alafasy/2.mp3";
+let actx = null;
+function pop(){
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type='sine'; o.frequency.setValueAtTime(620, actx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(880, actx.currentTime+0.08);
+    g.gain.setValueAtTime(0.12, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime+0.12);
+    o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime+0.13);
+  }catch(e){}
+}
+const wordAudio = new Audio();
+function playWord(i){ wordAudio.src = WORDS[i].au; wordAudio.play().catch(()=>{}); }
+const ayahAudio = new Audio(); ayahAudio.src = AYAH_AUDIO;
+const ayahBtn = document.getElementById('ayahBtn');
+ayahBtn.onclick = ()=>{
+  if(ayahAudio.paused){ ayahAudio.play().catch(()=>{}); ayahBtn.textContent='⏸ Berhenti'; ayahBtn.classList.add('playing'); }
+  else { ayahAudio.pause(); ayahAudio.currentTime=0; ayahBtn.textContent='▶ Putar Ayat'; ayahBtn.classList.remove('playing'); }
+};
+ayahAudio.onended = ()=>{ ayahBtn.textContent='▶ Putar Ayat'; ayahBtn.classList.remove('playing'); };
+document.getElementById('speakBtn').onclick = ()=>{ pop(); playWord(cur); };
+let cur = 0;
+const ayahEl = document.getElementById('ayah');
+const gridEl = document.getElementById('grid');
+WORDS.forEach((w,i)=>{
+  const s=document.createElement('span'); s.className='w'; s.textContent=w.a;
+  s.onclick=()=>select(i); ayahEl.appendChild(s);
+  const g=document.createElement('div'); g.className='g';
+  g.innerHTML='<div class="a">'+w.a+'</div><div class="t">'+w.t+'</div><div class="m">'+w.m+'</div>';
+  g.onclick=()=>select(i); gridEl.appendChild(g);
+});
+function select(i, silent){
+  cur=i; const w=WORDS[i];
+  if(!silent){ pop(); playWord(i); }
+  const inner=document.getElementById('dInner');
+  inner.classList.remove('fadein'); void inner.offsetWidth; inner.classList.add('fadein');
+  document.getElementById('dWord').textContent=w.a;
+  document.getElementById('dTranslit').textContent=w.t;
+  document.getElementById('dMeaning').textContent=w.m;
+  document.getElementById('dNote').textContent=w.n;
+  document.getElementById('posLbl').textContent='Kata '+(i+1)+' dari '+WORDS.length;
+  document.getElementById('prevBtn').disabled = i===0;
+  document.getElementById('nextBtn').disabled = i===WORDS.length-1;
+  document.querySelectorAll('.ayah .w').forEach((el,j)=>el.classList.toggle('active', j===i));
+  document.querySelectorAll('.grid .g').forEach((el,j)=>el.classList.toggle('active', j===i));
+}
+document.getElementById('prevBtn').onclick=()=>{ if(cur>0) select(cur-1); };
+document.getElementById('nextBtn').onclick=()=>{ if(cur<WORDS.length-1) select(cur+1); };
+select(0, true);
+</script>
+</body>
+</html>
