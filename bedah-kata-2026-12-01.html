@@ -15,7 +15,7 @@
   header h1 { font-size:25px; font-weight:800; margin-top:6px; line-height:1.35; }
   header p { font-size:14px; color:#7d7466; margin-top:6px; line-height:1.65; }
   .card { background:#ffffff; border-radius:24px; padding:26px 20px; box-shadow:0 2px 16px rgba(59,54,45,.055); margin-bottom:20px; }
-  .ayah { direction:rtl; text-align:center; font-family:'Amiri Quran','Amiri',serif; font-size:34px; line-height:2.35; }
+  .ayah { direction:rtl; text-align:center; font-family:'Amiri Quran','Amiri',serif; font-size:34px; line-height:2.35; position:relative; }
   .ayah .w { cursor:pointer; padding:3px 7px; border-radius:10px; transition:background .25s,color .25s; display:inline-block; }
   .ayah .w:hover { background:#e7efe7; }
   .ayah .w.active { background:#4a7a63; color:#fff; animation:pop .3s ease; }
@@ -144,9 +144,11 @@
   .ayah .w.isyarat { animation:denyut 1.8s ease-in-out infinite; }
   @keyframes denyutStory { 0%,100% { box-shadow:0 0 0 0 rgba(253,244,200,0); background:rgba(255,246,200,.10); } 50% { box-shadow:0 0 0 7px rgba(253,244,200,.22); background:rgba(255,246,200,.32); } }
   .spanel .ayah .w.isyarat { animation:denyutStory 1.8s ease-in-out infinite; }
-  /* — Sorotan karaoke: kata yang sedang dibaca qari menyala lembut mengikuti murottal — */
-  .ayah .w.menyala { background:rgba(74,122,99,.30); color:#2f4a3c; box-shadow:0 0 0 4px rgba(74,122,99,.16), 0 0 16px rgba(74,122,99,.38); transition:background .12s ease, box-shadow .12s ease, color .12s ease; }
-  .spanel .ayah .w.menyala { background:rgba(255,246,200,.40); color:#fffbe8; box-shadow:0 0 0 5px rgba(253,244,200,.20), 0 0 18px rgba(253,244,200,.45); }
+  /* — Sorotan karaoke: titik cahaya melompat dari kata ke kata mengikuti murottal;
+       huruf kata aktif berpendar (text-shadow), TANPA kotak latar (koreksi Ray) — */
+  .ayah .w.menyala { background:transparent; box-shadow:none; color:#2f4a3c; text-shadow:0 0 6px rgba(158,190,140,.95), 0 0 15px rgba(122,166,132,.60), 0 0 28px rgba(122,166,132,.35); transition:text-shadow .15s ease, color .15s ease; }
+  .spanel .ayah .w.menyala { background:transparent; box-shadow:none; color:#fffbe8; text-shadow:0 0 6px rgba(255,246,200,.95), 0 0 16px rgba(255,238,170,.65), 0 0 30px rgba(255,238,170,.40); }
+  .sorot-titik { position:absolute; left:0; top:0; width:9px; height:9px; border-radius:50%; background:radial-gradient(circle, #fff8dc 0%, rgba(255,236,170,.95) 38%, rgba(243,197,92,.55) 65%, rgba(243,197,92,0) 80%); box-shadow:0 0 10px 3px rgba(243,197,92,.45), 0 0 24px 9px rgba(243,197,92,.22); opacity:0; pointer-events:none; z-index:3; transition:transform .35s cubic-bezier(.3,1.5,.45,1), opacity .3s ease; will-change:transform,opacity; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation:none !important; transition:none !important; }
   }
@@ -391,17 +393,65 @@ AYAH_DATA.forEach((a,ai)=>{
   document.getElementById('nextBtn-'+i).onclick=()=>{ if(cur[ai]<a.words.length-1) select(ai,cur[ai]+1); };
   select(ai,0,true);
 });
-// ===== Sorotan karaoke — kata yang sedang dibaca qari menyala lembut =====
+// ===== Sorotan karaoke — titik cahaya melompat dari kata ke kata =====
 // Waktu per kata RESMI dari API quran.com v4 (recitation 7, Mishary Alafasy),
 // segmen pasangan berkas audio ayat AYAH_DATA; terverifikasi 1 Des 2026:
 // jumlah segmen tiap ayat persis = jumlah kata AYAH_DATA (1, 2, 3, 3, 3).
 // Format kompak per ayat: [mulai1,selesai1, mulai2,selesai2, ...] dalam ms.
+// Bentuk (koreksi Ray 1 Des 2026): TANPA kotak latar — huruf kata aktif
+// berpendar (text-shadow) dan SATU titik cahaya melayang tepat di atas kata
+// aktif, melompat ke kata berikut tiap pergantian segmen; mesin waktunya
+// (rAF + SEGMEN) tidak berubah, hanya presentasinya.
 const SEGMEN = [[120,4598],[30,1340,1350,4260],[30,1570,1580,2100,2110,5390],[30,570,580,2650,2660,5710],[30,1910,1920,2930,2940,5990]];
 const sorot = { ai:-1, wi:-1, raf:0 };
+const titikMap = new Map();
+function titikUntuk(wadah){
+  let t = titikMap.get(wadah);
+  if(!t){
+    t = document.createElement('span'); t.className = 'sorot-titik';
+    wadah.appendChild(t); titikMap.set(wadah, t);
+  }
+  return t;
+}
+function sembunyikanTitik(){
+  titikMap.forEach(t=>{ t.style.opacity = '0'; t.dataset.nyala = ''; });
+}
 function bersihSorotan(){
   document.querySelectorAll('.w.menyala').forEach(el=>el.classList.remove('menyala'));
+  sembunyikanTitik();
   sorot.ai=-1; sorot.wi=-1;
 }
+function gerakkanTitik(kata, lompat){
+  const wadah = kata.parentElement;
+  const t = titikUntuk(wadah);
+  if(t.dataset.nyala === '1' && !lompat) return t;
+  const wr = kata.getBoundingClientRect(), cr = wadah.getBoundingClientRect();
+  const x = wr.left + wr.width/2 - cr.left;
+  const y = wr.top - cr.top - 10;
+  const tujuan = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-50%)';
+  if(t.dataset.nyala !== '1'){
+    // kemunculan pertama: jepret ke posisi tanpa meluncur dari sudut wadah
+    t.style.transition = 'none';
+    t.style.transform = tujuan;
+    void t.offsetWidth;
+    t.style.transition = '';
+  } else {
+    t.style.transform = tujuan;
+  }
+  t.dataset.nyala = '1';
+  return t;
+}
+window.addEventListener('resize', ()=>{
+  document.querySelectorAll('.w.menyala').forEach(kata=>{
+    const t = titikMap.get(kata.parentElement);
+    if(!t || t.dataset.nyala !== '1') return;
+    const wr = kata.getBoundingClientRect(), cr = kata.parentElement.getBoundingClientRect();
+    t.style.transition = 'none';
+    t.style.transform = 'translate(' + (wr.left + wr.width/2 - cr.left) + 'px,' + (wr.top - cr.top - 10) + 'px) translate(-50%,-50%)';
+    void t.offsetWidth;
+    t.style.transition = '';
+  });
+});
 function kataPadaWaktu(ai, ms){
   const sg = SEGMEN[ai]; if(!sg) return -1;
   let k = -1;
@@ -409,15 +459,25 @@ function kataPadaWaktu(ai, ms){
   return k;
 }
 function terapkanSorotan(ai, wi){
-  if(sorot.ai!==ai || sorot.wi!==wi){
+  const berubah = (sorot.ai!==ai || sorot.wi!==wi);
+  if(berubah){
     document.querySelectorAll('.w.menyala').forEach(el=>el.classList.remove('menyala'));
     sorot.ai=ai; sorot.wi=wi;
   }
-  if(wi<0) return;
+  if(wi<0){ sembunyikanTitik(); return; }
   const reg = document.querySelectorAll('#ayah-'+(ai+1)+' .w');
   if(reg[wi] && !reg[wi].classList.contains('menyala')) reg[wi].classList.add('menyala');
   const st = document.querySelectorAll('#storyMode .spanel[data-idx="'+(ai+1)+'"] .w');
   if(st[wi] && !st[wi].classList.contains('menyala')) st[wi].classList.add('menyala');
+  // Titik cahaya di kedua permukaan; di jeda antar-kata titik diam meredup.
+  const sg = SEGMEN[ai];
+  const ms = ayahAudio[ai] ? ayahAudio[ai].currentTime*1000 : 0;
+  const jedaAntar = sg ? (ms > sg[wi*2+1]) : false;
+  [reg[wi], st[wi]].forEach(kata=>{
+    if(!kata) return;
+    const t = gerakkanTitik(kata, berubah);
+    if(t) t.style.opacity = jedaAntar ? '.35' : '.95';
+  });
 }
 function putaranSorotan(){
   cancelAnimationFrame(sorot.raf);
