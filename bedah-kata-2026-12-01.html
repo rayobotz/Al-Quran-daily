@@ -132,6 +132,9 @@
   .ayah .w.isyarat { animation:denyut 1.8s ease-in-out infinite; }
   @keyframes denyutStory { 0%,100% { box-shadow:0 0 0 0 rgba(253,244,200,0); background:rgba(255,246,200,.10); } 50% { box-shadow:0 0 0 7px rgba(253,244,200,.22); background:rgba(255,246,200,.32); } }
   .spanel .ayah .w.isyarat { animation:denyutStory 1.8s ease-in-out infinite; }
+  /* — Sorotan karaoke: kata yang sedang dibaca qari menyala lembut mengikuti murottal — */
+  .ayah .w.menyala { background:rgba(74,122,99,.30); color:#2f4a3c; box-shadow:0 0 0 4px rgba(74,122,99,.16), 0 0 16px rgba(74,122,99,.38); transition:background .12s ease, box-shadow .12s ease, color .12s ease; }
+  .spanel .ayah .w.menyala { background:rgba(255,246,200,.40); color:#fffbe8; box-shadow:0 0 0 5px rgba(253,244,200,.20), 0 0 18px rgba(253,244,200,.45); }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation:none !important; transition:none !important; }
   }
@@ -313,7 +316,7 @@ Cara membacanya: “Yāa — sīīīīīīn” — ya dua ketukan, sin enam ketu
     <div class="grid" id="grid"></div>
   </div>
 
-  <footer>Teks Arab &amp; terjemahan ayat: quran.com (terjemahan Kemenag RI).<br>Arti per kata diselaraskan dengan terjemahan resmi tersebut.<br>Audio kata: quran.com · Audio ayat: Mishary Alafasy (Islamic Network).<div style="border-top:1px solid rgba(125,116,102,.25); margin-top:14px; padding-top:12px; font-size:13px; color:#a29885; text-align:center;">&copy; 2026 Al-Quran Daily &middot; Dibuat oleh Ray Obotz</div></footer>
+  <footer>Teks Arab &amp; terjemahan ayat: quran.com (terjemahan Kemenag RI).<br>Arti per kata diselaraskan dengan terjemahan resmi tersebut.<br>Audio kata: quran.com · Audio ayat: Mishary Alafasy (quran.com).<div style="border-top:1px solid rgba(125,116,102,.25); margin-top:14px; padding-top:12px; font-size:13px; color:#a29885; text-align:center;">&copy; 2026 Al-Quran Daily &middot; Dibuat oleh Ray Obotz</div></footer>
 </div>
 
 
@@ -325,7 +328,7 @@ Cara membacanya: “Yāa — sīīīīīīn” — ya dua ketukan, sin enam ketu
 </div>
 
 <script>
-const AYAH_DATA = [{"num": 1, "audio": "https://cdn.islamic.network/quran/audio/128/ar.alafasy/3706.mp3", "words": [{"a": "يسٓ", "t": "yā-sīn", "m": "Yā Sīn", "n": "Huruf pembuka surah (muqatha'ah). Maknanya diserahkan kepada Allah; ada riwayat yang memaknainya 'wahai manusia' (wahai Muhammad).", "au": "https://audio.qurancdn.com/wbw/036_001_001.mp3"}]}, {"num": 2, "audio": "https://cdn.islamic.network/quran/audio/128/ar.alafasy/3707.mp3", "words": [{"a": "وَٱلْقُرْءَانِ", "t": "wal-qur'āni", "m": "Demi Al-Qur'an", "n": "Wawu sumpah: Allah bersumpah demi Al-Qur'an — tanda betapa agung kedudukan kitab ini.", "au": "https://audio.qurancdn.com/wbw/036_002_001.mp3"}, {"a": "ٱلْحَكِيمِ", "t": "al-ḥakīmi", "m": "yang penuh hikmah", "n": "Hakim: penuh hikmah dan kebijaksanaan; muhkam — pasti benar, tak ada yang batil di dalamnya.", "au": "https://audio.qurancdn.com/wbw/036_002_002.mp3"}]}, {"num": 3, "audio": "https://cdn.islamic.network/quran/audio/128/ar.alafasy/3708.mp3", "words": [{"a": "إِنَّكَ", "t": "innaka", "m": "Sungguh, engkau", "n": "Inna (sesungguhnya) + ka (engkau, wahai Muhammad) — penegasan yang kuat.", "au": "https://audio.qurancdn.com/wbw/036_003_001.mp3"}, {"a": "لَمِنَ", "t": "lamina", "m": "benar-benar termasuk", "n": "Lam taukid (benar-benar) + min (di antara): penegasan ganda.", "au": "https://audio.qurancdn.com/wbw/036_003_002.mp3"}, {"a": "ٱلْمُرْسَلِينَ", "t": "al-mursalīna", "m": "para rasul", "n": "Jamak dari rasul — orang yang diutus membawa kebenaran dari Allah.", "au": "https://audio.qurancdn.com/wbw/036_003_003.mp3"}]}, {"num": 4, "audio": "https://cdn.islamic.network/quran/audio/128/ar.alafasy/3709.mp3", "words": [{"a": "عَلَىٰ", "t": "ʿalā", "m": "di atas", "n": "Menunjukkan kedudukan: berada pada jalan itu.", "au": "https://audio.qurancdn.com/wbw/036_004_001.mp3"}, {"a": "صِرَٰطٍ", "t": "ṣirāṭin", "m": "jalan", "n": "Jalan yang lebar dan jelas — bukan lorong sempit yang membingungkan.", "au": "https://audio.qurancdn.com/wbw/036_004_002.mp3"}, {"a": "مُّسْتَقِيمٍ", "t": "mustaqīmin", "m": "yang lurus", "n": "Dari istiqamah: tegak lurus, tidak bengkok — jalan yang langsung sampai pada tujuan.", "au": "https://audio.qurancdn.com/wbw/036_004_003.mp3"}]}, {"num": 5, "audio": "https://cdn.islamic.network/quran/audio/128/ar.alafasy/3710.mp3", "words": [{"a": "تَنزِيلَ", "t": "tanzīla", "m": "yang diturunkan", "n": "Wahyu yang diturunkan dari atas, sedikit demi sedikit — bukan karangan manusia.", "au": "https://audio.qurancdn.com/wbw/036_005_001.mp3"}, {"a": "ٱلْعَزِيزِ", "t": "al-ʿazīzi", "m": "Yang Mahaperkasa", "n": "Al-'Aziz: Mahaperkasa, tidak ada yang bisa mengalahkan kehendak-Nya.", "au": "https://audio.qurancdn.com/wbw/036_005_002.mp3"}, {"a": "ٱلرَّحِيمِ", "t": "ar-raḥīmi", "m": "Maha Penyayang", "n": "Dari rahmah (kasih sayang): Al-Qur'an itu sendiri adalah rahmat bagi manusia.", "au": "https://audio.qurancdn.com/wbw/036_005_003.mp3"}]}];
+const AYAH_DATA = [{"num": 1, "audio": "https://audio.qurancdn.com/Alafasy/mp3/036001.mp3", "words": [{"a": "يسٓ", "t": "yā-sīn", "m": "Yā Sīn", "n": "Huruf pembuka surah (muqatha'ah). Maknanya diserahkan kepada Allah; ada riwayat yang memaknainya 'wahai manusia' (wahai Muhammad).", "au": "https://audio.qurancdn.com/wbw/036_001_001.mp3"}]}, {"num": 2, "audio": "https://audio.qurancdn.com/Alafasy/mp3/036002.mp3", "words": [{"a": "وَٱلْقُرْءَانِ", "t": "wal-qur'āni", "m": "Demi Al-Qur'an", "n": "Wawu sumpah: Allah bersumpah demi Al-Qur'an — tanda betapa agung kedudukan kitab ini.", "au": "https://audio.qurancdn.com/wbw/036_002_001.mp3"}, {"a": "ٱلْحَكِيمِ", "t": "al-ḥakīmi", "m": "yang penuh hikmah", "n": "Hakim: penuh hikmah dan kebijaksanaan; muhkam — pasti benar, tak ada yang batil di dalamnya.", "au": "https://audio.qurancdn.com/wbw/036_002_002.mp3"}]}, {"num": 3, "audio": "https://audio.qurancdn.com/Alafasy/mp3/036003.mp3", "words": [{"a": "إِنَّكَ", "t": "innaka", "m": "Sungguh, engkau", "n": "Inna (sesungguhnya) + ka (engkau, wahai Muhammad) — penegasan yang kuat.", "au": "https://audio.qurancdn.com/wbw/036_003_001.mp3"}, {"a": "لَمِنَ", "t": "lamina", "m": "benar-benar termasuk", "n": "Lam taukid (benar-benar) + min (di antara): penegasan ganda.", "au": "https://audio.qurancdn.com/wbw/036_003_002.mp3"}, {"a": "ٱلْمُرْسَلِينَ", "t": "al-mursalīna", "m": "para rasul", "n": "Jamak dari rasul — orang yang diutus membawa kebenaran dari Allah.", "au": "https://audio.qurancdn.com/wbw/036_003_003.mp3"}]}, {"num": 4, "audio": "https://audio.qurancdn.com/Alafasy/mp3/036004.mp3", "words": [{"a": "عَلَىٰ", "t": "ʿalā", "m": "di atas", "n": "Menunjukkan kedudukan: berada pada jalan itu.", "au": "https://audio.qurancdn.com/wbw/036_004_001.mp3"}, {"a": "صِرَٰطٍ", "t": "ṣirāṭin", "m": "jalan", "n": "Jalan yang lebar dan jelas — bukan lorong sempit yang membingungkan.", "au": "https://audio.qurancdn.com/wbw/036_004_002.mp3"}, {"a": "مُّسْتَقِيمٍ", "t": "mustaqīmin", "m": "yang lurus", "n": "Dari istiqamah: tegak lurus, tidak bengkok — jalan yang langsung sampai pada tujuan.", "au": "https://audio.qurancdn.com/wbw/036_004_003.mp3"}]}, {"num": 5, "audio": "https://audio.qurancdn.com/Alafasy/mp3/036005.mp3", "words": [{"a": "تَنزِيلَ", "t": "tanzīla", "m": "yang diturunkan", "n": "Wahyu yang diturunkan dari atas, sedikit demi sedikit — bukan karangan manusia.", "au": "https://audio.qurancdn.com/wbw/036_005_001.mp3"}, {"a": "ٱلْعَزِيزِ", "t": "al-ʿazīzi", "m": "Yang Mahaperkasa", "n": "Al-'Aziz: Mahaperkasa, tidak ada yang bisa mengalahkan kehendak-Nya.", "au": "https://audio.qurancdn.com/wbw/036_005_002.mp3"}, {"a": "ٱلرَّحِيمِ", "t": "ar-raḥīmi", "m": "Maha Penyayang", "n": "Dari rahmah (kasih sayang): Al-Qur'an itu sendiri adalah rahmat bagi manusia.", "au": "https://audio.qurancdn.com/wbw/036_005_003.mp3"}]}];
 let actx = null;
 function pop(){
   try{
@@ -376,6 +379,54 @@ AYAH_DATA.forEach((a,ai)=>{
   document.getElementById('nextBtn-'+i).onclick=()=>{ if(cur[ai]<a.words.length-1) select(ai,cur[ai]+1); };
   select(ai,0,true);
 });
+// ===== Sorotan karaoke — kata yang sedang dibaca qari menyala lembut =====
+// Waktu per kata RESMI dari API quran.com v4 (recitation 7, Mishary Alafasy),
+// segmen pasangan berkas audio ayat AYAH_DATA; terverifikasi 1 Des 2026:
+// jumlah segmen tiap ayat persis = jumlah kata AYAH_DATA (1, 2, 3, 3, 3).
+// Format kompak per ayat: [mulai1,selesai1, mulai2,selesai2, ...] dalam ms.
+const SEGMEN = [[120,4598],[30,1340,1350,4260],[30,1570,1580,2100,2110,5390],[30,570,580,2650,2660,5710],[30,1910,1920,2930,2940,5990]];
+const sorot = { ai:-1, wi:-1, raf:0 };
+function bersihSorotan(){
+  document.querySelectorAll('.w.menyala').forEach(el=>el.classList.remove('menyala'));
+  sorot.ai=-1; sorot.wi=-1;
+}
+function kataPadaWaktu(ai, ms){
+  const sg = SEGMEN[ai]; if(!sg) return -1;
+  let k = -1;
+  for(let j=0;j<sg.length;j+=2){ if(ms>=sg[j]) k=j/2; else break; }
+  return k;
+}
+function terapkanSorotan(ai, wi){
+  if(sorot.ai!==ai || sorot.wi!==wi){
+    document.querySelectorAll('.w.menyala').forEach(el=>el.classList.remove('menyala'));
+    sorot.ai=ai; sorot.wi=wi;
+  }
+  if(wi<0) return;
+  const reg = document.querySelectorAll('#ayah-'+(ai+1)+' .w');
+  if(reg[wi] && !reg[wi].classList.contains('menyala')) reg[wi].classList.add('menyala');
+  const st = document.querySelectorAll('#storyMode .spanel[data-idx="'+(ai+1)+'"] .w');
+  if(st[wi] && !st[wi].classList.contains('menyala')) st[wi].classList.add('menyala');
+}
+function putaranSorotan(){
+  cancelAnimationFrame(sorot.raf);
+  const langkah = ()=>{
+    let aktif = -1;
+    for(let ai=0; ai<AYAH_DATA.length; ai++){
+      const aa = ayahAudio[ai];
+      if(aa && !aa.paused && !aa.ended){ aktif = ai; break; }
+    }
+    if(aktif<0){ bersihSorotan(); return; }
+    terapkanSorotan(aktif, kataPadaWaktu(aktif, ayahAudio[aktif].currentTime*1000));
+    sorot.raf = requestAnimationFrame(langkah);
+  };
+  sorot.raf = requestAnimationFrame(langkah);
+}
+AYAH_DATA.forEach((a,ai)=>{
+  const aa = ayahAudio[ai]; if(!aa) return;
+  aa.addEventListener('play', putaranSorotan);
+  aa.addEventListener('pause', ()=>{ if(sorot.ai===ai) bersihSorotan(); });
+  aa.addEventListener('ended', ()=>{ if(sorot.ai===ai) bersihSorotan(); });
+});
 const gridEl=document.getElementById('grid');
 AYAH_DATA.forEach((a,ai)=>{
   a.words.forEach((w,wi)=>{
@@ -388,8 +439,8 @@ AYAH_DATA.forEach((a,ai)=>{
 // ===== Mode Story — hanya ayat (Makna Mendalam tetap di halaman biasa) =====
 // Panel dibangun dari AYAH_DATA halaman ini (sumber kebenaran yang sama dengan
 // halaman biasa) dan terjemahan yang dibaca dari kartu terjemahan di halaman.
-// Audio ayat memakai sumber halaman ini sendiri (Alafasy via Islamic Network);
-// audio kata tetap wbw quran.com. Tidak ada backsound.
+// Audio ayat memakai berkas quran.com (Alafasy, recitation 7) — pasangan resmi
+// segmen sorotan karaoke di atas; audio kata tetap wbw quran.com. Tanpa backsound.
 const IKON_MAIN = '<svg class="ic-main" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
 const IKON_JEDA = '<svg class="ic-main" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg>';
 const IKON_SUARA = '<svg class="ic-suara" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5.2 6.6 9H3.4v6h3.2L11 18.8z" fill="currentColor" stroke="none"/><path d="M15.2 9.8a3.6 3.6 0 0 1 0 4.4"/><path d="M17.8 7.4a7 7 0 0 1 0 9.2"/></svg>';
