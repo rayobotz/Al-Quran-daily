@@ -93,18 +93,19 @@
   .sp-hint { margin-top:auto; font-size:13px; font-weight:700; color:#a29885; animation:spNaik 1.6s ease-in-out infinite; }
   @keyframes spNaik { 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-5px);} }
   .sp-label { font-size:12px; letter-spacing:2px; font-weight:800; color:#4a7a63; text-transform:uppercase; }
-  .sayah { margin-top:26px; }
+  .sp-blok { margin-top:auto; margin-bottom:auto; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .sayah { margin-top:0; }
   .sp-terjemah { font-size:16.5px; line-height:1.7; color:#3b362d; margin-top:22px; max-width:520px; }
   .spanel .playrow { margin-top:18px; }
-  .sp-petunjuk { margin-top:auto; font-size:13px; font-weight:700; color:#e9e3cf; text-shadow:0 1px 8px rgba(30,36,32,.45); line-height:1.55; padding:0 14px; }
+  .sp-petunjuk { font-size:13px; font-weight:700; color:#e9e3cf; text-shadow:0 1px 8px rgba(30,36,32,.45); line-height:1.55; padding:0 14px; }
   #storyMode.pernah-ketuk .sp-petunjuk { display:none; }
-  .sp-info { display:none; margin-top:auto; width:100%; max-width:520px; position:relative; background:rgba(250,247,238,.78); -webkit-backdrop-filter:blur(10px) saturate(1.15); backdrop-filter:blur(10px) saturate(1.15); border:1px solid rgba(255,255,255,.55); border-radius:18px; box-shadow:0 4px 24px rgba(30,36,32,.18); padding:14px 16px; flex-direction:column; align-items:center; justify-content:center; }
+  .sp-info { display:none; width:100%; max-width:520px; position:relative; background:rgba(250,247,238,.78); -webkit-backdrop-filter:blur(10px) saturate(1.15); backdrop-filter:blur(10px) saturate(1.15); border:1px solid rgba(255,255,255,.55); border-radius:18px; box-shadow:0 4px 24px rgba(30,36,32,.18); padding:30px 16px 26px; flex-direction:column; align-items:center; justify-content:center; }
   .sp-info.tampil { display:flex; animation:spMuncul .28s cubic-bezier(.22,.61,.36,1) both; }
   @keyframes spMuncul { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
   .sp-info-x { position:absolute; top:8px; right:8px; width:28px; height:28px; border-radius:50%; border:none; background:rgba(74,122,99,.14); color:#3a5f4b; font-size:14px; font-weight:800; cursor:pointer; line-height:1; }
-  .sp-info-a { font-family:'Amiri Quran','Amiri',serif; font-size:27px; direction:rtl; color:#3a5f4b; line-height:1.5; }
-  .sp-info-t { font-size:13px; font-style:italic; color:#4a7a63; font-weight:700; margin-top:2px; }
-  .sp-info-m { font-size:16.5px; font-weight:800; color:#3b362d; margin-top:2px; }
+  .sp-info-a { font-family:'Amiri Quran','Amiri',serif; font-size:27px; direction:rtl; color:#3a5f4b; line-height:2; padding:6px 0 2px; }
+  .sp-info-t { font-size:13px; font-style:italic; color:#4a7a63; font-weight:700; margin-top:14px; }
+  .sp-info-m { font-size:16.5px; font-weight:800; color:#3b362d; margin-top:8px; }
   .sp-info-audio { margin-top:10px; border:none; background:#4a7a63; color:#fff; font-family:'Nunito',sans-serif; font-weight:800; font-size:13px; padding:8px 16px; border-radius:999px; cursor:pointer; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation:none !important; transition:none !important; }
@@ -822,13 +823,15 @@ function bangunStory(){
       s.onclick = ()=>pilihKataStory(idx, i, spans, info);
       ay.appendChild(s); spans.push(s);
     });
-    p.appendChild(ay);
-    const tr = document.createElement('div'); tr.className='sp-terjemah'; tr.textContent = TERJEMAHAN[idx-1] || ''; p.appendChild(tr);
+    const blok = document.createElement('div'); blok.className='sp-blok';
+    blok.appendChild(ay);
+    const tr = document.createElement('div'); tr.className='sp-terjemah'; tr.textContent = TERJEMAHAN[idx-1] || ''; blok.appendChild(tr);
     const prow = document.createElement('div'); prow.className='playrow';
     const btn = document.createElement('button'); btn.className='playbtn'; btn.textContent='🔊 Dengar Ayat';
     btn.onclick = ()=>{ pop(); putarAyat(idx, btn); };
     storyBtnAyat[idx] = btn;
-    prow.appendChild(btn); p.appendChild(prow);
+    prow.appendChild(btn); blok.appendChild(prow);
+    p.appendChild(blok);
     p.appendChild(petunjuk);
     p.appendChild(info);
     // Ketuk area kosong panel: kartu arti kata melayang hilang lagi
