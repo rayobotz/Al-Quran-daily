@@ -121,6 +121,12 @@
   .sp0 .qari-chip { border:1px solid rgba(255,255,255,.30); background:rgba(248,245,236,.16); -webkit-backdrop-filter:blur(10px) saturate(1.15); backdrop-filter:blur(10px) saturate(1.15); color:#f7f3e6; text-shadow:0 1px 6px rgba(30,36,32,.45); min-height:40px; padding:10px 18px; box-shadow:inset 0 1px 0 rgba(255,255,255,.22); transition:background .25s, border-color .25s; }
   .sp0 .qari-chip:active { background:rgba(248,245,236,.30); }
   .sp0 .qari-chip.active { background:rgba(74,122,99,.55); border-color:rgba(255,255,255,.55); color:#fff; box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 2px 12px rgba(30,36,32,.16); }
+  /* — Panel penutup story: pintu ke pendalaman di halaman biasa — */
+  .sp-tutup-teks { font-size:19px; font-weight:800; color:#fdfcf4; text-shadow:0 1px 10px rgba(30,36,32,.5); line-height:1.55; max-width:440px; margin-top:auto; }
+  .sp-tutup-sub { font-size:14px; color:#e9e3cf; text-shadow:0 1px 8px rgba(30,36,32,.45); line-height:1.65; max-width:440px; margin-top:10px; }
+  .sp-pintu-wrap { margin-top:26px; margin-bottom:auto; display:flex; flex-direction:column; gap:12px; align-items:center; }
+  .sp-pintu { border:1px solid rgba(255,255,255,.38); background:rgba(248,245,236,.24); -webkit-backdrop-filter:blur(10px) saturate(1.15); backdrop-filter:blur(10px) saturate(1.15); color:#fdfcf4; text-shadow:0 1px 6px rgba(30,36,32,.45); font-family:'Nunito',sans-serif; font-weight:800; font-size:15px; min-height:46px; min-width:250px; padding:12px 28px; border-radius:999px; cursor:pointer; box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 2px 12px rgba(30,36,32,.12); transition:background .25s; }
+  .sp-pintu:active { background:rgba(248,245,236,.40); }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation:none !important; transition:none !important; }
   }
@@ -184,7 +190,7 @@
   </div>
 
   <div class="card">
-    <div class="terjemah" style="text-align:left;"><span class="lbl">Makna Mendalam</span>
+    <div class="terjemah" id="makna-1" style="text-align:left;"><span class="lbl">Makna Mendalam</span>
     Al-Fatihah dibuka dengan basmalah. Para ulama berbeda pendapat tentang kedudukannya: Imam Syafi'i memandangnya sebagai ayat pertama Al-Fatihah, sedangkan Imam Malik dan Imam Abu Hanifah memandangnya sebagai pembuka dan pemisah antar-surah yang diturunkan tersendiri.
     <br><br>
     Terlepas dari perbedaan itu, basmalah mengajarkan satu hal yang sama: mulailah setiap perbuatan baik dengan menyebut nama Allah — sebagai pernyataan bahwa kita melakukannya karena Dia, dan hanya kepada-Nya kita memohon pertolongan dan berkah.
@@ -788,6 +794,7 @@ const QARI_LABEL = ['Husary — versi pengajar','Alafasy','Minshawi — murattal
 let storyDibangun = false;
 let gulirSebelum = 0;
 let storySuara = true; // putar otomatis murottal saat panel ayat aktif (bawaan: hidup)
+let suaraTerbuka = false; // kunci browser: audio baru boleh berbunyi setelah gestur pertama pengguna
 let panelAktifStory = 0;
 let timerAutoplay = null;
 const storyBtnAyat = {};
@@ -820,7 +827,7 @@ function bangunStory(){
     qwrap.appendChild(b);
   });
   p0.appendChild(qwrap);
-  const petunjuk = document.createElement('div'); petunjuk.className='sp-hint'; petunjuk.textContent='Geser ke atas untuk mulai'; p0.appendChild(petunjuk);
+  const petunjuk = document.createElement('div'); petunjuk.className='sp-hint'; petunjuk.textContent='Sentuh untuk mulai — lalu geser ke atas'; p0.appendChild(petunjuk);
   track.appendChild(p0);
   // Panel 1–7 — satu panel per ayat
   for(let idx=1; idx<=7; idx++){
@@ -846,7 +853,7 @@ function bangunStory(){
     const tr = document.createElement('div'); tr.className='sp-terjemah'; tr.textContent = TERJEMAHAN[idx-1] || ''; blok.appendChild(tr);
     const prow = document.createElement('div'); prow.className='playrow';
     const btn = document.createElement('button'); btn.className='playbtn sp-play'; btn.innerHTML = IKON_MAIN + 'Dengar Ayat';
-    btn.onclick = ()=>{ pop(); putarAyat(idx, btn); };
+    btn.onclick = ()=>{ suaraTerbuka = true; pop(); putarAyat(idx, btn); };
     storyBtnAyat[idx] = btn;
     prow.appendChild(btn); blok.appendChild(prow);
     p.appendChild(blok);
@@ -864,6 +871,19 @@ function bangunStory(){
     };
     track.appendChild(p);
   }
+  // Panel penutup — pintu ke pendalaman di halaman biasa (Makna Mendalam tetap di sana)
+  const pT = document.createElement('section'); pT.className='spanel sp-tutup'; pT.setAttribute('data-idx','8');
+  lapisLatar(pT, bgSrc, POSISI_LATAR[0]);
+  const labT = document.createElement('div'); labT.className='sp-label'; labT.textContent='Penutup'; pT.appendChild(labT);
+  const teksT = document.createElement('div'); teksT.className='sp-tutup-teks'; teksT.textContent='Tujuh ayat selesai didengar.'; pT.appendChild(teksT);
+  const subT = document.createElement('div'); subT.className='sp-tutup-sub'; subT.textContent='Lanjutkan dengan memahami maknanya lebih dalam, atau bedah lagi kata-katanya satu per satu.'; pT.appendChild(subT);
+  const wrapT = document.createElement('div'); wrapT.className='sp-pintu-wrap';
+  const bMakna = document.createElement('button'); bMakna.className='sp-pintu'; bMakna.textContent='Pendalaman Makna';
+  bMakna.onclick = ()=>{ tutupStory(); gulirKeId('makna-1'); };
+  const bBedah = document.createElement('button'); bBedah.className='sp-pintu'; bBedah.textContent='Bedah Kata Lengkap';
+  bBedah.onclick = ()=>{ tutupStory(); gulirKeId('grid1'); };
+  wrapT.appendChild(bMakna); wrapT.appendChild(bBedah); pT.appendChild(wrapT);
+  track.appendChild(pT);
   // Panel yang menjadi aktif: hentikan ayat panel lain, lalu putar otomatis
   // ayat panel ini (bila suara story hidup) setelah guliran menempel (snap).
   if(window.IntersectionObserver){
@@ -877,7 +897,7 @@ function bangunStory(){
           murottal.pause(); murottal.currentTime = 0; murottalIdx = 0; resetTombolAyat();
         }
         clearTimeout(timerAutoplay);
-        if(idx>=1 && storySuara){
+        if(idx>=1 && idx<=7 && storySuara && suaraTerbuka){
           timerAutoplay = setTimeout(()=>{
             if(panelAktifStory===idx && storySuara && !document.getElementById('storyMode').hidden
                && !(murottalIdx===idx && !murottal.paused)){
@@ -911,6 +931,23 @@ function pilihKataStory(idx, i, spans, info){
   info.appendChild(x); info.appendChild(a); info.appendChild(t); info.appendChild(m); info.appendChild(au);
   info.classList.add('tampil');
 }
+function gulirKeId(id){
+  const t = document.getElementById(id); if(!t) return;
+  if(t.scrollIntoView){ t.scrollIntoView({behavior:'smooth', block:'start'}); }
+}
+function bukaKunciSuara(){
+  if(suaraTerbuka) return; suaraTerbuka = true;
+  const idx = panelAktifStory;
+  if(idx>=1 && idx<=7 && storySuara && !document.getElementById('storyMode').hidden){
+    clearTimeout(timerAutoplay);
+    timerAutoplay = setTimeout(()=>{
+      if(panelAktifStory===idx && storySuara && suaraTerbuka && wordAudio.paused
+         && !(murottalIdx===idx && !murottal.paused) && !document.getElementById('storyMode').hidden){
+        putarAyat(idx, storyBtnAyat[idx]);
+      }
+    }, 150);
+  }
+}
 function bukaStory(){
   bangunStory();
   panelAktifStory = 0;
@@ -932,6 +969,7 @@ function tutupStory(){
   window.scrollTo(0, gulirSebelum);
 }
 function aturSuaraStory(){
+  suaraTerbuka = true; // ketukan pada tombol ini sendiri adalah gestur pengguna
   storySuara = !storySuara;
   const b = document.getElementById('storySound');
   b.innerHTML = storySuara ? IKON_SUARA : IKON_BISU;
@@ -943,9 +981,17 @@ function aturSuaraStory(){
     putarAyat(panelAktifStory, storyBtnAyat[panelAktifStory]);
   }
 }
-document.getElementById('storyBtn').onclick = bukaStory;
+document.getElementById('storyBtn').onclick = ()=>{ bukaStory(); bukaKunciSuara(); };
 document.getElementById('storyClose').onclick = tutupStory;
 document.getElementById('storySound').onclick = aturSuaraStory;
+// Sentuhan pertama di mana pun pada overlay membuka kunci audio (kebijakan browser)
+const overlayStory = document.getElementById('storyMode');
+if(overlayStory.addEventListener){
+  overlayStory.addEventListener('pointerdown', bukaKunciSuara);
+  overlayStory.addEventListener('touchstart', bukaKunciSuara, {passive:true});
+}
+// Halaman terbuka langsung dalam Mode Story (tombol di halaman biasa tetap untuk masuk kembali)
+bukaStory();
 </script>
 </body>
 </html>
