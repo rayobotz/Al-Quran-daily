@@ -151,6 +151,22 @@
   .ayah .w.menyala { background:transparent; box-shadow:none; color:#2f4a3c; text-shadow:0 0 6px rgba(158,190,140,.95), 0 0 15px rgba(122,166,132,.60), 0 0 28px rgba(122,166,132,.35); transition:text-shadow .15s ease, color .15s ease; }
   .spanel .ayah .w.menyala { background:transparent; box-shadow:none; color:#fffbe8; text-shadow:0 0 6px rgba(255,246,200,.95), 0 0 16px rgba(255,238,170,.65), 0 0 30px rgba(255,238,170,.40); }
   .sorot-titik { position:absolute; left:0; top:0; width:9px; height:9px; border-radius:50%; background:radial-gradient(circle, #fff8dc 0%, rgba(255,236,170,.95) 38%, rgba(243,197,92,.55) 65%, rgba(243,197,92,0) 80%); box-shadow:0 0 10px 3px rgba(243,197,92,.45), 0 0 24px 9px rgba(243,197,92,.22); opacity:0; pointer-events:none; z-index:3; transition:opacity .3s ease; will-change:transform,opacity; }
+  /* — Penunjuk kata TANPA kotak (klarifikasi Ray 1 Des 2026):
+       (a) Di STORY penunjuk cukup denyut pendar huruf saja — kotak penunjuk
+       TIDAK dipakai sama sekali, kapan pun: kotak hijau kata terpilih dan
+       latar :hover yang menempel disenyapkan permanen di dalam story.
+       (b) Di KARTU BAWAH (kartu ayat halaman biasa) kotak boleh ada saat
+       tidak memutar, tetapi WAJIB hilang selama murottal berjalan (kelas
+       'sedang-baca' di body, diturunkan dari peristiwa audio nyata) dan
+       muncul lagi hanya setelah bacaan selesai. Selama berjalan penunjuk
+       satu-satunya adalah cahaya (titik mengalir + pendar huruf), dan
+       denyut isyarat ketuk pun bersembunyi. — */
+  #storyMode .ayah .w.active { background:transparent; box-shadow:none; color:inherit; }
+  #storyMode .ayah .w:hover { background:transparent; }
+  body.sedang-baca .ayah .w.active:not(.menyala) { background:transparent; box-shadow:none; color:inherit; animation:none; }
+  body.sedang-baca .ayah .w:hover { background:transparent; }
+  body.sedang-baca .grid .g.active { background:#fdfcf8; border-color:#eae4d2; }
+  body.sedang-baca .w.isyarat { animation:none; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation:none !important; transition:none !important; }
   }
@@ -377,10 +393,12 @@ AYAH_DATA.forEach((a,ai)=>{
   const aa=new Audio(); aa.src=a.audio; ayahAudio[ai]=aa;
   const btn=document.getElementById('ayahBtn-'+i);
   btn.onclick=()=>{
-    if(aa.paused){ aa.play().catch(()=>{}); btn.textContent='⏸ Berhenti'; btn.classList.add('playing'); }
-    else { aa.pause(); aa.currentTime=0; btn.textContent='▶ Putar Ayat'; btn.classList.remove('playing'); }
+    // Keputusan dari keadaan audio SEBENARNYA (aa.paused). Tampilan tombol
+    // TIDAK diubah di sini: ikon diturunkan dari peristiwa audio nyata
+    // (keadaanTombolAyat) supaya tidak berbohong bila play() ditolak.
+    if(aa.paused){ aa.play().catch(()=>{}); }
+    else { aa.pause(); aa.currentTime=0; }
   };
-  aa.onended=()=>{ btn.textContent='▶ Putar Ayat'; btn.classList.remove('playing'); };
   document.getElementById('speakBtn-'+i).onclick=()=>{ pop(); playWord(ai,cur[ai]); };
   document.getElementById('prevBtn-'+i).onclick=()=>{ if(cur[ai]>0) select(ai,cur[ai]-1); };
   document.getElementById('nextBtn-'+i).onclick=()=>{ if(cur[ai]<a.words.length-1) select(ai,cur[ai]+1); };
@@ -582,13 +600,36 @@ function putarAyatStory(idx, btn){
   hentikanAyatStory();
   aa.currentTime = 0;
   aa.play().catch(()=>{});
-  if(btn){ btn.innerHTML = IKON_JEDA + 'Berhenti'; btn.classList.add('playing'); }
-  const rb = document.getElementById('ayahBtn-'+idx);
-  if(rb){ rb.textContent='⏸ Berhenti'; rb.classList.add('playing'); }
+  // Ikon tombol TIDAK dipasang optimistis di sini: ia mengikuti peristiwa
+  // audio nyata ('playing' → jeda; 'pause'/'ended'/'waiting'/'error' →
+  // putar). Bila play() ditolak kebijakan autoplay, ikon tetap "Putar Ayat"
+  // dan petunjuk sentuh tetap tampil — tombol tidak berbohong.
 }
-AYAH_DATA.forEach(a=>{
-  const aa = ayahAudio[a.num-1]; if(!aa) return;
-  aa.addEventListener('ended', ()=>{ const b = storyBtnAyat[a.num]; if(b){ b.innerHTML = IKON_MAIN + 'Putar Ayat'; b.classList.remove('playing'); } });
+// ===== Keadaan tombol & penunjuk DITURUNKAN dari peristiwa audio nyata =====
+// Ikon putar/jeda TIDAK PERNAH dipasang optimistis oleh handler: ia hanya
+// berubah mengikuti peristiwa elemen audio — 'playing' → ikon jeda;
+// 'pause'/'ended'/'waiting'/'error' → ikon putar. Kelas 'sedang-baca' di body
+// menyala hanya selama ada ayat yang benar-benar berbunyi; selama itu tidak
+// ada kotak penunjuk apa pun dan isyarat ketuk bersembunyi (aturan CSS
+// body.sedang-baca), dan keduanya kembali sendiri setelah bacaan selesai.
+function keadaanTombolAyat(ai, memutar){
+  const i = AYAH_DATA[ai].num;
+  const rb = document.getElementById('ayahBtn-'+i);
+  if(rb){ rb.textContent = memutar ? '⏸ Berhenti' : '▶ Putar Ayat'; rb.classList.toggle('playing', memutar); }
+  const sb = storyBtnAyat[i];
+  if(sb){ sb.innerHTML = (memutar ? IKON_JEDA : IKON_MAIN) + (memutar ? 'Berhenti' : 'Putar Ayat'); sb.classList.toggle('playing', memutar); }
+}
+function perbaruiSedangBaca(){
+  const jalan = AYAH_DATA.some((a,ai)=>{ const aa=ayahAudio[ai]; return aa && !aa.paused && !aa.ended; });
+  document.body.classList.toggle('sedang-baca', jalan);
+}
+AYAH_DATA.forEach((a,ai)=>{
+  const aa = ayahAudio[ai]; if(!aa) return;
+  aa.addEventListener('playing', ()=>{ keadaanTombolAyat(ai, true); perbaruiSedangBaca(); });
+  aa.addEventListener('pause', ()=>{ keadaanTombolAyat(ai, false); perbaruiSedangBaca(); });
+  aa.addEventListener('ended', ()=>{ keadaanTombolAyat(ai, false); perbaruiSedangBaca(); });
+  aa.addEventListener('waiting', ()=>{ keadaanTombolAyat(ai, false); });
+  aa.addEventListener('error', ()=>{ keadaanTombolAyat(ai, false); perbaruiSedangBaca(); });
 });
 function perbaruiProgres(idx){
   document.querySelectorAll('#storyProg .seg').forEach((s,i)=>s.classList.toggle('isi', i<=idx));
