@@ -157,6 +157,21 @@
   .ayah .w.isyarat { animation:denyutIsyarat 1.8s ease-in-out infinite; }
   @keyframes denyutIsyaratStory { 0%,100% { text-shadow:0 0 4px rgba(255,246,214,.30), 0 0 10px rgba(255,238,186,.18); } 50% { text-shadow:0 0 9px rgba(255,246,214,.95), 0 0 26px rgba(255,224,150,.65); } }
   .spanel .ayah .w.isyarat-story { animation:denyutIsyaratStory 1.8s ease-in-out infinite; }
+  /* — Selama murottal BERJALAN (kelas body.sedang-baca, dipasang HANYA dari event 'playing' audio):
+     TIDAK ADA kotak apa pun di sekitar kata (koreksi Ray 1 Des 2026) — kotak hijau .active dan latar
+     :hover yang menempel disenyapkan, denyut isyarat ketuk pun sembunyi; penunjuk satu-satunya adalah
+     cahaya (titik mengalir + pendar huruf .sorot). Kelas dilepas saat bacaan selesai/dihentikan
+     (resetTombolAyat), sehingga isyarat boleh muncul lagi setelah beres, sesuai kata Ray. — */
+  body.sedang-baca .ayah .w.active:not(.sorot) { background:transparent; color:inherit; animation:none; }
+  body.sedang-baca .ayah .w:hover { background:transparent; }
+  body.sedang-baca .ayah .w.isyarat,
+  body.sedang-baca .ayah .w.isyarat-story { animation:none; text-shadow:none; }
+  /* — Mode Story: penunjuk kata CUKUP denyut pendar huruf (klarifikasi Ray 1 Des 2026) — kotak
+     penunjuk (.active) dan latar :hover TIDAK dipakai di story sama sekali, kapan pun, juga di luar
+     putaran. Kotak penunjuk hanya hidup di kartu ayat halaman biasa (kartu bawah), dan di sana pun
+     tunduk pada aturan sedang-baca di atas. — */
+  .spanel .ayah .w.active { background:transparent; color:inherit; animation:none; }
+  .spanel .ayah .w:hover { background:transparent; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation:none !important; transition:none !important; }
   }
@@ -469,18 +484,40 @@ const IKON_MAIN = '<svg class="ic-main" viewBox="0 0 24 24" fill="currentColor" 
 const IKON_JEDA = '<svg class="ic-main" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg>';
 const IKON_SUARA = '<svg class="ic-suara" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5.2 6.6 9H3.4v6h3.2L11 18.8z" fill="currentColor" stroke="none"/><path d="M15.2 9.8a3.6 3.6 0 0 1 0 4.4"/><path d="M17.8 7.4a7 7 0 0 1 0 9.2"/></svg>';
 const IKON_BISU = '<svg class="ic-bisu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5.2 6.6 9H3.4v6h3.2L11 18.8z" fill="currentColor" stroke="none"/><path d="M15.6 9.9l4.9 4.9M20.5 9.9l-4.9 4.9"/></svg>';
-function resetTombolAyat(){ document.querySelectorAll('.playbtn').forEach(b=>{ if(b.classList.contains('sp-play')){ b.innerHTML = IKON_MAIN + 'Dengar Ayat'; } else { b.textContent='🔊 Dengar Ayat'; } b.classList.remove('playing'); }); }
+// ===== Keadaan tombol putar/jeda JUJUR mengikuti elemen audio (koreksi Ray 1 Des 2026) =====
+// audioMain HANYA diubah oleh event audio: 'playing' -> true; 'pause'/'ended'/'waiting'/'error' -> false.
+// Ikon TIDAK PERNAH diubah secara optimistis saat play() dipanggil: bila play() ditolak kebijakan
+// autoplay, event 'playing' tidak pernah datang, ikon tetap 'putar' dan petunjuk tetap tampil —
+// tidak ada lagi keadaan "menyala seperti memutar" padahal qari belum berbunyi.
+let audioMain = false;
+function segarkanTombolAyat(){
+  document.querySelectorAll('.playbtn').forEach(b=>{
+    const aktif = audioMain && murottalIdx > 0 && b._idxAyat === murottalIdx;
+    if(b.classList.contains('sp-play')){ b.innerHTML = aktif ? (IKON_JEDA + 'Berhenti') : (IKON_MAIN + 'Dengar Ayat'); }
+    else { b.textContent = aktif ? '⏸ Berhenti' : '🔊 Dengar Ayat'; }
+    b.classList.toggle('playing', aktif);
+  });
+}
+function resetTombolAyat(){
+  audioMain = false;
+  document.body.classList.remove('sedang-baca');
+  segarkanTombolAyat();
+}
 function putarAyat(idx, btn){
+  // Handler membaca keadaan NYATA audio (murottal.paused), bukan variabel perkiraan.
   if(murottalIdx===idx && !murottal.paused){ murottal.pause(); murottal.currentTime=0; resetTombolAyat(); bersihSorot(); return; }
   wordAudio.pause();
   murottal.src = urlAyat(idx); murottalIdx = idx;
   sorotIdx = idx; sorotKata = -1;
-  murottal.play().catch(()=>{});
+  const janji = murottal.play();
+  if(janji && janji.catch) janji.catch(()=>{});
   putarSorot();
-  resetTombolAyat(); if(btn.classList.contains('sp-play')){ btn.innerHTML = IKON_JEDA + 'Berhenti'; } else { btn.textContent='⏸ Berhenti'; } btn.classList.add('playing');
 }
-murottal.onended = ()=>{ resetTombolAyat(); bersihSorot(); };
-murottal.addEventListener('pause', ()=>bersihSorot());
+murottal.addEventListener('playing', ()=>{ audioMain = true; document.body.classList.add('sedang-baca'); segarkanTombolAyat(); });
+murottal.addEventListener('pause', ()=>{ audioMain = false; segarkanTombolAyat(); bersihSorot(); });
+murottal.addEventListener('ended', ()=>{ resetTombolAyat(); bersihSorot(); });
+murottal.addEventListener('waiting', ()=>{ audioMain = false; segarkanTombolAyat(); });
+murottal.addEventListener('error', ()=>{ audioMain = false; segarkanTombolAyat(); });
 murottal.addEventListener('timeupdate', ()=>segarkanSorot(performance.now()));
 // ===== Sorotan karaoke — murottal tunggal Alafasy (keputusan final Ray) =====
 // SEGMEN[ayat] = daftar [mulaiMs, selesaiMs] per kata — data segmen resmi API quran.com v4
@@ -640,6 +677,7 @@ function buatBedah(idx, WORDS){
   AYAT_DATA[idx] = WORDS;
   function playWord(i){ murottal.pause(); resetTombolAyat(); wordAudio.src = WORDS[i].au; wordAudio.play().catch(()=>{}); }
   const ayahBtn = document.getElementById('ayahBtn'+idx);
+  ayahBtn._idxAyat = idx;
   ayahBtn.onclick = ()=>{ pop(); putarAyat(idx, ayahBtn); };
   let cur = 0;
   const ayahEl = document.getElementById('ayah'+idx);
@@ -975,6 +1013,7 @@ function bangunStory(){
     const tr = document.createElement('div'); tr.className='sp-terjemah'; tr.textContent = TERJEMAHAN[idx-1] || ''; blok.appendChild(tr);
     const prow = document.createElement('div'); prow.className='playrow';
     const btn = document.createElement('button'); btn.className='playbtn sp-play'; btn.innerHTML = IKON_MAIN + 'Dengar Ayat';
+    btn._idxAyat = idx;
     btn.onclick = ()=>{ suaraTerbuka = true; pop(); putarAyat(idx, btn); };
     storyBtnAyat[idx] = btn;
     prow.appendChild(btn); blok.appendChild(prow);
