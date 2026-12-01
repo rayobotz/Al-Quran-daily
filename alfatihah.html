@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al-Quran Daily — Al-Fatihah (7 Ayat)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Nunito',sans-serif; background:#f6f3ea; color:#20302a; min-height:100vh; padding:20px 16px 40px; }
+  .wrap { max-width:520px; margin:0 auto; }
+  header { text-align:center; margin-bottom:18px; }
+  header .kicker { font-size:12px; letter-spacing:2px; font-weight:800; color:#2e7d5b; text-transform:uppercase; }
+  header h1 { font-size:24px; font-weight:800; margin-top:4px; }
+  header p { font-size:13px; color:#6b7a72; margin-top:4px; }
+  .card { background:#ffffff; border-radius:20px; padding:22px 18px; box-shadow:0 4px 18px rgba(32,48,42,.08); margin-bottom:16px; }
+  .ayah { direction:rtl; text-align:center; font-family:'Amiri Quran','Amiri',serif; font-size:34px; line-height:2.1; }
+  .ayah .w { cursor:pointer; padding:2px 6px; border-radius:10px; transition:background .2s,color .2s; }
+  .ayah .w:hover { background:#e8f3ec; }
+  .ayah .w.active { background:#2e7d5b; color:#fff; animation:pop .25s ease; }
+  @keyframes pop { 0%{transform:scale(1);} 40%{transform:scale(1.18);} 100%{transform:scale(1);} }
+  .ayah .w { display:inline-block; }
+  .hint { text-align:center; font-size:12.5px; color:#8a978f; margin-top:10px; }
+  .playrow { text-align:center; margin-top:14px; }
+  .playbtn { border:none; background:#2e7d5b; color:#fff; font-family:'Nunito',sans-serif; font-weight:800; font-size:14px; padding:10px 22px; border-radius:999px; cursor:pointer; box-shadow:0 3px 10px rgba(46,125,91,.35); }
+  .playbtn.playing { background:#b3543f; }
+  .detail .fadein { animation:fadeUp .3s ease; }
+  @keyframes fadeUp { from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+  .speakbtn { border:none; background:#eef4f0; color:#20503c; font-family:'Nunito',sans-serif; font-weight:800; font-size:13.5px; padding:8px 18px; border-radius:999px; cursor:pointer; margin-top:12px; }
+  .detail { text-align:center; }
+  .detail .big { font-family:'Amiri Quran','Amiri',serif; font-size:44px; direction:rtl; color:#20503c; line-height:1.6; }
+  .detail .translit { font-size:15px; font-style:italic; color:#2e7d5b; font-weight:700; margin-top:2px; }
+  .detail .meaning { font-size:20px; font-weight:800; margin-top:6px; }
+  .detail .note { font-size:13.5px; color:#5c6f66; margin-top:8px; line-height:1.55; }
+  .nav { display:flex; justify-content:space-between; align-items:center; margin-top:16px; }
+  .nav button { border:none; background:#eef4f0; color:#20503c; font-family:'Nunito',sans-serif; font-weight:800; font-size:13.5px; padding:9px 16px; border-radius:999px; cursor:pointer; }
+  .nav button:disabled { opacity:.35; cursor:default; }
+  .nav .pos { font-size:12.5px; color:#8a978f; font-weight:700; }
+  .terjemah { font-size:15.5px; line-height:1.65; text-align:center; }
+  .terjemah .lbl { display:block; font-size:11.5px; letter-spacing:1.5px; font-weight:800; color:#2e7d5b; text-transform:uppercase; margin-bottom:8px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .grid .g { background:#fbfaf6; border:1.5px solid #e7e2d2; border-radius:14px; padding:12px 10px; text-align:center; cursor:pointer; }
+  .grid .g.active { border-color:#2e7d5b; background:#eef6f1; }
+  .grid .g .a { font-family:'Amiri Quran','Amiri',serif; font-size:24px; direction:rtl; color:#20503c; }
+  .grid .g .t { font-size:11.5px; font-style:italic; color:#2e7d5b; font-weight:700; }
+  .grid .g .m { font-size:13.5px; font-weight:800; margin-top:2px; }
+  footer { text-align:center; font-size:11.5px; color:#9aa79f; line-height:1.6; margin-top:6px; }
+  .backlink { display:inline-block; font-size:13px; font-weight:800; color:#20503c; background:#eef4f0; padding:8px 16px; border-radius:999px; text-decoration:none; margin-bottom:16px; }
+  .sec { text-align:center; margin:30px 0 14px; }
+  .sec .no { font-size:11.5px; letter-spacing:2px; font-weight:800; color:#2e7d5b; text-transform:uppercase; }
+  .sec h2 { font-size:20px; font-weight:800; margin-top:3px; }
+  .sec p { font-size:12.5px; color:#8a978f; margin-top:3px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="backlink" href="index.html">← Kembali ke Beranda</a>
+  <header>
+    <div class="kicker">Bedah Kata · Pembuka</div>
+    <h1>Surah Al-Fatihah · 7 Ayat</h1>
+    <p>Surah pembuka Al-Qur'an — dimulai dari Bismillah. Pahami arti setiap kata, satu per satu.</p>
+  </header>
+
+  <div class="sec">
+    <div class="no">Surah Al-Fatihah</div>
+    <h2>Basmalah — Pembuka Surah</h2>
+    <p>Ayat 1 dalam mushaf — setiap surah dibuka dengannya</p>
+  </div>
+
+  <div class="card">
+    <div class="ayah" id="ayah1"></div>
+    <div class="hint">Ketuk kata pada ayat untuk mendengar &amp; melihat artinya</div>
+    <div class="playrow"><button class="playbtn" id="ayahBtn1">▶ Putar Ayat</button></div>
+  </div>
+
+  <div class="card detail">
+    <div id="dInner1">
+      <div class="big" id="dWord1"></div>
+      <div class="translit" id="dTranslit1"></div>
+      <div class="meaning" id="dMeaning1"></div>
+      <div class="note" id="dNote1"></div>
+    </div>
+    <button class="speakbtn" id="speakBtn1">🔊 Dengar Kata Ini</button>
+    <div class="nav">
+      <button id="prevBtn1">← Sebelumnya</button>
+      <span class="pos" id="posLbl1"></span>
+      <button id="nextBtn1">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="terjemah"><span class="lbl">Terjemahan Ayat (Kemenag RI)</span>“Dengan nama Allah Yang Maha Pengasih, Maha Penyayang.”</div>
+  </div>
+
+  <div class="card">
+    <div class="terjemah" style="text-align:left;"><span class="lbl">Makna Mendalam</span>
+    Al-Fatihah dibuka dengan basmalah. Para ulama berbeda pendapat tentang kedudukannya: Imam Syafi'i memandangnya sebagai ayat pertama Al-Fatihah, sedangkan Imam Malik dan Imam Abu Hanifah memandangnya sebagai pembuka dan pemisah antar-surah yang diturunkan tersendiri.
+    <br><br>
+    Terlepas dari perbedaan itu, basmalah mengajarkan satu hal yang sama: mulailah setiap perbuatan baik dengan menyebut nama Allah — sebagai pernyataan bahwa kita melakukannya karena Dia, dan hanya kepada-Nya kita memohon pertolongan dan berkah.
+    <br><br>
+    <span style="font-size:12px;color:#8a978f;">Diringkas dari Tafsir Kemenag RI, surah Al-Fatihah ayat 1–2.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="grid" id="grid1"></div>
+  </div>
+
+  <div class="sec">
+    <div class="no">Surah Al-Fatihah</div>
+    <h2>Ayat 2</h2>
+  </div>
+
+  <div class="card">
+    <div class="ayah" id="ayah2"></div>
+    <div class="hint">Ketuk kata pada ayat untuk mendengar &amp; melihat artinya</div>
+    <div class="playrow"><button class="playbtn" id="ayahBtn2">▶ Putar Ayat</button></div>
+  </div>
+
+  <div class="card detail">
+    <div id="dInner2">
+      <div class="big" id="dWord2"></div>
+      <div class="translit" id="dTranslit2"></div>
+      <div class="meaning" id="dMeaning2"></div>
+      <div class="note" id="dNote2"></div>
+    </div>
+    <button class="speakbtn" id="speakBtn2">🔊 Dengar Kata Ini</button>
+    <div class="nav">
+      <button id="prevBtn2">← Sebelumnya</button>
+      <span class="pos" id="posLbl2"></span>
+      <button id="nextBtn2">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="terjemah"><span class="lbl">Terjemahan Ayat (Kemenag RI)</span>“Segala puji bagi Allah, Tuhan seluruh alam.”</div>
+  </div>
+
+  <div class="card">
+    <div class="terjemah" style="text-align:left;"><span class="lbl">Makna Mendalam</span>
+    Ayat ini adalah pembuka Al-Qur'an, dan isinya pernyataan besar: <b>semua pujian yang sempurna hanya milik Allah</b>. Kata <i>al-ḥamdu</i> memakai “al-” yang berarti keseluruhan — bukan sebagian pujian, melainkan segala puji, karena segala nikmat dan kebaikan pada akhirnya bersumber dari-Nya, baik lewat perantara manusia maupun tidak.
+    <br><br>
+    Allah lalu memperkenalkan diri-Nya sebagai <b>Rabb al-'ālamīn</b> — Pemelihara seluruh alam. Kata <i>Rabb</i> dalam tafsir berarti yang menciptakan, memiliki, mengatur, dan mendidik makhluk-Nya tahap demi tahap sampai sempurna, seperti pemelihara yang tidak pernah lepas tangan. <i>Al-'ālamīn</i> mencakup semua alam: manusia, jin, malaikat, hewan, dan seluruh ciptaan.
+    <br><br>
+    Karena itu ayat ini dibaca setiap rakaat salat: sebelum meminta apa pun, seorang hamba diajak mengakui dulu siapa yang ia hadapi — Pemberi segala nikmat yang memelihara seluruh alam, termasuk dirinya.
+    <br><br>
+    <i>Pelajaran (refleksi): bersyukur bukan sekadar ucapan, tapi kesadaran bahwa tidak ada satu pun kebaikan dalam hidup kita yang berdiri sendiri tanpa pemeliharaan-Nya.</i>
+    <br><br>
+    <span style="font-size:12px;color:#8a978f;">Diringkas dari Tafsir Kemenag RI dan Tafsir Ibnu Katsir, surah Al-Fatihah ayat 2.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="grid" id="grid2"></div>
+  </div>
+
+  <div class="sec">
+    <div class="no">Surah Al-Fatihah</div>
+    <h2>Ayat 3</h2>
+  </div>
+
+  <div class="card">
+    <div class="ayah" id="ayah3"></div>
+    <div class="hint">Ketuk kata pada ayat untuk mendengar &amp; melihat artinya</div>
+    <div class="playrow"><button class="playbtn" id="ayahBtn3">▶ Putar Ayat</button></div>
+  </div>
+
+  <div class="card detail">
+    <div id="dInner3">
+      <div class="big" id="dWord3"></div>
+      <div class="translit" id="dTranslit3"></div>
+      <div class="meaning" id="dMeaning3"></div>
+      <div class="note" id="dNote3"></div>
+    </div>
+    <button class="speakbtn" id="speakBtn3">🔊 Dengar Kata Ini</button>
+    <div class="nav">
+      <button id="prevBtn3">← Sebelumnya</button>
+      <span class="pos" id="posLbl3"></span>
+      <button id="nextBtn3">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="terjemah"><span class="lbl">Terjemahan Ayat (Kemenag RI)</span>“Yang Maha Pengasih, Maha Penyayang.”</div>
+  </div>
+
+  <div class="card">
+    <div class="terjemah" style="text-align:left;"><span class="lbl">Makna Mendalam</span>
+    Sesudah menyebut diri-Nya Tuhan seluruh alam, Allah mengulang sifat ar-Raḥmān ar-Raḥīm. Pengulangan ini mengingatkan hamba kepada nikmat dan karunia-Nya yang berlipat-ganda, sekaligus menghapus bayangan bahwa Tuhan adalah penguasa yang ganas dan sewenang-wenang seperti raja-raja yang zalim.
+    <br><br>
+    Ketuhanan Allah terhadap hamba-Nya berdasar cinta dan kasih sayang. Karena itu manusia menyembah-Nya dengan hati yang aman dan tenteram, dan diajak meneladani sifat itu: mendasarkan pergaulan dan tingkah laku kepada sesama — bahkan kepada hewan — di atas cinta dan kasih sayang.
+    <br><br>
+    <span style="font-size:12px;color:#8a978f;">Diringkas dari Tafsir Kemenag RI, surah Al-Fatihah ayat 3.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="grid" id="grid3"></div>
+  </div>
+
+  <div class="sec">
+    <div class="no">Surah Al-Fatihah</div>
+    <h2>Ayat 4</h2>
+  </div>
+
+  <div class="card">
+    <div class="ayah" id="ayah4"></div>
+    <div class="hint">Ketuk kata pada ayat untuk mendengar &amp; melihat artinya</div>
+    <div class="playrow"><button class="playbtn" id="ayahBtn4">▶ Putar Ayat</button></div>
+  </div>
+
+  <div class="card detail">
+    <div id="dInner4">
+      <div class="big" id="dWord4"></div>
+      <div class="translit" id="dTranslit4"></div>
+      <div class="meaning" id="dMeaning4"></div>
+      <div class="note" id="dNote4"></div>
+    </div>
+    <button class="speakbtn" id="speakBtn4">🔊 Dengar Kata Ini</button>
+    <div class="nav">
+      <button id="prevBtn4">← Sebelumnya</button>
+      <span class="pos" id="posLbl4"></span>
+      <button id="nextBtn4">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="terjemah"><span class="lbl">Terjemahan Ayat (Kemenag RI)</span>“Pemilik hari pembalasan.”</div>
+  </div>
+
+  <div class="card">
+    <div class="terjemah" style="text-align:left;"><span class="lbl">Makna Mendalam</span>
+    Sesudah sifat-sifat-Nya yang penuh kasih, Allah menyebut satu sifat lagi: Penguasa hari pembalasan. Maksudnya, kekuasaan Allah atas alam ini tidak berhenti di dunia saja, tetapi berlanjut sampai hari akhir.
+    <br><br>
+    Ayat ini menyeimbangkan ayat-ayat sebelumnya: Allah Maha Pengasih dan Maha Penyayang, dan Dia pula yang berkuasa penuh memberi balasan yang adil. Rasa aman karena kasih sayang-Nya berjalan beriringan dengan rasa tanggung jawab atas setiap amal.
+    <br><br>
+    <span style="font-size:12px;color:#8a978f;">Diringkas dari Tafsir Kemenag RI, surah Al-Fatihah ayat 4.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="grid" id="grid4"></div>
+  </div>
+
+  <div class="sec">
+    <div class="no">Surah Al-Fatihah</div>
+    <h2>Ayat 5</h2>
+  </div>
+
+  <div class="card">
+    <div class="ayah" id="ayah5"></div>
+    <div class="hint">Ketuk kata pada ayat untuk mendengar &amp; melihat artinya</div>
+    <div class="playrow"><button class="playbtn" id="ayahBtn5">▶ Putar Ayat</button></div>
+  </div>
+
+  <div class="card detail">
+    <div id="dInner5">
+      <div class="big" id="dWord5"></div>
+      <div class="translit" id="dTranslit5"></div>
+      <div class="meaning" id="dMeaning5"></div>
+      <div class="note" id="dNote5"></div>
+    </div>
+    <button class="speakbtn" id="speakBtn5">🔊 Dengar Kata Ini</button>
+    <div class="nav">
+      <button id="prevBtn5">← Sebelumnya</button>
+      <span class="pos" id="posLbl5"></span>
+      <button id="nextBtn5">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="terjemah"><span class="lbl">Terjemahan Ayat (Kemenag RI)</span>“Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami mohon pertolongan.”</div>
+  </div>
+
+  <div class="card">
+    <div class="terjemah" style="text-align:left;"><span class="lbl">Makna Mendalam</span>
+    Inilah poros Al-Fatihah. Ayat-ayat sebelumnya menyebut sifat-sifat kesempurnaan Allah — Pemelihara seluruh alam, Maha Pengasih, Maha Penyayang, Penguasa hari pembalasan. Karena hanya Dia yang memiliki sifat-sifat itu, pada ayat ini hamba diajari mengikrarkan: hanya kepada Engkau kami menyembah, dan hanya kepada Engkau kami memohon pertolongan.
+    <br><br>
+    Kata “hanya kepada-Mu” diulang dua kali — menegaskan bahwa ibadah dan permohonan tolong masing-masing khusus dihadapan Allah, tidak dibagi kepada siapa pun.
+    <br><br>
+    <span style="font-size:12px;color:#8a978f;">Diringkas dari Tafsir Kemenag RI, surah Al-Fatihah ayat 5.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="grid" id="grid5"></div>
+  </div>
+
+  <div class="sec">
+    <div class="no">Surah Al-Fatihah</div>
+    <h2>Ayat 6</h2>
+  </div>
+
+  <div class="card">
+    <div class="ayah" id="ayah6"></div>
+    <div class="hint">Ketuk kata pada ayat untuk mendengar &amp; melihat artinya</div>
+    <div class="playrow"><button class="playbtn" id="ayahBtn6">▶ Putar Ayat</button></div>
+  </div>
+
+  <div class="card detail">
+    <div id="dInner6">
+      <div class="big" id="dWord6"></div>
+      <div class="translit" id="dTranslit6"></div>
+      <div class="meaning" id="dMeaning6"></div>
+      <div class="note" id="dNote6"></div>
+    </div>
+    <button class="speakbtn" id="speakBtn6">🔊 Dengar Kata Ini</button>
+    <div class="nav">
+      <button id="prevBtn6">← Sebelumnya</button>
+      <span class="pos" id="posLbl6"></span>
+      <button id="nextBtn6">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="terjemah"><span class="lbl">Terjemahan Ayat (Kemenag RI)</span>“Tunjukilah kami jalan yang lurus.”</div>
+  </div>
+
+  <div class="card">
+    <div class="terjemah" style="text-align:left;"><span class="lbl">Makna Mendalam</span>
+    Sesudah ikrar ibadah dan permohonan tolong, hamba diajari meminta hal yang paling ia butuhkan: hidayah menuju jalan yang lurus. Hidayah ialah petunjuk yang menyampaikan seseorang kepada tujuannya dengan baik.
+    <br><br>
+    Allah telah memberi manusia bermacam hidayah — mulai dari naluri yang dibawa sejak lahir, sampai petunjuk agama. Permintaan ini diulang dalam setiap rakaat salat, karena manusia selalu memerlukan bimbingan: untuk mengetahui jalannya, dan untuk tetap berjalan di atasnya.
+    <br><br>
+    <span style="font-size:12px;color:#8a978f;">Diringkas dari Tafsir Kemenag RI, surah Al-Fatihah ayat 6.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="grid" id="grid6"></div>
+  </div>
+
+  <div class="sec">
+    <div class="no">Surah Al-Fatihah</div>
+    <h2>Ayat 7</h2>
+  </div>
+
+  <div class="card">
+    <div class="ayah" id="ayah7"></div>
+    <div class="hint">Ketuk kata pada ayat untuk mendengar &amp; melihat artinya</div>
+    <div class="playrow"><button class="playbtn" id="ayahBtn7">▶ Putar Ayat</button></div>
+  </div>
+
+  <div class="card detail">
+    <div id="dInner7">
+      <div class="big" id="dWord7"></div>
+      <div class="translit" id="dTranslit7"></div>
+      <div class="meaning" id="dMeaning7"></div>
+      <div class="note" id="dNote7"></div>
+    </div>
+    <button class="speakbtn" id="speakBtn7">🔊 Dengar Kata Ini</button>
+    <div class="nav">
+      <button id="prevBtn7">← Sebelumnya</button>
+      <span class="pos" id="posLbl7"></span>
+      <button id="nextBtn7">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="terjemah"><span class="lbl">Terjemahan Ayat (Kemenag RI)</span>“(yaitu) jalan orang-orang yang telah Engkau beri nikmat kepadanya; bukan (jalan) mereka yang dimurkai, dan bukan (pula jalan) mereka yang sesat.”</div>
+  </div>
+
+  <div class="card">
+    <div class="terjemah" style="text-align:left;"><span class="lbl">Makna Mendalam</span>
+    Ayat penutup ini menerangkan jalan lurus itu dengan teladan nyata: jalan orang-orang yang telah diberi nikmat — para nabi, ṣiddīqīn, syuhada, dan orang-orang saleh dari umat-umat terdahulu. Kita diajari memohon agar diberi taufik dan bimbingan sebagaimana mereka telah dibimbing: berbahagia dalam keyakinan, menjalankan ajaran agama, dan berakhlak mulia.
+    <br><br>
+    Dan kita memohon dijauhkan dari dua jalan lain: jalan orang yang dimurkai, dan jalan orang yang sesat — seraya mengambil pelajaran dari sejarah umat terdahulu, karena tidak ada yang lebih besar pengaruhnya bagi jiwa selain contoh dan perbandingan dari kisah-kisah mereka.
+    <br><br>
+    <span style="font-size:12px;color:#8a978f;">Diringkas dari Tafsir Kemenag RI, surah Al-Fatihah ayat 7.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="grid" id="grid7"></div>
+  </div>
+
+  <div style="text-align:center; margin-top:22px;"><a class="backlink" href="index.html">← Kembali ke Beranda</a></div>
+
+  <footer>Teks Arab &amp; terjemahan ayat: quran.com (terjemahan Kemenag RI).<br>Arti per kata: quran.com (kata per kata Bahasa Indonesia), diselaraskan dengan terjemahan resmi tersebut.<br>Makna mendalam diringkas dari Tafsir Kemenag RI (ayat 2 juga dari Tafsir Ibnu Katsir).<br>Audio kata: quran.com · Audio ayat: Mishary Alafasy (Islamic Network).</footer>
+</div>
+
+<script>
+let actx = null;
+function pop(){
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type='sine'; o.frequency.setValueAtTime(620, actx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(880, actx.currentTime+0.08);
+    g.gain.setValueAtTime(0.12, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime+0.12);
+    o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime+0.13);
+  }catch(e){}
+}
+const wordAudio = new Audio();
+function buatBedah(idx, WORDS, AYAH_AUDIO){
+  function playWord(i){ wordAudio.src = WORDS[i].au; wordAudio.play().catch(()=>{}); }
+  const ayahAudio = new Audio(); ayahAudio.src = AYAH_AUDIO;
+  const ayahBtn = document.getElementById('ayahBtn'+idx);
+  ayahBtn.onclick = ()=>{
+    if(ayahAudio.paused){ ayahAudio.play().catch(()=>{}); ayahBtn.textContent='⏸ Berhenti'; ayahBtn.classList.add('playing'); }
+    else { ayahAudio.pause(); ayahAudio.currentTime=0; ayahBtn.textContent='▶ Putar Ayat'; ayahBtn.classList.remove('playing'); }
+  };
+  ayahAudio.onended = ()=>{ ayahBtn.textContent='▶ Putar Ayat'; ayahBtn.classList.remove('playing'); };
+  let cur = 0;
+  const ayahEl = document.getElementById('ayah'+idx);
+  const gridEl = document.getElementById('grid'+idx);
+  document.getElementById('speakBtn'+idx).onclick = ()=>{ pop(); playWord(cur); };
+  WORDS.forEach((w,i)=>{
+    const s=document.createElement('span'); s.className='w'; s.textContent=w.a;
+    s.onclick=()=>select(i); ayahEl.appendChild(s);
+    const g=document.createElement('div'); g.className='g';
+    g.innerHTML='<div class="a">'+w.a+'</div><div class="t">'+w.t+'</div><div class="m">'+w.m+'</div>';
+    g.onclick=()=>select(i); gridEl.appendChild(g);
+  });
+  function select(i, silent){
+    cur=i; const w=WORDS[i];
+    if(!silent){ pop(); playWord(i); }
+    const inner=document.getElementById('dInner'+idx);
+    inner.classList.remove('fadein'); void inner.offsetWidth; inner.classList.add('fadein');
+    document.getElementById('dWord'+idx).textContent=w.a;
+    document.getElementById('dTranslit'+idx).textContent=w.t;
+    document.getElementById('dMeaning'+idx).textContent=w.m;
+    document.getElementById('dNote'+idx).textContent=w.n;
+    document.getElementById('posLbl'+idx).textContent='Kata '+(i+1)+' dari '+WORDS.length;
+    document.getElementById('prevBtn'+idx).disabled = i===0;
+    document.getElementById('nextBtn'+idx).disabled = i===WORDS.length-1;
+    ayahEl.querySelectorAll('.w').forEach((el,j)=>el.classList.toggle('active', j===i));
+    gridEl.querySelectorAll('.g').forEach((el,j)=>el.classList.toggle('active', j===i));
+  }
+  document.getElementById('prevBtn'+idx).onclick=()=>{ if(cur>0) select(cur-1); };
+  document.getElementById('nextBtn'+idx).onclick=()=>{ if(cur<WORDS.length-1) select(cur+1); };
+  select(0, true);
+}
+buatBedah(1, [
+  {
+    "a": "بِسْمِ",
+    "t": "bismi",
+    "m": "Dengan nama",
+    "n": "Memulai dengan menyebut nama Allah: tanda bahwa yang kita lakukan adalah karena Allah, dan kepada-Nya kita memohon pertolongan serta berkah.",
+    "au": "https://audio.qurancdn.com/wbw/001_001_001.mp3"
+  },
+  {
+    "a": "ٱللَّهِ",
+    "t": "llāhi",
+    "m": "Allah",
+    "n": "Nama Allah yang paling agung — Tuhan yang hanya Dia yang berhak disembah.",
+    "au": "https://audio.qurancdn.com/wbw/001_001_002.mp3"
+  },
+  {
+    "a": "ٱلرَّحْمَـٰنِ",
+    "t": "ar-raḥmāni",
+    "m": "Maha Pengasih",
+    "n": "Kasih sayang-Nya sangat luas, meliputi seluruh makhluk tanpa terkecuali.",
+    "au": "https://audio.qurancdn.com/wbw/001_001_003.mp3"
+  },
+  {
+    "a": "ٱلرَّحِيمِ",
+    "t": "ar-raḥīmi",
+    "m": "Maha Penyayang",
+    "n": "Kasih sayang-Nya yang khusus dan berkesinambungan bagi hamba-hamba-Nya.",
+    "au": "https://audio.qurancdn.com/wbw/001_001_004.mp3"
+  }
+], "https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3");
+buatBedah(2, [
+  {
+    "a": "ٱلْحَمْدُ",
+    "t": "al-ḥamdu",
+    "m": "Segala puji",
+    "n": "Pujian yang disertai cinta dan syukur — bukan sekadar memuji, tapi mengakui semua kebaikan berasal dari-Nya.",
+    "au": "https://audio.qurancdn.com/wbw/001_002_001.mp3"
+  },
+  {
+    "a": "لِلَّهِ",
+    "t": "lillāhi",
+    "m": "bagi Allah",
+    "n": "Huruf lām di awal berarti kepemilikan: segala puji itu milik Allah, hanya untuk-Nya.",
+    "au": "https://audio.qurancdn.com/wbw/001_002_002.mp3"
+  },
+  {
+    "a": "رَبِّ",
+    "t": "rabbi",
+    "m": "Tuhan (Pemelihara)",
+    "n": "Rabb bukan hanya pencipta — Dia yang memiliki, memelihara, mendidik, dan menopang seluruh makhluk-Nya.",
+    "au": "https://audio.qurancdn.com/wbw/001_002_003.mp3"
+  },
+  {
+    "a": "ٱلْعَـٰلَمِينَ",
+    "t": "al-'ālamīn",
+    "m": "seluruh alam",
+    "n": "Bentuk jamak: semua alam dan semua makhluk di dalamnya — manusia, jin, malaikat, dan seluruh ciptaan.",
+    "au": "https://audio.qurancdn.com/wbw/001_002_004.mp3"
+  }
+], "https://cdn.islamic.network/quran/audio/128/ar.alafasy/2.mp3");
+buatBedah(3, [
+  {
+    "a": "ٱلرَّحْمَـٰنِ",
+    "t": "ar-raḥmāni",
+    "m": "Maha Pengasih",
+    "n": "Diulang dari basmalah untuk mengingatkan: nikmat dan karunia Allah berlipat-ganda, dilimpahkan kepada seluruh makhluk-Nya.",
+    "au": "https://audio.qurancdn.com/wbw/001_003_001.mp3"
+  },
+  {
+    "a": "ٱلرَّحِيمِ",
+    "t": "ar-raḥīmi",
+    "m": "Maha Penyayang",
+    "n": "Ketuhanan Allah berdasar cinta dan kasih sayang, bukan kezaliman — maka hamba menyembah-Nya dengan hati yang aman dan tenteram.",
+    "au": "https://audio.qurancdn.com/wbw/001_003_002.mp3"
+  }
+], "https://cdn.islamic.network/quran/audio/128/ar.alafasy/3.mp3");
+buatBedah(4, [
+  {
+    "a": "مَـٰلِكِ",
+    "t": "māliki",
+    "m": "Penguasa",
+    "n": "Dibaca māliki (Pemilik) atau maliki (Raja) — kedua bacaan benar; maksudnya Allah berkuasa dan bertindak sepenuhnya atas semua makhluk-Nya. Terjemahan Kemenag memilih kata “Pemilik”.",
+    "au": "https://audio.qurancdn.com/wbw/001_004_001.mp3"
+  },
+  {
+    "a": "يَوْمِ",
+    "t": "yaumi",
+    "m": "Hari",
+    "n": "“Hari” di sini berarti waktu secara mutlak — hari akhir, saat semua amal manusia diperhitungkan.",
+    "au": "https://audio.qurancdn.com/wbw/001_004_002.mp3"
+  },
+  {
+    "a": "ٱلدِّينِ",
+    "t": "ad-dīni",
+    "m": "Pembalasan",
+    "n": "Ad-dīn punya banyak arti — perhitungan, patuh, agama — dan yang selaras di ayat ini ialah pembalasan: ganjaran atas amal manusia.",
+    "au": "https://audio.qurancdn.com/wbw/001_004_003.mp3"
+  }
+], "https://cdn.islamic.network/quran/audio/128/ar.alafasy/4.mp3");
+buatBedah(5, [
+  {
+    "a": "إِيَّاكَ",
+    "t": "iyyāka",
+    "m": "Hanya kepada-Mu",
+    "n": "Dalam tata bahasa Arab, objek yang didahulukan menunjukkan pembatasan (qaṣr): hanya kepada Engkau — tidak kepada yang lain.",
+    "au": "https://audio.qurancdn.com/wbw/001_005_001.mp3"
+  },
+  {
+    "a": "نَعْبُدُ",
+    "t": "na'budu",
+    "m": "kami menyembah",
+    "n": "Ibadah dan penyembahan hanya untuk Allah semata, karena hanya Dia yang memiliki sifat-sifat kesempurnaan itu.",
+    "au": "https://audio.qurancdn.com/wbw/001_005_002.mp3"
+  },
+  {
+    "a": "وَإِيَّاكَ",
+    "t": "wa-iyyāka",
+    "m": "dan hanya kepada-Mu",
+    "n": "Pengulangan ini menegaskan ibadah dan permohonan tolong masing-masing khusus untuk Allah — dan menghadirkan kelezatan bermunajat kepada-Nya.",
+    "au": "https://audio.qurancdn.com/wbw/001_005_003.mp3"
+  },
+  {
+    "a": "نَسْتَعِينُ",
+    "t": "nasta'īnu",
+    "m": "kami mohon pertolongan",
+    "n": "Memohon pertolongan (isti'ānah) dalam segala urusan — hanya kepada Allah, bukan kepada selain-Nya.",
+    "au": "https://audio.qurancdn.com/wbw/001_005_004.mp3"
+  }
+], "https://cdn.islamic.network/quran/audio/128/ar.alafasy/5.mp3");
+buatBedah(6, [
+  {
+    "a": "ٱهْدِنَا",
+    "t": "ihdinā",
+    "m": "Tunjukkan kami",
+    "n": "Ihdi berarti: pimpinlah, tunjukilah, berilah hidayah — menunjukkan jalan dan menyampaikan orang kepada tujuannya dengan baik.",
+    "au": "https://audio.qurancdn.com/wbw/001_006_001.mp3"
+  },
+  {
+    "a": "ٱلصِّرَٰطَ",
+    "t": "aṣ-ṣirāṭa",
+    "m": "Jalan",
+    "n": "Jalan yang lebar dan jelas — gambaran jalan kebenaran yang dilalui untuk sampai kepada keridaan Allah.",
+    "au": "https://audio.qurancdn.com/wbw/001_006_002.mp3"
+  },
+  {
+    "a": "ٱلْمُسْتَقِيمَ",
+    "t": "al-mustaqīma",
+    "m": "yang lurus",
+    "n": "Lurus, tanpa belokan — tidak menyimpang ke kanan maupun ke kiri.",
+    "au": "https://audio.qurancdn.com/wbw/001_006_003.mp3"
+  }
+], "https://cdn.islamic.network/quran/audio/128/ar.alafasy/6.mp3");
+buatBedah(7, [
+  {
+    "a": "صِرَٰطَ",
+    "t": "ṣirāṭa",
+    "m": "Jalan",
+    "n": "Ayat ini menjelaskan jalan lurus yang diminta pada ayat sebelumnya: yaitu jalannya orang-orang yang telah diberi nikmat.",
+    "au": "https://audio.qurancdn.com/wbw/001_007_001.mp3"
+  },
+  {
+    "a": "ٱلَّذِينَ",
+    "t": "allażīna",
+    "m": "orang-orang yang",
+    "n": "Kata tunjuk untuk sekelompok orang — siapa mereka dijelaskan oleh kata-kata sesudahnya.",
+    "au": "https://audio.qurancdn.com/wbw/001_007_002.mp3"
+  },
+  {
+    "a": "أَنْعَمْتَ",
+    "t": "an'amta",
+    "m": "Engkau beri nikmat",
+    "n": "Engkau — Allah — telah memberi nikmat iman dan petunjuk kepada mereka.",
+    "au": "https://audio.qurancdn.com/wbw/001_007_003.mp3"
+  },
+  {
+    "a": "عَلَيْهِمْ",
+    "t": "'alaihim",
+    "m": "kepada mereka",
+    "n": "Mereka itu para nabi, ṣiddīqīn (orang-orang yang jujur membenarkan rasul), syuhada, dan orang-orang saleh.",
+    "au": "https://audio.qurancdn.com/wbw/001_007_004.mp3"
+  },
+  {
+    "a": "غَيْرِ",
+    "t": "ghairi",
+    "m": "bukan",
+    "n": "Kita meminta jalan itu — dan bukan dua jalan menyimpang yang disebut sesudahnya.",
+    "au": "https://audio.qurancdn.com/wbw/001_007_005.mp3"
+  },
+  {
+    "a": "ٱلْمَغْضُوبِ",
+    "t": "al-maghḍūbi",
+    "m": "yang dimurkai",
+    "n": "Orang-orang yang dimurkai: mereka yang mengetahui kebenaran, tetapi tidak mau mengikutinya.",
+    "au": "https://audio.qurancdn.com/wbw/001_007_006.mp3"
+  },
+  {
+    "a": "عَلَيْهِمْ",
+    "t": "'alaihim",
+    "m": "kepada mereka",
+    "n": "Pengulangan “kepada mereka” menegaskan kepada siapa murka itu tertuju.",
+    "au": "https://audio.qurancdn.com/wbw/001_007_007.mp3"
+  },
+  {
+    "a": "وَلَا",
+    "t": "walā",
+    "m": "dan tidak",
+    "n": "Dan bukan pula — jalan kedua yang juga kita minta untuk dijauhi.",
+    "au": "https://audio.qurancdn.com/wbw/001_007_008.mp3"
+  },
+  {
+    "a": "ٱلضَّآلِّينَ",
+    "t": "aḍ-ḍāllīna",
+    "m": "orang-orang yang sesat",
+    "n": "Yang sesat: orang yang berjalan tanpa ilmu dan petunjuk, sehingga tersesat dari jalan yang benar.",
+    "au": "https://audio.qurancdn.com/wbw/001_007_009.mp3"
+  }
+], "https://cdn.islamic.network/quran/audio/128/ar.alafasy/7.mp3");
+</script>
+</body>
+</html>
