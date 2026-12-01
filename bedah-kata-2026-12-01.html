@@ -166,7 +166,11 @@
   body.sedang-baca .ayah .w.active:not(.menyala) { background:transparent; box-shadow:none; color:inherit; animation:none; }
   body.sedang-baca .ayah .w:hover { background:transparent; }
   body.sedang-baca .grid .g.active { background:#fdfcf8; border-color:#eae4d2; }
-  body.sedang-baca .w.isyarat { animation:none; }
+  /* Pemadam denyut WAJIB memuat .ayah: tanpa itu selektornya (0,3,1) KALAH
+     dari aturan story .spanel .ayah .w.isyarat (0,4,0) sehingga denyut di
+     story tidak pernah sembunyi selama murottal berbunyi. Dengan .ayah
+     selektor ini (0,4,1) menang di kedua permukaan — pola alfatihah.html. */
+  body.sedang-baca .ayah .w.isyarat { animation:none; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation:none !important; transition:none !important; }
   }
@@ -619,17 +623,31 @@ function keadaanTombolAyat(ai, memutar){
   const sb = storyBtnAyat[i];
   if(sb){ sb.innerHTML = (memutar ? IKON_JEDA : IKON_MAIN) + (memutar ? 'Berhenti' : 'Putar Ayat'); sb.classList.toggle('playing', memutar); }
 }
+// Peta bunyi per ayat — SATU-SATUNYA sumber kebenaran kelas 'sedang-baca'.
+// Nilainya HANYA diubah peristiwa audio nyata: 'playing' menyalakan;
+// 'pause'/'ended'/'waiting' (macet jaringan)/'error'/'abort'/'emptied'
+// memadamkan. Kelas karena itu tidak bisa LENGKET: interupsi apa pun yang
+// tidak lewat tombol aplikasi (audio macet menunggu jaringan, jeda sistem,
+// berkas gagal) tetap melepas kelas, sehingga denyut isyarat ketuk hidup
+// lagi tanpa muat ulang. (Sebelumnya kelas diturunkan dari bendera paused
+// mentah dan 'waiting' tidak menyegarkannya sama sekali — audio yang macet
+// dalam keadaan tak-terjeda membiarkan kelas menempel dan denyut mati
+// sampai halaman dimuat ulang; laporan Ray 1 Des 2026. Pola yang sama
+// dengan alfatihah.html: keadaan diturunkan dari peristiwa di satu tempat.)
+const petaBunyi = {};
 function perbaruiSedangBaca(){
-  const jalan = AYAH_DATA.some((a,ai)=>{ const aa=ayahAudio[ai]; return aa && !aa.paused && !aa.ended; });
+  const jalan = AYAH_DATA.some((a,ai)=>petaBunyi[ai]===true);
   document.body.classList.toggle('sedang-baca', jalan);
 }
 AYAH_DATA.forEach((a,ai)=>{
   const aa = ayahAudio[ai]; if(!aa) return;
-  aa.addEventListener('playing', ()=>{ keadaanTombolAyat(ai, true); perbaruiSedangBaca(); });
-  aa.addEventListener('pause', ()=>{ keadaanTombolAyat(ai, false); perbaruiSedangBaca(); });
-  aa.addEventListener('ended', ()=>{ keadaanTombolAyat(ai, false); perbaruiSedangBaca(); });
-  aa.addEventListener('waiting', ()=>{ keadaanTombolAyat(ai, false); });
-  aa.addEventListener('error', ()=>{ keadaanTombolAyat(ai, false); perbaruiSedangBaca(); });
+  aa.addEventListener('playing', ()=>{ petaBunyi[ai]=true; keadaanTombolAyat(ai, true); perbaruiSedangBaca(); });
+  aa.addEventListener('pause', ()=>{ petaBunyi[ai]=false; keadaanTombolAyat(ai, false); perbaruiSedangBaca(); });
+  aa.addEventListener('ended', ()=>{ petaBunyi[ai]=false; keadaanTombolAyat(ai, false); perbaruiSedangBaca(); });
+  aa.addEventListener('waiting', ()=>{ petaBunyi[ai]=false; keadaanTombolAyat(ai, false); perbaruiSedangBaca(); });
+  aa.addEventListener('error', ()=>{ petaBunyi[ai]=false; keadaanTombolAyat(ai, false); perbaruiSedangBaca(); });
+  aa.addEventListener('abort', ()=>{ petaBunyi[ai]=false; perbaruiSedangBaca(); });
+  aa.addEventListener('emptied', ()=>{ petaBunyi[ai]=false; perbaruiSedangBaca(); });
 });
 function perbaruiProgres(idx){
   document.querySelectorAll('#storyProg .seg').forEach((s,i)=>s.classList.toggle('isi', i<=idx));
