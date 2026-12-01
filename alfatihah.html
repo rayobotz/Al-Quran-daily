@@ -21,12 +21,13 @@
   .ayah .w.active { background:#4a7a63; color:#fff; animation:pop .3s ease; }
   /* — Sorotan karaoke, bentuk TITIK CAHAYA (koreksi Ray 1 Des 2026): TANPA kotak/latar apa pun di belakang kata.
      Huruf kata yang sedang dibaca BERPENDAR saja (text-shadow hangat berlapis + warna huruf menguat), dan satu
-     TITIK CAHAYA melayang tepat di atas hurufnya, MELOMPAT dari kata ke kata mengikuti bacaan (data segmen quran.com). — */
+     TITIK CAHAYA melayang tepat di atas hurufnya, MENGALIR menyusuri huruf dari kata ke kata mengikuti bacaan (data segmen quran.com). — */
   .ayah .w.sorot { background:transparent; box-shadow:none; color:#2e5a43; text-shadow:0 0 6px rgba(168,203,182,.95), 0 0 18px rgba(74,122,99,.55), 0 0 30px rgba(74,122,99,.30); transition:text-shadow .15s ease, color .15s ease; }
   .spanel .sp-blok .ayah .w.sorot { background:transparent; box-shadow:none; color:#fffdf0; text-shadow:0 0 6px rgba(255,246,214,.95), 0 0 18px rgba(255,238,186,.85), 0 0 34px rgba(255,224,150,.55); transition:text-shadow .15s ease, color .15s ease; }
-  /* — Titik cahaya karaoke: lingkaran ±9px radial krem bercahaya + halo blur; posisi diatur JS (transform translate
-     ke tengah-atas kata aktif); lompatannya dianimasikan JS (WAAPI, lengkung memantul ±0,35s). Hanya tampil selama
-     murottal ayat itu berjalan; .redup = jeda waqf (diam di kata terakhir, sedikit meredup). — */
+  /* — Titik cahaya karaoke: lingkaran ±9px radial krem bercahaya + halo blur; posisi diatur JS SETIAP FRAME
+     (rAF): titik MENGALIR dari tepi kanan huruf ke tepi kiri huruf kata aktif menurut kemajuan segmen,
+     diredam eksponensial (tau ±90ms) — tanpa lompatan. Hanya tampil selama murottal ayat itu berjalan;
+     .redup = jeda waqf (diam di ujung kata terakhir, sedikit meredup). — */
   .titik { position:absolute; left:0; top:0; width:9px; height:9px; margin:-4.5px 0 0 -4.5px; border-radius:50%; background:radial-gradient(circle, #fffbe8 0%, #ffe9a8 38%, rgba(255,214,120,.55) 62%, rgba(255,214,120,0) 78%); box-shadow:0 0 10px 3px rgba(255,224,150,.65), 0 0 24px 9px rgba(255,214,120,.30); opacity:0; pointer-events:none; z-index:6; transition:opacity .25s ease; will-change:transform; }
   .titik.tampil { opacity:1; }
   .titik.redup { opacity:.38; }
@@ -57,6 +58,7 @@
   .grid .g .m { font-size:13.5px; font-weight:800; margin-top:3px; }
   footer { text-align:center; font-size:12px; color:#a89d85; line-height:1.7; margin-top:10px; }
   .backlink { display:inline-block; font-size:13px; font-weight:800; color:#3a5f4b; background:#edf2ec; padding:9px 16px; border-radius:999px; text-decoration:none; margin-bottom:20px; }
+  .pintu-makna { display:inline-block; font-size:14.5px; font-weight:800; color:#fff; background:#4a7a63; padding:12px 24px; border-radius:999px; text-decoration:none; box-shadow:0 3px 12px rgba(74,122,99,.28); }
   .sec { text-align:center; margin:38px 0 16px; }
   .sec .no { font-size:11.5px; letter-spacing:2px; font-weight:800; color:#4a7a63; text-transform:uppercase; }
   .sec h2 { font-size:20px; font-weight:800; margin-top:4px; }
@@ -212,14 +214,10 @@
     <div class="terjemah"><span class="lbl">Terjemahan Ayat (Kemenag RI)</span>“Dengan nama Allah Yang Maha Pengasih, Maha Penyayang.”</div>
   </div>
 
-  <div class="card">
-    <div class="terjemah" id="makna-1" style="text-align:left;"><span class="lbl">Makna Mendalam</span>
-    Al-Fatihah dibuka dengan basmalah. Para ulama berbeda pendapat tentang kedudukannya: Imam Syafi'i memandangnya sebagai ayat pertama Al-Fatihah, sedangkan Imam Malik dan Imam Abu Hanifah memandangnya sebagai pembuka dan pemisah antar-surah yang diturunkan tersendiri.
-    <br><br>
-    Terlepas dari perbedaan itu, basmalah mengajarkan satu hal yang sama: mulailah setiap perbuatan baik dengan menyebut nama Allah — sebagai pernyataan bahwa kita melakukannya karena Dia, dan hanya kepada-Nya kita memohon pertolongan dan berkah.
-    <br><br>
-    <span style="font-size:12px;color:#a29885;">Diringkas dari Tafsir Kemenag RI, surah Al-Fatihah ayat 1–2.</span>
-    </div>
+  <div class="card" style="text-align:center;">
+    <div class="terjemah" id="makna-1"><span class="lbl">Makna Mendalam</span></div>
+    <p style="font-size:15.5px; line-height:1.7;">Renungkan makna ketujuh ayat Al-Fatihah lebih dalam — diringkas dari Tafsir Kemenag RI, kini di halaman khususnya sendiri.</p>
+    <div style="margin-top:16px;"><a class="pintu-makna" href="makna-alfatihah.html">Baca Pendalaman Makna →</a></div>
   </div>
 
   <div class="card">
@@ -256,19 +254,6 @@
     <div class="terjemah"><span class="lbl">Terjemahan Ayat (Kemenag RI)</span>“Segala puji bagi Allah, Tuhan seluruh alam.”</div>
   </div>
 
-  <div class="card">
-    <div class="terjemah" style="text-align:left;"><span class="lbl">Makna Mendalam</span>
-    Ayat ini adalah pembuka Al-Qur'an, dan isinya pernyataan besar: <b>semua pujian yang sempurna hanya milik Allah</b>. Kata <i>al-ḥamdu</i> memakai “al-” yang berarti keseluruhan — bukan sebagian pujian, melainkan segala puji, karena segala nikmat dan kebaikan pada akhirnya bersumber dari-Nya, baik lewat perantara manusia maupun tidak.
-    <br><br>
-    Allah lalu memperkenalkan diri-Nya sebagai <b>Rabb al-'ālamīn</b> — Pemelihara seluruh alam. Kata <i>Rabb</i> dalam tafsir berarti yang menciptakan, memiliki, mengatur, dan mendidik makhluk-Nya tahap demi tahap sampai sempurna, seperti pemelihara yang tidak pernah lepas tangan. <i>Al-'ālamīn</i> mencakup semua alam: manusia, jin, malaikat, hewan, dan seluruh ciptaan.
-    <br><br>
-    Karena itu ayat ini dibaca setiap rakaat salat: sebelum meminta apa pun, seorang hamba diajak mengakui dulu siapa yang ia hadapi — Pemberi segala nikmat yang memelihara seluruh alam, termasuk dirinya.
-    <br><br>
-    <i>Pelajaran (refleksi): bersyukur bukan sekadar ucapan, tapi kesadaran bahwa tidak ada satu pun kebaikan dalam hidup kita yang berdiri sendiri tanpa pemeliharaan-Nya.</i>
-    <br><br>
-    <span style="font-size:12px;color:#a29885;">Diringkas dari Tafsir Kemenag RI dan Tafsir Ibnu Katsir, surah Al-Fatihah ayat 2.</span>
-    </div>
-  </div>
 
   <div class="card">
     <div class="grid" id="grid2"></div>
@@ -304,15 +289,6 @@
     <div class="terjemah"><span class="lbl">Terjemahan Ayat (Kemenag RI)</span>“Yang Maha Pengasih, Maha Penyayang.”</div>
   </div>
 
-  <div class="card">
-    <div class="terjemah" style="text-align:left;"><span class="lbl">Makna Mendalam</span>
-    Sesudah menyebut diri-Nya Tuhan seluruh alam, Allah mengulang sifat ar-Raḥmān ar-Raḥīm. Pengulangan ini mengingatkan hamba kepada nikmat dan karunia-Nya yang berlipat-ganda, sekaligus menghapus bayangan bahwa Tuhan adalah penguasa yang ganas dan sewenang-wenang seperti raja-raja yang zalim.
-    <br><br>
-    Ketuhanan Allah terhadap hamba-Nya berdasar cinta dan kasih sayang. Karena itu manusia menyembah-Nya dengan hati yang aman dan tenteram, dan diajak meneladani sifat itu: mendasarkan pergaulan dan tingkah laku kepada sesama — bahkan kepada hewan — di atas cinta dan kasih sayang.
-    <br><br>
-    <span style="font-size:12px;color:#a29885;">Diringkas dari Tafsir Kemenag RI, surah Al-Fatihah ayat 3.</span>
-    </div>
-  </div>
 
   <div class="card">
     <div class="grid" id="grid3"></div>
@@ -348,15 +324,6 @@
     <div class="terjemah"><span class="lbl">Terjemahan Ayat (Kemenag RI)</span>“Pemilik hari pembalasan.”</div>
   </div>
 
-  <div class="card">
-    <div class="terjemah" style="text-align:left;"><span class="lbl">Makna Mendalam</span>
-    Sesudah sifat-sifat-Nya yang penuh kasih, Allah menyebut satu sifat lagi: Penguasa hari pembalasan. Maksudnya, kekuasaan Allah atas alam ini tidak berhenti di dunia saja, tetapi berlanjut sampai hari akhir.
-    <br><br>
-    Ayat ini menyeimbangkan ayat-ayat sebelumnya: Allah Maha Pengasih dan Maha Penyayang, dan Dia pula yang berkuasa penuh memberi balasan yang adil. Rasa aman karena kasih sayang-Nya berjalan beriringan dengan rasa tanggung jawab atas setiap amal.
-    <br><br>
-    <span style="font-size:12px;color:#a29885;">Diringkas dari Tafsir Kemenag RI, surah Al-Fatihah ayat 4.</span>
-    </div>
-  </div>
 
   <div class="card">
     <div class="grid" id="grid4"></div>
@@ -392,15 +359,6 @@
     <div class="terjemah"><span class="lbl">Terjemahan Ayat (Kemenag RI)</span>“Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami mohon pertolongan.”</div>
   </div>
 
-  <div class="card">
-    <div class="terjemah" style="text-align:left;"><span class="lbl">Makna Mendalam</span>
-    Inilah poros Al-Fatihah. Ayat-ayat sebelumnya menyebut sifat-sifat kesempurnaan Allah — Pemelihara seluruh alam, Maha Pengasih, Maha Penyayang, Penguasa hari pembalasan. Karena hanya Dia yang memiliki sifat-sifat itu, pada ayat ini hamba diajari mengikrarkan: hanya kepada Engkau kami menyembah, dan hanya kepada Engkau kami memohon pertolongan.
-    <br><br>
-    Kata “hanya kepada-Mu” diulang dua kali — menegaskan bahwa ibadah dan permohonan tolong masing-masing khusus dihadapan Allah, tidak dibagi kepada siapa pun.
-    <br><br>
-    <span style="font-size:12px;color:#a29885;">Diringkas dari Tafsir Kemenag RI, surah Al-Fatihah ayat 5.</span>
-    </div>
-  </div>
 
   <div class="card">
     <div class="grid" id="grid5"></div>
@@ -436,15 +394,6 @@
     <div class="terjemah"><span class="lbl">Terjemahan Ayat (Kemenag RI)</span>“Tunjukilah kami jalan yang lurus.”</div>
   </div>
 
-  <div class="card">
-    <div class="terjemah" style="text-align:left;"><span class="lbl">Makna Mendalam</span>
-    Sesudah ikrar ibadah dan permohonan tolong, hamba diajari meminta hal yang paling ia butuhkan: hidayah menuju jalan yang lurus. Hidayah ialah petunjuk yang menyampaikan seseorang kepada tujuannya dengan baik.
-    <br><br>
-    Allah telah memberi manusia bermacam hidayah — mulai dari naluri yang dibawa sejak lahir, sampai petunjuk agama. Permintaan ini diulang dalam setiap rakaat salat, karena manusia selalu memerlukan bimbingan: untuk mengetahui jalannya, dan untuk tetap berjalan di atasnya.
-    <br><br>
-    <span style="font-size:12px;color:#a29885;">Diringkas dari Tafsir Kemenag RI, surah Al-Fatihah ayat 6.</span>
-    </div>
-  </div>
 
   <div class="card">
     <div class="grid" id="grid6"></div>
@@ -480,15 +429,6 @@
     <div class="terjemah"><span class="lbl">Terjemahan Ayat (Kemenag RI)</span>“(yaitu) jalan orang-orang yang telah Engkau beri nikmat kepadanya; bukan (jalan) mereka yang dimurkai, dan bukan (pula jalan) mereka yang sesat.”</div>
   </div>
 
-  <div class="card">
-    <div class="terjemah" style="text-align:left;"><span class="lbl">Makna Mendalam</span>
-    Ayat penutup ini menerangkan jalan lurus itu dengan teladan nyata: jalan orang-orang yang telah diberi nikmat — para nabi, ṣiddīqīn, syuhada, dan orang-orang saleh dari umat-umat terdahulu. Kita diajari memohon agar diberi taufik dan bimbingan sebagaimana mereka telah dibimbing: berbahagia dalam keyakinan, menjalankan ajaran agama, dan berakhlak mulia.
-    <br><br>
-    Dan kita memohon dijauhkan dari dua jalan lain: jalan orang yang dimurkai, dan jalan orang yang sesat — seraya mengambil pelajaran dari sejarah umat terdahulu, karena tidak ada yang lebih besar pengaruhnya bagi jiwa selain contoh dan perbandingan dari kisah-kisah mereka.
-    <br><br>
-    <span style="font-size:12px;color:#a29885;">Diringkas dari Tafsir Kemenag RI, surah Al-Fatihah ayat 7.</span>
-    </div>
-  </div>
 
   <div class="card">
     <div class="grid" id="grid7"></div>
@@ -541,7 +481,7 @@ function putarAyat(idx, btn){
 }
 murottal.onended = ()=>{ resetTombolAyat(); bersihSorot(); };
 murottal.addEventListener('pause', ()=>bersihSorot());
-murottal.addEventListener('timeupdate', ()=>segarkanSorot());
+murottal.addEventListener('timeupdate', ()=>segarkanSorot(performance.now()));
 // ===== Sorotan karaoke — murottal tunggal Alafasy (keputusan final Ray) =====
 // SEGMEN[ayat] = daftar [mulaiMs, selesaiMs] per kata — data segmen resmi API quran.com v4
 // untuk Alafasy (recitation 7), terverifikasi: jumlah segmen per ayat = jumlah kata AYAT_DATA
@@ -565,32 +505,40 @@ function terapkanSorot(k){
   if(biasa[k]){ biasa[k].classList.add('sorot'); sasaran.push(biasa[k]); }
   const sp = STORY_SPANS[sorotIdx];
   if(sp && sp[k]){ sp[k].classList.add('sorot'); sasaran.push(sp[k]); }
-  // Titik di wadah ayat lain (ayat sebelumnya) padam; titik di wadah sasaran melompat ke kata ini.
+  // Titik di wadah ayat lain (ayat sebelumnya) padam; titik di wadah sasaran
+  // diposisikan & digerakkan setiap frame oleh alirkanTitik() (mengalir, bukan melompat).
   const wadahSasaran = new Set();
   sasaran.forEach(el=>{ const w = el.closest('.ayah'); if(w) wadahSasaran.add(w); });
   semuaTitik.forEach(t=>{ if(!wadahSasaran.has(t.parentElement)) t.classList.remove('tampil','redup'); });
-  sasaran.forEach(el=>posisikanTitik(el, true));
 }
 function bersihSorot(){
   sorotKata = -1; sorotIdx = 0;
   document.querySelectorAll('.w.sorot').forEach(el=>el.classList.remove('sorot'));
   sembunyikanTitik();
 }
-function segarkanSorot(){
+let sorotFrameTerakhir = 0;
+function segarkanSorot(now){
   if(murottal.paused || murottal.ended || !sorotIdx) return;
   const segs = segmenAktif(); if(!segs) return;
   const ms = murottal.currentTime * 1000;
   const k = kataSorotPada(segs, ms);
   terapkanSorot(k);
   if(k >= 0){
-    // Jeda waqf: posisi bacaan sudah melewati akhir segmen kata ini -> titik diam di kata terakhir, sedikit meredup.
+    // Jeda waqf: posisi bacaan sudah melewati akhir segmen kata ini -> titik diam di ujung kata terakhir, sedikit meredup.
     const jeda = ms > segs[k][1];
-    semuaTitik.forEach(t=>{ if(t.classList.contains('tampil')) t.classList.toggle('redup', jeda); });
+    const tNow = (typeof now === 'number') ? now : performance.now();
+    const dt = sorotFrameTerakhir ? Math.min(100, Math.max(1, tNow - sorotFrameTerakhir)) : 16;
+    sorotFrameTerakhir = tNow;
+    alirkanTitik(k, jeda, dt);
   }
 }
 // ===== Titik cahaya karaoke — satu titik per wadah ayat (.ayah), melayang di atas kata aktif =====
-// Posisi dihitung dari posisi NYATA elemen kata (Range huruf rapat -> getBoundingClientRect relatif
-// terhadap wadah .ayah yang position:relative), jadi arah RTL dan baris-baris ayat tertangani apa adanya.
+// GERAK MENGALIR (koreksi Ray 1 Des 2026): bukan lagi lompatan diskret per kata — posisi titik
+// diperbarui setiap frame (rAF) menuju target yang DIINTERPOLASI menyusuri kotak huruf kata aktif
+// menurut kemajuan segmennya (Arab kanan-ke-kiri: dari tepi kanan huruf ke tepi kiri huruf), lalu
+// diredam eksponensial (tau ±90ms) agar awal/akhir gerak lembut tanpa sentakan. Posisi dihitung dari
+// posisi NYATA elemen kata (Range huruf rapat -> getBoundingClientRect relatif terhadap wadah .ayah
+// yang position:relative), jadi arah RTL dan baris-baris ayat tertangani apa adanya.
 const GERAK_KURANG = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const semuaTitik = [];
 const titikPerWadah = new WeakMap();
@@ -611,48 +559,78 @@ function kotakKata(el){
   }catch(e){}
   return el.getBoundingClientRect();
 }
-function posisikanTitik(kataEl, lompat){
-  const wadah = kataEl.closest('.ayah'); if(!wadah) return;
-  const c = wadah.getBoundingClientRect(); if(!c.width) return; // permukaan tersembunyi (story tertutup) — lewati, dihitung lagi saat panel aktif
+function posisiTargetTitik(kataEl){
+  // Target titik pada kata ini: menurut kemajuan segmen kata aktif, titik menyusuri kotak huruf
+  // dari tepi KANAN ke tepi KIRI (Arab dibaca kanan-ke-kiri); ±7px di atas huruf.
+  const wadah = kataEl.closest('.ayah'); if(!wadah) return null;
+  const c = wadah.getBoundingClientRect(); if(!c.width) return null; // permukaan tersembunyi (story tertutup) — lewati, dihitung lagi saat panel aktif
   const b = kotakKata(kataEl);
-  const x = b.left + b.width/2 - c.left;
-  const y = b.top - c.top - 7;
-  const t = titikUntuk(wadah);
-  const sedangTampil = t.classList.contains('tampil');
-  if(sedangTampil && lompat && !GERAK_KURANG && typeof t._x === 'number' && (Math.abs(x - t._x) > 2 || Math.abs(y - t._y) > 2)){
-    // MELOMPAT: lengkung naik ±15px di tengah perjalanan, ±0,35s — bukan geser datar.
-    const x0 = t._x, y0 = t._y;
-    t.getAnimations().forEach(a=>a.cancel());
-    t.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-    t.animate([
-      { transform:'translate(' + x0 + 'px,' + y0 + 'px)' },
-      { transform:'translate(' + ((x0 + x)/2) + 'px,' + (Math.min(y0, y) - 15) + 'px)', offset:.5 },
-      { transform:'translate(' + x + 'px,' + y + 'px)' }
-    ], { duration:350, easing:'ease-out' });
+  let x;
+  if(GERAK_KURANG){
+    x = b.left + b.width/2 - c.left; // gerak dikurangi: langsung ke tengah kata aktif, tanpa aliran
   } else {
-    t.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    const segs = segmenAktif();
+    let p = 1;
+    if(segs && sorotKata >= 0 && segs[sorotKata]){
+      const s = segs[sorotKata];
+      const ms = murottal.currentTime * 1000;
+      p = s[1] > s[0] ? Math.min(1, Math.max(0, (ms - s[0]) / (s[1] - s[0]))) : 1;
+    }
+    x = (b.right - c.left) - p * b.width;
   }
-  t._x = x; t._y = y;
+  return { wadah: wadah, x: x, y: b.top - c.top - 7 };
+}
+function jepretTitik(kataEl){
+  // Pasang titik tepat di target saat ini (kemunculan pertama / hitung ulang) — tanpa aliran.
+  const tg = posisiTargetTitik(kataEl); if(!tg) return;
+  const t = titikUntuk(tg.wadah);
+  t._gx = tg.x; t._gy = tg.y; t._x = tg.x; t._y = tg.y;
+  t.style.transform = 'translate(' + tg.x + 'px,' + tg.y + 'px)';
   t.classList.add('tampil');
 }
+function alirkanTitik(k, jeda, dt){
+  // Inti gerak mengalir: setiap frame, posisi titik (t._gx/t._gy) bergerak menuju target interpolasi
+  // segmen dengan redaman eksponensial (tau ±90ms): pos += (target - pos) * (1 - exp(-dt/tau)).
+  const sasaran = [];
+  const biasa = document.querySelectorAll('#ayah' + sorotIdx + ' .w');
+  if(biasa[k]) sasaran.push(biasa[k]);
+  const sp = STORY_SPANS[sorotIdx];
+  if(sp && sp[k]) sasaran.push(sp[k]);
+  const faktor = GERAK_KURANG ? 1 : (1 - Math.exp(-dt / 90));
+  sasaran.forEach(el=>{
+    const tg = posisiTargetTitik(el); if(!tg) return;
+    const t = titikUntuk(tg.wadah);
+    if(typeof t._gx !== 'number' || !t.classList.contains('tampil')){
+      t._gx = tg.x; t._gy = tg.y; // baru muncul: jepret ke target, jangan terbang dari posisi lama
+    } else {
+      t._gx += (tg.x - t._gx) * faktor;
+      t._gy += (tg.y - t._gy) * faktor;
+    }
+    t._x = t._gx; t._y = t._gy;
+    t.style.transform = 'translate(' + t._gx + 'px,' + t._gy + 'px)';
+    t.classList.add('tampil');
+    t.classList.toggle('redup', jeda);
+  });
+}
 function sembunyikanTitik(){
-  semuaTitik.forEach(t=>{ t.classList.remove('tampil','redup'); t.getAnimations().forEach(a=>a.cancel()); });
+  semuaTitik.forEach(t=>{ t.classList.remove('tampil','redup'); delete t._gx; delete t._gy; });
 }
 function segarPosisiTitik(){
-  // Hitung ulang tanpa lompatan: panel story berubah / jendela berubah ukuran / fon selesai dimuat.
+  // Hitung ulang (jepret ke target saat ini): panel story berubah / jendela berubah ukuran / fon selesai dimuat.
   if(!sorotIdx || sorotKata < 0) return;
   const biasa = document.querySelectorAll('#ayah' + sorotIdx + ' .w');
-  if(biasa[sorotKata]) posisikanTitik(biasa[sorotKata], false);
+  if(biasa[sorotKata]) jepretTitik(biasa[sorotKata]);
   const sp = STORY_SPANS[sorotIdx];
-  if(sp && sp[sorotKata]) posisikanTitik(sp[sorotKata], false);
+  if(sp && sp[sorotKata]) jepretTitik(sp[sorotKata]);
 }
 window.addEventListener('resize', ()=>segarPosisiTitik());
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(()=>segarPosisiTitik());
 function putarSorot(){
   cancelAnimationFrame(sorotRaf);
-  const langkah = ()=>{
+  sorotFrameTerakhir = 0;
+  const langkah = (now)=>{
     if(murottal.paused || murottal.ended){ bersihSorot(); return; }
-    segarkanSorot();
+    segarkanSorot(now);
     sorotRaf = requestAnimationFrame(langkah);
   };
   sorotRaf = requestAnimationFrame(langkah);
@@ -912,7 +890,7 @@ buatBedah(7, [
   }
 ]);
 
-// ===== Mode Story — hanya ayat (Makna Mendalam tetap di halaman biasa) =====
+// ===== Mode Story — hanya ayat (Makna Mendalam kini halaman khusus: makna-alfatihah.html) =====
 // Panel dibangun dari AYAT_DATA (data kata yang sama dengan halaman biasa)
 // dan terjemahan yang dibaca dari kartu terjemahan di halaman — satu sumber kebenaran.
 const TERJEMAHAN = [];
@@ -1015,7 +993,7 @@ function bangunStory(){
     };
     track.appendChild(p);
   }
-  // Panel penutup — pintu ke pendalaman di halaman biasa (Makna Mendalam tetap di sana)
+  // Panel penutup — pintu ke halaman khusus Pendalaman Makna & ke bedah kata lengkap
   const pT = document.createElement('section'); pT.className='spanel sp-tutup'; pT.setAttribute('data-idx','8');
   lapisLatar(pT, bgSrc, POSISI_LATAR[0]);
   const labT = document.createElement('div'); labT.className='sp-label'; labT.textContent='Penutup'; pT.appendChild(labT);
@@ -1023,7 +1001,7 @@ function bangunStory(){
   const subT = document.createElement('div'); subT.className='sp-tutup-sub'; subT.textContent='Lanjutkan dengan memahami maknanya lebih dalam, atau bedah lagi kata-katanya satu per satu.'; pT.appendChild(subT);
   const wrapT = document.createElement('div'); wrapT.className='sp-pintu-wrap';
   const bMakna = document.createElement('button'); bMakna.className='sp-pintu'; bMakna.textContent='Pendalaman Makna';
-  bMakna.onclick = ()=>{ tutupStory(); gulirKeId('makna-1'); };
+  bMakna.onclick = ()=>{ window.location.href = 'makna-alfatihah.html'; };
   const bBedah = document.createElement('button'); bBedah.className='sp-pintu'; bBedah.textContent='Bedah Kata Lengkap';
   bBedah.onclick = ()=>{ tutupStory(); gulirKeId('grid1'); };
   wrapT.appendChild(bMakna); wrapT.appendChild(bBedah); pT.appendChild(wrapT);
