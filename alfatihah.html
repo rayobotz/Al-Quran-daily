@@ -491,7 +491,7 @@
 
   <div style="text-align:center; margin-top:22px;"><a class="backlink" href="index.html">← Kembali ke Beranda</a></div>
 
-  <footer>Teks Arab &amp; terjemahan ayat: quran.com (terjemahan Kemenag RI).<br>Arti per kata: quran.com (kata per kata Bahasa Indonesia), diselaraskan dengan terjemahan resmi tersebut.<br>Makna mendalam diringkas dari Tafsir Kemenag RI (ayat 2 juga dari Tafsir Ibnu Katsir).<br>Audio kata: quran.com · Audio murottal: quran.com (rekaman qari Husary — versi pengajar, Alafasy, dan Minshawi — murattal).<div style="border-top:1px solid rgba(125,116,102,.25); margin-top:14px; padding-top:12px; font-size:13px; color:#a29885; text-align:center;">&copy; 2026 Al-Quran Daily &middot; Dibuat oleh Ray Obotz</div></footer>
+  <footer>Teks Arab &amp; terjemahan ayat: quran.com (terjemahan Kemenag RI).<br>Arti per kata: quran.com (kata per kata Bahasa Indonesia), diselaraskan dengan terjemahan resmi tersebut.<br>Makna mendalam diringkas dari Tafsir Kemenag RI (ayat 2 juga dari Tafsir Ibnu Katsir).<br>Audio kata: quran.com · Audio murottal: EveryAyah &amp; quran.com (rekaman qari Husary — versi pengajar, Alafasy, dan Minshawi — murattal).<div style="border-top:1px solid rgba(125,116,102,.25); margin-top:14px; padding-top:12px; font-size:13px; color:#a29885; text-align:center;">&copy; 2026 Al-Quran Daily &middot; Dibuat oleh Ray Obotz</div></footer>
 </div>
 
 <div id="storyMode" hidden>
@@ -516,9 +516,9 @@ function pop(){
 }
 const wordAudio = new Audio();
 const QARI = [
-  { url:'https://mirrors.quranicaudio.com/everyayah/Husary_Muallim_128kbps/001' },
+  { url:'https://everyayah.com/data/Husary_Muallim_128kbps/001' },
   { url:'https://audio.qurancdn.com/Alafasy/mp3/001' },
-  { url:'https://audio.qurancdn.com/Minshawi/Murattal/mp3/001' }
+  { url:'https://everyayah.com/data/Minshawy_Murattal_128kbps/001' }
 ];
 let qariAktif = 0;
 const murottal = new Audio();
@@ -541,12 +541,11 @@ function putarAyat(idx, btn){
 murottal.onended = ()=>{ resetTombolAyat(); bersihSorot(); };
 murottal.addEventListener('pause', ()=>bersihSorot());
 murottal.addEventListener('timeupdate', ()=>segarkanSorot());
-// ===== Sorotan karaoke =====
+// ===== Sorotan karaoke (KHUSUS Alafasy — keputusan Ray; Husary & Minshawi tanpa sorotan) =====
 // SEGMEN[qari][ayat] = daftar [mulaiMs, selesaiMs] per kata — data segmen resmi API quran.com v4
-// (recitation 12 = Husary Mu'allim, 7 = Alafasy, 9 = Minshawi Murattal), terverifikasi:
-// jumlah segmen per ayat = jumlah kata AYAT_DATA (4,4,2,3,4,3,9 = 29) dan berkas audionya
-// byte-identik (MD5) dengan berkas yang dirujuk quran.com.
-const SEGMEN = {"0":{"1":[[0,820],[830,1520],[1530,2790],[2800,4240]],"2":[[250,1060],[1070,1950],[1960,2660],[2670,4360]],"3":[[250,1570],[1580,2990]],"4":[[250,1160],[1170,1800],[1810,2980]],"5":[[250,1380],[1390,2320],[2330,3820],[3830,5430]],"6":[[50,780],[790,1940],[1950,3940]],"7":[[450,1050],[1060,2070],[2080,3160],[3170,4300],[8400,8700],[8710,10330],[10340,11500],[11510,11870],[11880,16640]]},"1":{"1":[[60,610],[620,1310],[1320,2450],[2460,5970]],"2":[[80,960],[970,1800],[1810,2460],[2470,5140]],"3":[[40,1230],[1240,4160]],"4":[[60,840],[850,1400],[1410,4280]],"5":[[30,970],[980,1710],[1720,2870],[2880,6290]],"6":[[30,670],[680,1630],[1640,5120]],"7":[[30,740],[750,1700],[1710,2620],[2630,3590],[3600,4210],[4220,5290],[5300,6320],[6330,6630],[6640,12320]]},"2":{"1":[[600,930],[940,1630],[1640,2730],[2740,4170]],"2":[[800,1710],[1720,2630],[2640,3290],[3300,4890]],"3":[[800,2080],[2090,3700]],"4":[[0,1720],[1730,2320],[2330,3570]],"5":[[1000,2040],[2050,2860],[2870,4120],[4130,5570]],"6":[[900,1490],[1500,2660],[2670,4390]],"7":[[950,1680],[1690,2760],[2770,3770],[3780,4900],[4910,5500],[5510,6780],[6790,7810],[7820,8290],[8300,10630]]}};
+// untuk Alafasy (recitation 7), terverifikasi: jumlah segmen per ayat = jumlah kata AYAT_DATA
+// (4,4,2,3,4,3,9 = 29) dan berkas audionya byte-identik (MD5) dengan berkas rujukan quran.com.
+const SEGMEN = {"1":{"1":[[60,610],[620,1310],[1320,2450],[2460,5970]],"2":[[80,960],[970,1800],[1810,2460],[2470,5140]],"3":[[40,1230],[1240,4160]],"4":[[60,840],[850,1400],[1410,4280]],"5":[[30,970],[980,1710],[1720,2870],[2880,6290]],"6":[[30,670],[680,1630],[1640,5120]],"7":[[30,740],[750,1700],[1710,2620],[2630,3590],[3600,4210],[4220,5290],[5300,6320],[6330,6630],[6640,12320]]}};
 const STORY_SPANS = {}; // diisi bangunStory(): STORY_SPANS[idx] = daftar span kata panel story
 let sorotIdx = 0, sorotKata = -1, sorotRaf = 0;
 function segmenAktif(){ const per = SEGMEN[qariAktif]; return per ? (per[sorotIdx] || null) : null; }
