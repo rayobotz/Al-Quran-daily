@@ -755,6 +755,12 @@ function bangunStory(){
             const aa = ayahAudio[idx-1];
             if(panelAktifStory===idx && storySuara && !document.getElementById('storyMode').hidden && aa && aa.paused){
               putarAyatStory(idx, storyBtnAyat[idx]);
+            } else if(aa && !aa.paused && niatPutarPanel===idx){
+              // Ayat panel ini ternyata sudah berbunyi lewat gestur pelepasan
+              // (sinkronkanPanelDariGestur) sebelum timer ini menembak: niat
+              // yang dipasang pengamat di atas sudah terpenuhi — bersihkan,
+              // jangan biarkan menggantung sampai bacaan selesai.
+              niatPutarPanel = 0;
             }
           }, 150);
         }
@@ -817,6 +823,47 @@ function cobaNiatPutar(e){
   const aa = ayahAudio[idx-1];
   if(aa && aa.paused && wordAudio.paused) putarAyatStory(idx, storyBtnAyat[idx]);
 }
+// ===== Sinkronisasi panel di DALAM gestur pelepasan (pola alfatihah) =====
+// Cacat masuk ayat pertama (laporan Ray 1 Des 2026, terbukti di harness
+// emulasi gestur iOS): pada geseran alami, snap menyelesaikan gulir SETELAH
+// jari terangkat — IntersectionObserver & niat lahir di luar gestur, timer
+// play()-nya ditolak browser, dan niat menggantung tanpa gestur tersisa;
+// ayat pertama baru berbunyi setelah pengguna memutar ke ayat lain lalu
+// kembali. Obatnya: ayat panel TUJUAN diputar sinkron di dalam handler
+// pelepasan jari itu sendiri. Tujuan dihitung dari panel awal gestur +
+// ARAH perpindahan gulir (snap mandatory + snap-stop: satu gestur gulir
+// berpindah tepat satu panel); kekeliruan arah pada seretan ragu yang
+// snap-kembali dikoreksi sendiri oleh IntersectionObserver sesaat setelahnya.
+let gulirAwalPanel = 0;
+let gulirAwalTop = 0;
+function catatAwalGestur(){
+  const sm = document.getElementById('storyMode');
+  gulirAwalPanel = panelAktifStory;
+  gulirAwalTop = sm ? sm.scrollTop : 0;
+}
+function sinkronkanPanelDariGestur(e){
+  if(e && e.target && e.target.closest && e.target.closest('button, .w, .g')) return;
+  const sm = document.getElementById('storyMode');
+  if(!sm || sm.hidden || !storySuara || !suaraTerbuka) return;
+  const selisih = sm.scrollTop - gulirAwalTop;
+  if(Math.abs(selisih) <= 10) return; // bukan guliran — cobaNiatPutar yang berwenang
+  let tujuan;
+  const terdekat = Math.round(sm.scrollTop / sm.clientHeight);
+  if(Math.abs(sm.scrollTop - terdekat * sm.clientHeight) <= 2 && terdekat !== gulirAwalPanel){
+    // Gulir sudah menempel utuh di panel lain (lompatan jauh dalam satu
+    // gestur, mis. roda tetikus cepat): panel terdekat itulah tujuannya.
+    tujuan = terdekat;
+  } else {
+    // Tengah seretan/snap: arah gerak menentukan (satu gestur = satu panel).
+    tujuan = gulirAwalPanel + (selisih > 0 ? 1 : -1);
+  }
+  if(tujuan < 0) tujuan = 0;
+  if(tujuan > 6) tujuan = 6;
+  if(tujuan < 1 || tujuan > 5){ niatPutarPanel = 0; return; } // sampul/penutup: tidak ada yang diputar
+  niatPutarPanel = tujuan;
+  const aa = ayahAudio[tujuan-1];
+  if(aa && aa.paused && wordAudio.paused) putarAyatStory(tujuan, storyBtnAyat[tujuan]);
+}
 function bukaStory(){
   bangunStory();
   panelAktifStory = 0;
@@ -866,6 +913,13 @@ if(overlayStory.addEventListener){
   overlayStory.addEventListener('touchstart', cobaNiatPutar, {passive:true});
   overlayStory.addEventListener('touchend', cobaNiatPutar);
   overlayStory.addEventListener('pointerup', cobaNiatPutar);
+  // Awal gestur dicatat untuk sinkronisasi arah; pelepasan jari memutar ayat
+  // panel tujuan gestur gulir itu di dalam tumpukan gesturnya sendiri
+  // (memperbaiki jalur masuk ayat pertama — lihat sinkronkanPanelDariGestur).
+  overlayStory.addEventListener('pointerdown', catatAwalGestur);
+  overlayStory.addEventListener('touchstart', catatAwalGestur, {passive:true});
+  overlayStory.addEventListener('touchend', sinkronkanPanelDariGestur);
+  overlayStory.addEventListener('pointerup', sinkronkanPanelDariGestur);
 }
 // Isyarat ketuk di halaman biasa: kata pertama ayat 1 berdenyut lembut sampai
 // ketukan kata pertama di halaman itu (satu kata saja, tidak berlebihan).
