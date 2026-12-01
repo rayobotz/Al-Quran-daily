@@ -19,6 +19,9 @@
   .ayah .w { cursor:pointer; padding:3px 7px; border-radius:10px; transition:background .25s,color .25s; display:inline-block; }
   .ayah .w:hover { background:#e7efe7; }
   .ayah .w.active { background:#4a7a63; color:#fff; animation:pop .3s ease; }
+  /* — Sorotan karaoke: kata yang sedang dibaca qari menyala lembut, berjalan mengikuti murottal (data segmen quran.com) — */
+  .ayah .w.sorot { background:rgba(74,122,99,.24); box-shadow:0 0 0 3px rgba(74,122,99,.16), 0 2px 12px rgba(74,122,99,.28); transition:background .12s ease, box-shadow .12s ease, color .25s; }
+  .spanel .ayah .w.sorot { background:rgba(168,203,182,.40); box-shadow:0 0 0 3px rgba(253,252,244,.28), 0 0 20px rgba(168,203,182,.55); }
   @keyframes pop { 0%{transform:scale(1);} 40%{transform:scale(1.09);} 100%{transform:scale(1);} }
   .hint { text-align:center; font-size:13px; color:#a29885; margin-top:12px; line-height:1.6; }
   .playrow { text-align:center; margin-top:16px; }
@@ -488,7 +491,7 @@
 
   <div style="text-align:center; margin-top:22px;"><a class="backlink" href="index.html">← Kembali ke Beranda</a></div>
 
-  <footer>Teks Arab &amp; terjemahan ayat: quran.com (terjemahan Kemenag RI).<br>Arti per kata: quran.com (kata per kata Bahasa Indonesia), diselaraskan dengan terjemahan resmi tersebut.<br>Makna mendalam diringkas dari Tafsir Kemenag RI (ayat 2 juga dari Tafsir Ibnu Katsir).<br>Audio kata: quran.com · Audio murottal: EveryAyah (rekaman qari Husary — versi pengajar, Alafasy, dan Minshawi — murattal).<div style="border-top:1px solid rgba(125,116,102,.25); margin-top:14px; padding-top:12px; font-size:13px; color:#a29885; text-align:center;">&copy; 2026 Al-Quran Daily &middot; Dibuat oleh Ray Obotz</div></footer>
+  <footer>Teks Arab &amp; terjemahan ayat: quran.com (terjemahan Kemenag RI).<br>Arti per kata: quran.com (kata per kata Bahasa Indonesia), diselaraskan dengan terjemahan resmi tersebut.<br>Makna mendalam diringkas dari Tafsir Kemenag RI (ayat 2 juga dari Tafsir Ibnu Katsir).<br>Audio kata: quran.com · Audio murottal: quran.com (rekaman qari Husary — versi pengajar, Alafasy, dan Minshawi — murattal).<div style="border-top:1px solid rgba(125,116,102,.25); margin-top:14px; padding-top:12px; font-size:13px; color:#a29885; text-align:center;">&copy; 2026 Al-Quran Daily &middot; Dibuat oleh Ray Obotz</div></footer>
 </div>
 
 <div id="storyMode" hidden>
@@ -513,27 +516,73 @@ function pop(){
 }
 const wordAudio = new Audio();
 const QARI = [
-  { folder:'Husary_Muallim_128kbps' },
-  { folder:'Alafasy_128kbps' },
-  { folder:'Minshawy_Murattal_128kbps' }
+  { url:'https://mirrors.quranicaudio.com/everyayah/Husary_Muallim_128kbps/001' },
+  { url:'https://audio.qurancdn.com/Alafasy/mp3/001' },
+  { url:'https://audio.qurancdn.com/Minshawi/Murattal/mp3/001' }
 ];
 let qariAktif = 0;
 const murottal = new Audio();
 let murottalIdx = 0;
-function urlAyat(idx){ return 'https://everyayah.com/data/' + QARI[qariAktif].folder + '/001' + String(idx).padStart(3,'0') + '.mp3'; }
+function urlAyat(idx){ return QARI[qariAktif].url + String(idx).padStart(3,'0') + '.mp3'; }
 const IKON_MAIN = '<svg class="ic-main" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
 const IKON_JEDA = '<svg class="ic-main" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg>';
 const IKON_SUARA = '<svg class="ic-suara" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5.2 6.6 9H3.4v6h3.2L11 18.8z" fill="currentColor" stroke="none"/><path d="M15.2 9.8a3.6 3.6 0 0 1 0 4.4"/><path d="M17.8 7.4a7 7 0 0 1 0 9.2"/></svg>';
 const IKON_BISU = '<svg class="ic-bisu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5.2 6.6 9H3.4v6h3.2L11 18.8z" fill="currentColor" stroke="none"/><path d="M15.6 9.9l4.9 4.9M20.5 9.9l-4.9 4.9"/></svg>';
 function resetTombolAyat(){ document.querySelectorAll('.playbtn').forEach(b=>{ if(b.classList.contains('sp-play')){ b.innerHTML = IKON_MAIN + 'Dengar Ayat'; } else { b.textContent='🔊 Dengar Ayat'; } b.classList.remove('playing'); }); }
 function putarAyat(idx, btn){
-  if(murottalIdx===idx && !murottal.paused){ murottal.pause(); murottal.currentTime=0; resetTombolAyat(); return; }
+  if(murottalIdx===idx && !murottal.paused){ murottal.pause(); murottal.currentTime=0; resetTombolAyat(); bersihSorot(); return; }
   wordAudio.pause();
   murottal.src = urlAyat(idx); murottalIdx = idx;
+  sorotIdx = idx; sorotKata = -1;
   murottal.play().catch(()=>{});
+  putarSorot();
   resetTombolAyat(); if(btn.classList.contains('sp-play')){ btn.innerHTML = IKON_JEDA + 'Berhenti'; } else { btn.textContent='⏸ Berhenti'; } btn.classList.add('playing');
 }
-murottal.onended = resetTombolAyat;
+murottal.onended = ()=>{ resetTombolAyat(); bersihSorot(); };
+murottal.addEventListener('pause', ()=>bersihSorot());
+murottal.addEventListener('timeupdate', ()=>segarkanSorot());
+// ===== Sorotan karaoke =====
+// SEGMEN[qari][ayat] = daftar [mulaiMs, selesaiMs] per kata — data segmen resmi API quran.com v4
+// (recitation 12 = Husary Mu'allim, 7 = Alafasy, 9 = Minshawi Murattal), terverifikasi:
+// jumlah segmen per ayat = jumlah kata AYAT_DATA (4,4,2,3,4,3,9 = 29) dan berkas audionya
+// byte-identik (MD5) dengan berkas yang dirujuk quran.com.
+const SEGMEN = {"0":{"1":[[0,820],[830,1520],[1530,2790],[2800,4240]],"2":[[250,1060],[1070,1950],[1960,2660],[2670,4360]],"3":[[250,1570],[1580,2990]],"4":[[250,1160],[1170,1800],[1810,2980]],"5":[[250,1380],[1390,2320],[2330,3820],[3830,5430]],"6":[[50,780],[790,1940],[1950,3940]],"7":[[450,1050],[1060,2070],[2080,3160],[3170,4300],[8400,8700],[8710,10330],[10340,11500],[11510,11870],[11880,16640]]},"1":{"1":[[60,610],[620,1310],[1320,2450],[2460,5970]],"2":[[80,960],[970,1800],[1810,2460],[2470,5140]],"3":[[40,1230],[1240,4160]],"4":[[60,840],[850,1400],[1410,4280]],"5":[[30,970],[980,1710],[1720,2870],[2880,6290]],"6":[[30,670],[680,1630],[1640,5120]],"7":[[30,740],[750,1700],[1710,2620],[2630,3590],[3600,4210],[4220,5290],[5300,6320],[6330,6630],[6640,12320]]},"2":{"1":[[600,930],[940,1630],[1640,2730],[2740,4170]],"2":[[800,1710],[1720,2630],[2640,3290],[3300,4890]],"3":[[800,2080],[2090,3700]],"4":[[0,1720],[1730,2320],[2330,3570]],"5":[[1000,2040],[2050,2860],[2870,4120],[4130,5570]],"6":[[900,1490],[1500,2660],[2670,4390]],"7":[[950,1680],[1690,2760],[2770,3770],[3780,4900],[4910,5500],[5510,6780],[6790,7810],[7820,8290],[8300,10630]]}};
+const STORY_SPANS = {}; // diisi bangunStory(): STORY_SPANS[idx] = daftar span kata panel story
+let sorotIdx = 0, sorotKata = -1, sorotRaf = 0;
+function segmenAktif(){ const per = SEGMEN[qariAktif]; return per ? (per[sorotIdx] || null) : null; }
+function kataSorotPada(segs, ms){
+  // Kata terakhir yang segmennya sudah dimulai; jeda antarkata (mis. gaya mu'allim) -> sorotan bertahan di kata terakhir.
+  let k = -1;
+  for(let i=0;i<segs.length;i++){ if(ms >= segs[i][0]) k = i; else break; }
+  return k;
+}
+function terapkanSorot(k){
+  if(k === sorotKata) return; sorotKata = k;
+  document.querySelectorAll('.w.sorot').forEach(el=>el.classList.remove('sorot'));
+  if(k < 0 || !sorotIdx) return;
+  const biasa = document.querySelectorAll('#ayah' + sorotIdx + ' .w');
+  if(biasa[k]) biasa[k].classList.add('sorot');
+  const sp = STORY_SPANS[sorotIdx];
+  if(sp && sp[k]) sp[k].classList.add('sorot');
+}
+function bersihSorot(){
+  sorotKata = -1; sorotIdx = 0;
+  document.querySelectorAll('.w.sorot').forEach(el=>el.classList.remove('sorot'));
+}
+function segarkanSorot(){
+  if(murottal.paused || murottal.ended || !sorotIdx) return;
+  const segs = segmenAktif(); if(!segs) return;
+  terapkanSorot(kataSorotPada(segs, murottal.currentTime * 1000));
+}
+function putarSorot(){
+  cancelAnimationFrame(sorotRaf);
+  const langkah = ()=>{
+    if(murottal.paused || murottal.ended){ bersihSorot(); return; }
+    segarkanSorot();
+    sorotRaf = requestAnimationFrame(langkah);
+  };
+  sorotRaf = requestAnimationFrame(langkah);
+}
 function pilihQari(i){
   qariAktif = i;
   murottal.pause(); murottal.currentTime = 0; murottalIdx = 0;
@@ -866,6 +915,7 @@ function bangunStory(){
       s.onclick = ()=>pilihKataStory(idx, i, spans, info);
       ay.appendChild(s); spans.push(s);
     });
+    STORY_SPANS[idx] = spans;
     const blok = document.createElement('div'); blok.className='sp-blok';
     blok.appendChild(ay);
     const tr = document.createElement('div'); tr.className='sp-terjemah'; tr.textContent = TERJEMAHAN[idx-1] || ''; blok.appendChild(tr);
