@@ -482,6 +482,8 @@ const DASAR_AYAT = 'https://audio.qurancdn.com/Alafasy/mp3/001';
 const murottal = new Audio();
 let murottalIdx = 0;
 let murottalMemuat = 0; // idx ayat yang play()-nya sudah dipanggil & sedang dimuat; dilepas oleh event audio nyata ('playing'/'pause'/'ended'/'error')
+let murottalTerbuka = false; // elemen murottal sudah dibuka kunci: pernah play() di dalam gestur nyata / bacaan nyata berbunyi
+let sudahMancing = false; // pancingan kunci pada kunjungan ini sudah dicoba
 function urlAyat(idx){ return DASAR_AYAT + String(idx).padStart(3,'0') + '.mp3'; }
 const IKON_MAIN = '<svg class="ic-main" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
 const IKON_JEDA = '<svg class="ic-main" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg>';
@@ -524,7 +526,7 @@ function putarAyat(idx, btn){
   if(janji && janji.catch) janji.catch(()=>{ if(murottalMemuat===idx) murottalMemuat = 0; });
   putarSorot();
 }
-murottal.addEventListener('playing', ()=>{ audioMain = true; murottalMemuat = 0; segarkanTombolAyat(); });
+murottal.addEventListener('playing', ()=>{ audioMain = true; murottalTerbuka = true; murottalMemuat = 0; segarkanTombolAyat(); });
 murottal.addEventListener('pause', ()=>{ audioMain = false; murottalMemuat = 0; segarkanTombolAyat(); bersihSorot(); });
 murottal.addEventListener('ended', ()=>{ murottalMemuat = 0; resetTombolAyat(); bersihSorot(); });
 murottal.addEventListener('waiting', ()=>{ audioMain = false; segarkanTombolAyat(); });
@@ -1163,6 +1165,7 @@ function catatMulaiGestur(e){
   gesturMulai = { st: sm.scrollTop,
     interaktif: !!(e.target && e.target.closest && e.target.closest('.w,button,.sp-info')) };
   suaraTerbuka = true;
+  pancingSuara(); // gestur pertama pada overlay: buka kunci elemen audio sebelum apa pun
   // Sentuhan pada permukaan panel (bukan kata/tombol): pulihkan ayat panel yang tampil,
   // tetap di dalam gestur — menambal putaran timer yang sempat ditolak kebijakan browser.
   if(!gesturMulai.interaktif) sinkronkanPanelStory();
@@ -1174,9 +1177,30 @@ function akhirGestur(){
   gesturMulai = null;
   if(bergerak) sinkronkanPanelStory(); // guliran berakhir di panel baru -> putar ayatnya di dalam gestur
 }
+function pancingSuara(){
+  // Buka kunci elemen murottal di dalam gestur pengguna pertama (ketuk sampul "Sentuh
+  // untuk mulai", sentuhan pertama untuk menggeser, atau klik tombol Masuk Story):
+  // putar lalu jeda seketika dalam tugas yang sama sehingga tidak terdengar.
+  // Diagnosa laporan Ray (1 Des 2026): jalur masuk ayat 1 hanya bergantung pada timer
+  // IO — sinkronisasi gestur tidak dapat menolongnya (saat jari menyentuh, panel yang
+  // menetap masih sampul; saat jari terangkat, guliran belum menetap) — dan play() dari
+  // timer ditolak iOS karena elemen belum pernah terbuka kunci; penolakan itu tidak
+  // dicatat sebagai niat apa pun. Ayat 1 baru berbunyi setelah Ray ke ayat 2 (gestur di
+  // sana membuka kunci elemen lewat sinkronisasi panel yang menetap) lalu kembali.
+  // Setelah terpancing di gestur pertama, putaran timer panel mana pun menjadi sah.
+  if(murottalTerbuka || sudahMancing || !murottal.paused) return;
+  sudahMancing = true;
+  try{
+    if(murottalIdx === 0 && !murottal.src) murottal.src = urlAyat(1);
+    const j = murottal.play();
+    murottal.pause(); murottal.currentTime = 0;
+    if(j && j.catch) j.catch(()=>{ sudahMancing = false; }); // janji terpancing bisa gugur (AbortError) -> gestur berikut boleh mencoba lagi
+  }catch(e){ sudahMancing = false; }
+}
 function bukaKunciSuara(){
   // Dipanggil dari handler klik/sentuh (tumpukan gestur): sinkronkan langsung, tanpa timer.
   suaraTerbuka = true;
+  pancingSuara();
   sinkronkanPanelStory();
 }
 function bukaStory(){
