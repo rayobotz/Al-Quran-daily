@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kategori Kehidupan — Al-Quran Daily</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Nunito',sans-serif; background:#f8f5ec; color:#3b362d; font-size:16.5px; min-height:100vh; padding:28px 16px 56px; }
+  .wrap { max-width:520px; margin:0 auto; }
+  header { text-align:center; margin-bottom:30px; }
+  .hero-img { display:block; width:100%; height:auto; border-radius:24px; box-shadow:0 4px 24px rgba(59,54,45,.10); }
+  header .kicker { font-size:12px; letter-spacing:2.5px; font-weight:800; color:#4a7a63; text-transform:uppercase; margin-top:24px; }
+  header h1 { font-size:30px; font-weight:800; margin-top:8px; line-height:1.35; }
+  header .tagline { font-size:15.5px; color:#7d7466; margin-top:10px; line-height:1.7; }
+  .card { display:block; position:relative; background:#ffffff; border-radius:24px; padding:24px 22px 22px; box-shadow:0 2px 14px rgba(59,54,45,.05); margin-bottom:16px; text-decoration:none; color:inherit; border:1px solid rgba(125,116,102,.16); transition:border-color .25s, box-shadow .25s, transform .25s; }
+  .card:hover { border-color:rgba(74,122,99,.55); box-shadow:0 6px 22px rgba(59,54,45,.09); transform:translateY(-1px); }
+  .card::after { content:"\2192"; position:absolute; top:22px; right:20px; font-size:17px; font-weight:800; color:#4a7a63; opacity:.7; }
+  .card .surah { font-size:17px; font-weight:800; color:#3a5f4b; line-height:1.5; padding-right:28px; }
+  .card .desc { font-size:14px; color:#7d7466; margin-top:6px; line-height:1.65; }
+  .card .arab { font-family:'Amiri',serif; font-size:21px; direction:rtl; text-align:right; color:#3a5f4b; margin-top:14px; line-height:1.9; }
+  .card.utama { background:linear-gradient(160deg, rgba(74,122,99,.12), rgba(74,122,99,.03) 58%), #ffffff; border-color:rgba(74,122,99,.45); }
+  .lencana { display:inline-block; font-size:11px; letter-spacing:1.8px; font-weight:800; text-transform:uppercase; color:#fff9f0; background:rgba(74,122,99,.88); border:1px solid rgba(255,255,255,.35); padding:5px 11px; border-radius:999px; margin-bottom:12px; }
+  footer { text-align:center; font-size:12px; color:#a89d85; line-height:1.7; margin-top:28px; }
+  @keyframes rise { from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+  header, .card, footer { animation:rise .42s cubic-bezier(.22,.61,.36,1) both; }
+  .wrap > *:nth-child(2) { animation-delay:.05s; }
+  .wrap > *:nth-child(3) { animation-delay:.10s; }
+  .wrap > *:nth-child(4) { animation-delay:.15s; }
+  .wrap > *:nth-child(5) { animation-delay:.20s; }
+  .wrap > *:nth-child(6) { animation-delay:.25s; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+  }
+
+  .kembali { display:inline-block; font-size:14px; font-weight:700; color:#4a7a63; text-decoration:none; margin-bottom:20px; }
+  .kembali:hover { text-decoration:underline; }
+  .pagetitle { margin-bottom:26px; }
+  .pagetitle .kicker { font-size:12px; letter-spacing:2.5px; font-weight:800; color:#4a7a63; text-transform:uppercase; }
+  .pagetitle h1 { font-size:27px; font-weight:800; margin-top:8px; line-height:1.35; }
+  .pagetitle .tagline { font-size:15px; color:#7d7466; margin-top:8px; line-height:1.7; }
+  .chipnav { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:28px; }
+  .chip { display:inline-block; font-size:13px; font-weight:700; color:#3a5f4b; background:rgba(74,122,99,.10); border:1px solid rgba(74,122,99,.35); padding:7px 13px; border-radius:999px; text-decoration:none; }
+  .chip:hover { background:rgba(74,122,99,.20); }
+  .kat { margin-bottom:30px; scroll-margin-top:18px; }
+  .kat h2 { font-size:19px; font-weight:800; color:#3a5f4b; margin-bottom:12px; line-height:1.45; }
+  .kosong { font-size:14px; color:#a89d85; line-height:1.65; background:rgba(255,255,255,.55); border:1px dashed rgba(125,116,102,.30); border-radius:18px; padding:16px 18px; }
+  .kat .card:last-child { margin-bottom:0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="kembali" href="index.html">&larr; Kembali ke Beranda</a>
+  <div class="pagetitle">
+    <div class="kicker">Al-Quran Daily</div>
+    <h1>Kategori Kehidupan</h1>
+    <p class="tagline">Bacaan menurut keadaan hidupmu — pilih yang paling dekat dengan harimu.</p>
+  </div>
+
+  <nav class="chipnav">
+    <a class="chip" href="#memulai-hari">Memulai Hari</a>
+    <a class="chip" href="#sedih-lelah">Saat Sedih &amp; Lelah</a>
+    <a class="chip" href="#cemas-takut">Cemas &amp; Takut</a>
+    <a class="chip" href="#sabar-ujian">Sabar &amp; Ujian</a>
+    <a class="chip" href="#rezeki-pekerjaan">Rezeki &amp; Pekerjaan</a>
+    <a class="chip" href="#keluarga-orang-tua">Keluarga &amp; Orang Tua</a>
+    <a class="chip" href="#syukur-nikmat">Syukur &amp; Nikmat</a>
+    <a class="chip" href="#doa-harapan">Doa &amp; Harapan</a>
+  </nav>
+
+  <section class="kat" id="memulai-hari">
+    <h2>Memulai Hari</h2>
+    <!-- ENTRI-KATEGORI-memulai-hari: cron menyisipkan kartu bacaan baru di dalam div.entri-kat ini (pola sama seperti histori) -->
+    <div class="entri-kat">
+      <a class="card utama" href="alfatihah.html">
+          <span class="lencana">Pembuka</span>
+          <div class="surah">Pembuka — Al-Fatihah · 7 ayat · Mulai dari Bismillah</div>
+          <div class="desc">Surah pembuka Al-Qur'an, lengkap tujuh ayat. Bedah kata: بِسْمِ · ٱللَّهِ · ٱلرَّحْمَـٰنِ · ٱلرَّحِيمِ · ٱلْحَمْدُ · إِيَّاكَ · ٱهْدِنَا · ٱلضَّآلِّينَ</div>
+          <div class="arab">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ</div>
+        </a>
+    </div>
+  </section>
+
+  <section class="kat" id="sedih-lelah">
+    <h2>Saat Sedih &amp; Lelah</h2>
+    <!-- ENTRI-KATEGORI-sedih-lelah: cron menyisipkan kartu bacaan baru di dalam div.entri-kat ini (pola sama seperti histori) -->
+    <div class="entri-kat">
+      <p class="kosong">Belum ada bacaan di sini — akan terisi dari bacaan harian.</p>
+    </div>
+  </section>
+
+  <section class="kat" id="cemas-takut">
+    <h2>Cemas &amp; Takut</h2>
+    <!-- ENTRI-KATEGORI-cemas-takut: cron menyisipkan kartu bacaan baru di dalam div.entri-kat ini (pola sama seperti histori) -->
+    <div class="entri-kat">
+      <p class="kosong">Belum ada bacaan di sini — akan terisi dari bacaan harian.</p>
+    </div>
+  </section>
+
+  <section class="kat" id="sabar-ujian">
+    <h2>Sabar &amp; Ujian</h2>
+    <!-- ENTRI-KATEGORI-sabar-ujian: cron menyisipkan kartu bacaan baru di dalam div.entri-kat ini (pola sama seperti histori) -->
+    <div class="entri-kat">
+      <a class="card" href="bedah-kata-2026-12-01.html">
+          <div class="surah">1 Desember 2026 — Surah Yasin ayat 1–5</div>
+          <div class="desc">Demi Al-Qur'an yang penuh hikmah — jalan yang lurus. Bedah kata: يسٓ · وَٱلْقُرْءَانِ · ٱلْحَكِيمِ · إِنَّكَ · لَمِنَ · ٱلْمُرْسَلِينَ · عَلَىٰ · صِرَٰطٍ · مُّسْتَقِيمٍ · تَنزِيلَ · ٱلْعَزِيزِ · ٱلرَّحِيمِ</div>
+          <div class="arab">يسٓ وَٱلْقُرْءَانِ ٱلْحَكِيمِ إِنَّكَ لَمِنَ ٱلْمُرْسَلِينَ عَلَىٰ صِرَٰطٍ مُّسْتَقِيمٍ تَنزِيلَ ٱلْعَزِيزِ ٱلرَّحِيمِ</div>
+        </a>
+    </div>
+  </section>
+
+  <section class="kat" id="rezeki-pekerjaan">
+    <h2>Rezeki &amp; Pekerjaan</h2>
+    <!-- ENTRI-KATEGORI-rezeki-pekerjaan: cron menyisipkan kartu bacaan baru di dalam div.entri-kat ini (pola sama seperti histori) -->
+    <div class="entri-kat">
+      <p class="kosong">Belum ada bacaan di sini — akan terisi dari bacaan harian.</p>
+    </div>
+  </section>
+
+  <section class="kat" id="keluarga-orang-tua">
+    <h2>Keluarga &amp; Orang Tua</h2>
+    <!-- ENTRI-KATEGORI-keluarga-orang-tua: cron menyisipkan kartu bacaan baru di dalam div.entri-kat ini (pola sama seperti histori) -->
+    <div class="entri-kat">
+      <p class="kosong">Belum ada bacaan di sini — akan terisi dari bacaan harian.</p>
+    </div>
+  </section>
+
+  <section class="kat" id="syukur-nikmat">
+    <h2>Syukur &amp; Nikmat</h2>
+    <!-- ENTRI-KATEGORI-syukur-nikmat: cron menyisipkan kartu bacaan baru di dalam div.entri-kat ini (pola sama seperti histori) -->
+    <div class="entri-kat">
+      <p class="kosong">Belum ada bacaan di sini — akan terisi dari bacaan harian.</p>
+    </div>
+  </section>
+
+  <section class="kat" id="doa-harapan">
+    <h2>Doa &amp; Harapan</h2>
+    <!-- ENTRI-KATEGORI-doa-harapan: cron menyisipkan kartu bacaan baru di dalam div.entri-kat ini (pola sama seperti histori) -->
+    <div class="entri-kat">
+      <p class="kosong">Belum ada bacaan di sini — akan terisi dari bacaan harian.</p>
+    </div>
+  </section>
+
+  <footer>Teks Arab dan terjemahan ayat dari quran.com (terjemahan Kemenag RI).<br>Halaman-halaman berikutnya ditambahkan berkala.</footer>
+</div>
+</body>
+</html>
