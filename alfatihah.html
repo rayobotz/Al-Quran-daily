@@ -77,7 +77,7 @@
   .spanel { height:100dvh; min-height:100dvh; scroll-snap-align:start; scroll-snap-stop:always; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; text-align:center; padding:66px 20px 22px; position:relative; overflow:hidden; }
   .sp-bg { position:absolute; inset:0; background-size:cover; background-position:center; z-index:0; }
   .sp-scrim { position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgba(43,49,44,.42) 0%, rgba(43,49,44,.26) 34%, rgba(43,49,44,.30) 62%, rgba(43,49,44,.50) 100%); }
-  .spanel > *:not(.sp-bg):not(.sp-scrim) { position:relative; z-index:2; }
+  .spanel > *:not(.sp-bg):not(.sp-scrim):not(.sp-partikel) { position:relative; z-index:2; }
   .spanel .sp-label { color:#efe9d2; text-shadow:0 1px 8px rgba(30,36,32,.45); }
   .spanel .ayah { color:#fdfcf4; text-shadow:0 1px 10px rgba(30,36,32,.5), 0 0 2px rgba(30,36,32,.35); }
   .spanel .ayah .w:hover { background:rgba(255,255,255,.22); }
@@ -131,7 +131,15 @@
   .spanel.aktif .sp-blok { animation:spBlokMasuk .45s cubic-bezier(.22,.61,.36,1) both; }
   @keyframes spBlokMasuk { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
   .spanel.aktif .sp-bg { animation:spLatarMasuk 1.2s cubic-bezier(.22,.61,.36,1) both; }
+  body.story-open .spanel.aktif .sp-bg { animation:spLatarMasuk 1.2s cubic-bezier(.22,.61,.36,1) both, spNapas 42s ease-in-out 1.2s infinite alternate; }
   @keyframes spLatarMasuk { from { transform:scale(1.04); } to { transform:scale(1); } }
+  /* — Napas gambar: drift zoom/pan amat pelan & terus-menerus pada latar panel aktif. Serah-terima tanpa kedip: spNapas ber-delay tepat 1.2s (= durasi spLatarMasuk) dengan fill none sehingga tidak berlaku selama animasi masuk berjalan, dan keyframe awalnya persis scale(1) translate(0,0) — sama dengan nilai akhir spLatarMasuk. Hanya transform yang dianimasikan. — */
+  @keyframes spNapas { from { transform:scale(1) translate(0,0); } to { transform:scale(1.07) translate(-7px,-9px); } }
+  /* — Partikel cahaya: butir-butir cahaya lembut melayang naik dari bawah panel (motif cahaya terangkat dari halaman). Wadah di atas scrim (z-index 1, sesudah scrim di DOM), di bawah konten (z-index 2). Animasi hanya berjalan saat story terbuka DAN panel aktif; hanya transform/opacity yang dianimasikan; mati total pada prefers-reduced-motion lewat aturan global. — */
+  .sp-partikel { position:absolute; inset:0; z-index:1; overflow:hidden; pointer-events:none; }
+  .sp-partikel i { position:absolute; bottom:-6%; left:var(--x,50%); width:var(--u,5px); height:var(--u,5px); border-radius:50%; background:radial-gradient(circle, rgba(254,243,205,.95) 0%, rgba(254,243,205,.4) 45%, rgba(254,243,205,0) 72%); filter:blur(1px); opacity:0; }
+  body.story-open .spanel.aktif .sp-partikel i { animation:spMelayang var(--d,20s) linear var(--t,0s) infinite; }
+  @keyframes spMelayang { 0% { transform:translate3d(0,0,0); opacity:0; } 10% { opacity:var(--o,.4); } 82% { opacity:var(--o,.4); } 100% { transform:translate3d(var(--g,12px),-112dvh,0); opacity:0; } }
   /* — Isyarat ketuk: SATU kata berdenyut lembut (cincin box-shadow, tanpa menggeser tata letak) sampai ketukan kata pertama — */
   @keyframes denyutIsyarat { 0% { box-shadow:0 0 0 0 rgba(74,122,99,.45); } 70% { box-shadow:0 0 0 9px rgba(74,122,99,0); } 100% { box-shadow:0 0 0 0 rgba(74,122,99,0); } }
   .ayah .w.isyarat { animation:denyutIsyarat 1.8s ease-out infinite; }
@@ -847,6 +855,25 @@ function lapisLatar(panel, src, posisi){
   bg.setAttribute('aria-hidden','true');
   const sc = document.createElement('div'); sc.className = 'sp-scrim'; sc.setAttribute('aria-hidden','true');
   panel.appendChild(bg); panel.appendChild(sc);
+  lapisPartikel(panel);
+}
+// Partikel cahaya per panel: 8 butir dengan laju, lintasan & ukuran berbeda (deterministik via LCG agar stabil)
+let benihPartikel = 1234567;
+function acakPartikel(){ benihPartikel = (benihPartikel * 16807) % 2147483647; return benihPartikel / 2147483647; }
+function lapisPartikel(panel){
+  const pk = document.createElement('div'); pk.className = 'sp-partikel'; pk.setAttribute('aria-hidden','true');
+  for(let k=0; k<8; k++){
+    const it = document.createElement('i');
+    const dur = 15 + acakPartikel() * 12; // 15–27 detik per lintasan naik
+    it.style.setProperty('--x', (6 + acakPartikel() * 88).toFixed(1) + '%');
+    it.style.setProperty('--u', (3 + acakPartikel() * 4).toFixed(1) + 'px');
+    it.style.setProperty('--d', dur.toFixed(1) + 's');
+    it.style.setProperty('--t', (-dur * acakPartikel()).toFixed(1) + 's'); // delay negatif: butir sudah tersebar di lintasan saat panel dibuka
+    it.style.setProperty('--g', Math.round(acakPartikel() * 40 - 20) + 'px');
+    it.style.setProperty('--o', (0.25 + acakPartikel() * 0.25).toFixed(2));
+    pk.appendChild(it);
+  }
+  panel.appendChild(pk);
 }
 function bangunStory(){
   if(storyDibangun) return; storyDibangun = true;
