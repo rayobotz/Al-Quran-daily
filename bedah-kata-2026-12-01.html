@@ -79,9 +79,11 @@
   #storyProg .seg { flex:1; height:3px; border-radius:99px; background:rgba(255,255,255,.35); box-shadow:0 1px 3px rgba(30,36,32,.3); transition:background .3s; }
   #storyProg .seg.isi { background:rgba(255,255,255,.95); }
   .spanel { height:100dvh; min-height:100dvh; scroll-snap-align:start; scroll-snap-stop:always; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; text-align:center; padding:66px 20px 22px; position:relative; overflow:hidden; }
-  .sp-bg { position:absolute; inset:0; background-size:cover; background-position:center; z-index:0; }
+  .sp-bg { position:absolute; inset:0; z-index:0; overflow:hidden; }
+  .sp-nafas { position:absolute; inset:-5%; background-size:cover; background-position:center; }
   .sp-scrim { position:absolute; inset:0; z-index:1; background:linear-gradient(180deg, rgba(43,49,44,.42) 0%, rgba(43,49,44,.26) 34%, rgba(43,49,44,.30) 62%, rgba(43,49,44,.50) 100%); }
-  .spanel > *:not(.sp-bg):not(.sp-scrim) { position:relative; z-index:2; }
+  .sp-debu { position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:1; }
+  .spanel > *:not(.sp-bg):not(.sp-scrim):not(.sp-debu) { position:relative; z-index:2; }
   .spanel .sp-label { color:#efe9d2; text-shadow:0 1px 8px rgba(30,36,32,.45); }
   .spanel .ayah { color:#fdfcf4; text-shadow:0 1px 10px rgba(30,36,32,.5), 0 0 2px rgba(30,36,32,.35); }
   .spanel .ayah .w:hover { background:rgba(255,255,255,.22); }
@@ -127,6 +129,16 @@
   .spanel.aktif .sp-blok, .spanel.aktif .sp-title, .spanel.aktif .sp-sub, .spanel.aktif .sp-tutup-teks, .spanel.aktif .sp-tutup-sub, .spanel.aktif .sp-pintu-wrap { animation:spMasuk .45s cubic-bezier(.22,.61,.36,1) both; }
   @keyframes spLatar { from { transform:scale(1.04); } to { transform:scale(1); } }
   .spanel.aktif .sp-bg { animation:spLatar 1.2s ease-out both; }
+  /* — Gambar beranimasi alami (tanpa video): latar bernafas amat pelan +
+     partikel cahaya melayang naik. Hanya transform/opacity, hanya saat story
+     terbuka (kelas story-open di body), mati total pada reduced-motion
+     (aturan global di bawah). Lapisan nafas terpisah dari .sp-bg agar
+     menyambung mulus dengan animasi masuk spLatar di atasnya. — */
+  @keyframes spNapas { from { transform:scale(1.045) translate(0,0); } to { transform:scale(1.08) translate(-.7%,-.9%); } }
+  body.story-open .sp-nafas { animation:spNapas 42s ease-in-out infinite alternate; }
+  .sp-titik { position:absolute; bottom:4%; border-radius:50%; background:radial-gradient(circle, rgba(255,246,200,.9) 0%, rgba(255,246,200,0) 68%); filter:blur(.6px); opacity:0; }
+  body.story-open .sp-titik { animation-name:spTerbang; animation-timing-function:linear; animation-iteration-count:infinite; }
+  @keyframes spTerbang { 0% { transform:translate3d(0,0,0); opacity:0; } 10% { opacity:var(--op,.38); } 88% { opacity:var(--op,.38); } 100% { transform:translate3d(var(--geser,24px),-82vh,0); opacity:0; } }
   /* — Isyarat ketuk: satu kata berdenyut lembut sampai ketukan kata pertama — */
   @keyframes denyut { 0%,100% { box-shadow:0 0 0 0 rgba(74,122,99,0); background:rgba(74,122,99,.10); } 50% { box-shadow:0 0 0 6px rgba(74,122,99,.16); background:rgba(74,122,99,.24); } }
   .ayah .w.isyarat { animation:denyut 1.8s ease-in-out infinite; }
@@ -464,11 +476,29 @@ const storyBtnAyat = {};
 const POSISI_LATAR = ['center','center 30%','center 65%','left center','right center','center 45%','center 75%'];
 function lapisLatar(panel, src, posisi){
   const bg = document.createElement('div'); bg.className = 'sp-bg';
-  bg.style.backgroundImage = 'url("' + src + '")';
-  bg.style.backgroundPosition = posisi;
   bg.setAttribute('aria-hidden','true');
+  // Lapisan gambar yang bernafas (animasi CSS spNapas); .sp-bg sendiri tetap
+  // membawa animasi masuk panel (spLatar) agar keduanya menyambung mulus.
+  const nf = document.createElement('div'); nf.className = 'sp-nafas';
+  nf.style.backgroundImage = 'url("' + src + '")';
+  nf.style.backgroundPosition = posisi;
+  bg.appendChild(nf);
   const sc = document.createElement('div'); sc.className = 'sp-scrim'; sc.setAttribute('aria-hidden','true');
   panel.appendChild(bg); panel.appendChild(sc);
+  // Partikel cahaya: 8 titik lembut melayang naik, laju & lintasan bervariasi.
+  const debu = document.createElement('div'); debu.className = 'sp-debu'; debu.setAttribute('aria-hidden','true');
+  for(let i=0;i<8;i++){
+    const t = document.createElement('span'); t.className = 'sp-titik';
+    const uk = 3 + Math.random()*4;
+    t.style.width = uk.toFixed(1)+'px'; t.style.height = uk.toFixed(1)+'px';
+    t.style.left = (4 + Math.random()*92).toFixed(1)+'%';
+    t.style.setProperty('--op', (0.25 + Math.random()*0.25).toFixed(2));
+    t.style.setProperty('--geser', ((Math.random()*90)-45).toFixed(0)+'px');
+    t.style.animationDuration = (16 + Math.random()*16).toFixed(1)+'s';
+    t.style.animationDelay = (-Math.random()*30).toFixed(1)+'s';
+    debu.appendChild(t);
+  }
+  panel.appendChild(debu);
 }
 function resetTombolAyatStory(){
   AYAH_DATA.forEach(a=>{
