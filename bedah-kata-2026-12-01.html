@@ -559,6 +559,11 @@ let suaraTerbuka = false; // kunci browser: audio baru boleh berbunyi setelah ge
 let panelAktifStory = 0;
 let timerAutoplay = null;
 let niatPutarPanel = 0; // panel ayat yang DIMAKSUDKAN berbunyi oleh autoplay gulir; tetap terpasang bila play() ditolak kebijakan gestur browser, supaya gestur nyata berikutnya (sentuh/ketuk di overlay) dapat memulainya di dalam tumpukan gestur itu sendiri
+const ayahTerbuka = {}; // ai -> true bila elemen ayat itu pernah berbunyi nyata (peristiwa 'playing'): elemen yang sudah terbuka kunci boleh diputar programatis (timer/pengamat)
+const ayahDipancing = {}; // ai -> true bila elemen ayat itu sudah dipancing di dalam gestur (play() tidak ditolak NotAllowedError)
+const ayahMemuat = {}; // ai -> cap waktu play() terakhir yang belum dipastikan peristiwa audio nyata; penjaga agar pengamat/timer tidak menimpa atau menjeda putaran hasil gestur yang sedang dimuat (padanan murottalMemuat di alfatihah.html)
+let panelGesturTerakhir = 0; // panel tujuan sinkronisasi gestur terakhir; pengamat tidak menjeda elemen yang baru dimulai gestur menuju panel ini
+function memuatSegar(ai){ const t = ayahMemuat[ai]; return !!t && (Date.now() - t) < 1000; }
 const storyBtnAyat = {};
 const POSISI_LATAR = ['center','center 30%','center 65%','left center','right center','center 45%','center 75%'];
 function lapisLatar(panel, src, posisi){
@@ -605,8 +610,10 @@ function putarAyatStory(idx, btn){
   wordAudio.pause();
   hentikanAyatStory();
   aa.currentTime = 0;
+  ayahMemuat[idx-1] = Date.now(); // putaran ini sedang dimuat sampai peristiwa audio nyata memastikan (atau janji play() gugur)
   const janjiPutar = aa.play();
   if(janjiPutar && janjiPutar.catch) janjiPutar.catch(err=>{
+    delete ayahMemuat[idx-1];
     // Autoplay dari pengamat panel berjalan di luar tumpukan gestur: browser
     // boleh menolaknya (NotAllowedError) walau pengguna baru saja menggeser.
     // Jangan telan diam-diam: catat niat panel ini agar gestur nyata
@@ -651,13 +658,13 @@ function perbaruiSedangBaca(){
 }
 AYAH_DATA.forEach((a,ai)=>{
   const aa = ayahAudio[ai]; if(!aa) return;
-  aa.addEventListener('playing', ()=>{ petaBunyi[ai]=true; keadaanTombolAyat(ai, true); perbaruiSedangBaca(); if(niatPutarPanel===ai+1) niatPutarPanel=0; });
-  aa.addEventListener('pause', ()=>{ petaBunyi[ai]=false; keadaanTombolAyat(ai, false); perbaruiSedangBaca(); });
-  aa.addEventListener('ended', ()=>{ petaBunyi[ai]=false; keadaanTombolAyat(ai, false); perbaruiSedangBaca(); });
-  aa.addEventListener('waiting', ()=>{ petaBunyi[ai]=false; keadaanTombolAyat(ai, false); perbaruiSedangBaca(); });
-  aa.addEventListener('error', ()=>{ petaBunyi[ai]=false; keadaanTombolAyat(ai, false); perbaruiSedangBaca(); });
-  aa.addEventListener('abort', ()=>{ petaBunyi[ai]=false; perbaruiSedangBaca(); });
-  aa.addEventListener('emptied', ()=>{ petaBunyi[ai]=false; perbaruiSedangBaca(); });
+  aa.addEventListener('playing', ()=>{ ayahTerbuka[ai]=true; delete ayahMemuat[ai]; petaBunyi[ai]=true; keadaanTombolAyat(ai, true); perbaruiSedangBaca(); if(niatPutarPanel===ai+1) niatPutarPanel=0; });
+  aa.addEventListener('pause', ()=>{ delete ayahMemuat[ai]; petaBunyi[ai]=false; keadaanTombolAyat(ai, false); perbaruiSedangBaca(); });
+  aa.addEventListener('ended', ()=>{ delete ayahMemuat[ai]; petaBunyi[ai]=false; keadaanTombolAyat(ai, false); perbaruiSedangBaca(); });
+  aa.addEventListener('waiting', ()=>{ delete ayahMemuat[ai]; petaBunyi[ai]=false; keadaanTombolAyat(ai, false); perbaruiSedangBaca(); });
+  aa.addEventListener('error', ()=>{ delete ayahMemuat[ai]; petaBunyi[ai]=false; keadaanTombolAyat(ai, false); perbaruiSedangBaca(); });
+  aa.addEventListener('abort', ()=>{ delete ayahMemuat[ai]; petaBunyi[ai]=false; perbaruiSedangBaca(); });
+  aa.addEventListener('emptied', ()=>{ delete ayahMemuat[ai]; petaBunyi[ai]=false; perbaruiSedangBaca(); });
 });
 function perbaruiProgres(idx){
   document.querySelectorAll('#storyProg .seg').forEach((s,i)=>s.classList.toggle('isi', i<=idx));
@@ -746,16 +753,16 @@ function bangunStory(){
         track.querySelectorAll('.spanel').forEach(pn=>pn.classList.toggle('aktif', +pn.getAttribute('data-idx')===idx));
         sembunyikanSemuaInfo();
         const aaAktif = ayahAudio[idx-1];
-        Object.keys(ayahAudio).forEach(k=>{ const aa=ayahAudio[k]; if(aa && aa!==aaAktif && !aa.paused){ aa.pause(); aa.currentTime=0; resetTombolAyatStory(); } });
+        Object.keys(ayahAudio).forEach(k=>{ const aa=ayahAudio[k]; if(aa && aa!==aaAktif && !aa.paused){ if(memuatSegar(k) && panelGesturTerakhir===(+k)+1) return; aa.pause(); aa.currentTime=0; resetTombolAyatStory(); } });
         clearTimeout(timerAutoplay);
         if(idx<1 || idx>5) niatPutarPanel = 0; // sampul & panel penutup: tidak ada niat berbunyi (penutup memang menghentikan bacaan)
         if(idx>=1 && idx<=5 && storySuara && suaraTerbuka){
           niatPutarPanel = idx;
           timerAutoplay = setTimeout(()=>{
             const aa = ayahAudio[idx-1];
-            if(panelAktifStory===idx && storySuara && !document.getElementById('storyMode').hidden && aa && aa.paused){
+            if(panelAktifStory===idx && storySuara && !document.getElementById('storyMode').hidden && aa && aa.paused && !memuatSegar(idx-1)){
               putarAyatStory(idx, storyBtnAyat[idx]);
-            } else if(aa && !aa.paused && niatPutarPanel===idx){
+            } else if(aa && (!aa.paused || memuatSegar(idx-1)) && niatPutarPanel===idx){
               // Ayat panel ini ternyata sudah berbunyi lewat gestur pelepasan
               // (sinkronkanPanelDariGestur) sebelum timer ini menembak: niat
               // yang dipasang pengamat di atas sudah terpenuhi — bersihkan,
@@ -795,7 +802,29 @@ function gulirKeId(id){
   const t = document.getElementById(id); if(!t) return;
   if(t.scrollIntoView){ t.scrollIntoView({behavior:'smooth', block:'start'}); }
 }
+function pancingSuara(){
+  // Buka kunci SETIAP elemen ayat di dalam gestur pengguna — padanan
+  // pancingSuara() di alfatihah.html yang TERBUKTI di iPhone asli, disesuaikan
+  // dengan struktur halaman ini: di sini ada satu elemen audio PER AYAT, dan
+  // iOS mengunci PER ELEMEN — elemen yang belum pernah diputar di dalam
+  // gestur tidak bisa dimulai oleh timer/pengamat (NotAllowedError), berapa
+  // pun gestur yang sudah terjadi untuk elemen lain. (Di alfatihah cukup
+  // satu elemen bersama yang terpancing sekali.) Setiap elemen diputar lalu
+  // dijeda seketika dalam tugas gestur yang sama sehingga tidak terdengar;
+  // setelah terpancing, putaran timer pengamat untuk elemen itu menjadi sah.
+  AYAH_DATA.forEach((a,ai)=>{
+    const aa = ayahAudio[ai]; if(!aa) return;
+    if(ayahTerbuka[ai] || ayahDipancing[ai] || !aa.paused) return;
+    try{
+      const j = aa.play();
+      aa.pause(); // seketika, dalam tugas gestur yang sama -> tidak terdengar, sampul tetap hening
+      ayahDipancing[ai] = true;
+      if(j && j.catch) j.catch(err=>{ if(err && err.name==='NotAllowedError') ayahDipancing[ai] = false; }); // ditolak kebijakan -> gestur berikut mencoba lagi (gugur AbortError karena jeda pancingan justru tanda elemen merespons gestur)
+    }catch(e){}
+  });
+}
 function bukaKunciSuara(){
+  pancingSuara(); // gestur pertama pada overlay: buka kunci semua elemen ayat sebelum apa pun
   if(suaraTerbuka) return; suaraTerbuka = true;
   const idx = panelAktifStory;
   if(idx>=1 && idx<=5 && storySuara && !document.getElementById('storyMode').hidden){
@@ -821,7 +850,7 @@ function cobaNiatPutar(e){
   if(idx<1 || idx>5 || idx!==panelAktifStory || !storySuara || !suaraTerbuka) return;
   if(document.getElementById('storyMode').hidden) return;
   const aa = ayahAudio[idx-1];
-  if(aa && aa.paused && wordAudio.paused) putarAyatStory(idx, storyBtnAyat[idx]);
+  if(aa && aa.paused && wordAudio.paused && !memuatSegar(idx-1)) putarAyatStory(idx, storyBtnAyat[idx]);
 }
 // ===== Sinkronisasi panel di DALAM gestur pelepasan (pola alfatihah) =====
 // Cacat masuk ayat pertama (laporan Ray 1 Des 2026, terbukti di harness
@@ -837,12 +866,21 @@ function cobaNiatPutar(e){
 let gulirAwalPanel = 0;
 let gulirAwalTop = 0;
 function catatAwalGestur(){
+  pancingSuara(); // sentuhan pertama untuk menggeser pun membuka kunci semua elemen ayat
   const sm = document.getElementById('storyMode');
   gulirAwalPanel = panelAktifStory;
   gulirAwalTop = sm ? sm.scrollTop : 0;
 }
 function sinkronkanPanelDariGestur(e){
-  if(e && e.target && e.target.closest && e.target.closest('button, .w, .g')) return;
+  // TANPA saringan target di sini (perbedaan penentu dari versi sebelumnya):
+  // pada guliran nyata, e.target adalah titik jari MENDARAT — dan span kata
+  // (.w) menutupi tengah panel — sehingga saringan 'button, .w, .g' dulu
+  // melumpuhkan sinkronisasi ini untuk hampir semua geseran di HP asli
+  // (harness lama tidak menangkapnya karena titik sentuh sintetisnya selalu
+  // di tepi panel). Pelepasan gulir adalah gulir dari mana pun jari mulai;
+  // ketukan tanpa gerak gulir gugur sendiri lewat ambang <=10px di bawah,
+  // dan kata/tombol menangani ketukannya sendiri. Pola alfatihah.html:
+  // handler pelepasannya (akhirGestur) juga tanpa saringan target.
   const sm = document.getElementById('storyMode');
   if(!sm || sm.hidden || !storySuara || !suaraTerbuka) return;
   const selisih = sm.scrollTop - gulirAwalTop;
@@ -861,8 +899,9 @@ function sinkronkanPanelDariGestur(e){
   if(tujuan > 6) tujuan = 6;
   if(tujuan < 1 || tujuan > 5){ niatPutarPanel = 0; return; } // sampul/penutup: tidak ada yang diputar
   niatPutarPanel = tujuan;
+  panelGesturTerakhir = tujuan;
   const aa = ayahAudio[tujuan-1];
-  if(aa && aa.paused && wordAudio.paused) putarAyatStory(tujuan, storyBtnAyat[tujuan]);
+  if(aa && aa.paused && wordAudio.paused && !memuatSegar(tujuan-1)) putarAyatStory(tujuan, storyBtnAyat[tujuan]);
 }
 function bukaStory(){
   bangunStory();
