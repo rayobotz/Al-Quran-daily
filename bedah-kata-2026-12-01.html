@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bedah Kata — Surah Yasin Ayat 1–5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Nunito',sans-serif; background:#f6f3ea; color:#20302a; min-height:100vh; padding:20px 16px 40px; }
+  .wrap { max-width:520px; margin:0 auto; }
+  header { text-align:center; margin-bottom:18px; }
+  header .kicker { font-size:12px; letter-spacing:2px; font-weight:800; color:#2e7d5b; text-transform:uppercase; }
+  header h1 { font-size:24px; font-weight:800; margin-top:4px; }
+  header p { font-size:13px; color:#6b7a72; margin-top:4px; }
+  .card { background:#ffffff; border-radius:20px; padding:22px 18px; box-shadow:0 4px 18px rgba(32,48,42,.08); margin-bottom:16px; }
+  .ayahnum { font-size:11.5px; letter-spacing:1.5px; font-weight:800; color:#2e7d5b; text-transform:uppercase; text-align:center; margin-bottom:8px; }
+  .ayah { direction:rtl; text-align:center; font-family:'Amiri Quran','Amiri',serif; font-size:34px; line-height:2.1; }
+  .ayah .w { cursor:pointer; padding:2px 6px; border-radius:10px; transition:background .2s,color .2s; }
+  .ayah .w:hover { background:#e8f3ec; }
+  .ayah .w.active { background:#2e7d5b; color:#fff; animation:pop .25s ease; }
+  @keyframes pop { 0%{transform:scale(1);} 40%{transform:scale(1.18);} 100%{transform:scale(1);} }
+  .ayah .w { display:inline-block; }
+  .hint { text-align:center; font-size:12.5px; color:#8a978f; margin-top:10px; }
+  .playrow { text-align:center; margin-top:14px; }
+  .playbtn { border:none; background:#2e7d5b; color:#fff; font-family:'Nunito',sans-serif; font-weight:800; font-size:14px; padding:10px 22px; border-radius:999px; cursor:pointer; box-shadow:0 3px 10px rgba(46,125,91,.35); }
+  .playbtn.playing { background:#b3543f; }
+  .detail .fadein { animation:fadeUp .3s ease; }
+  @keyframes fadeUp { from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+  .speakbtn { border:none; background:#eef4f0; color:#20503c; font-family:'Nunito',sans-serif; font-weight:800; font-size:13.5px; padding:8px 18px; border-radius:999px; cursor:pointer; margin-top:12px; }
+  .detail { text-align:center; }
+  .detail .big { font-family:'Amiri Quran','Amiri',serif; font-size:44px; direction:rtl; color:#20503c; line-height:1.6; }
+  .detail .translit { font-size:15px; font-style:italic; color:#2e7d5b; font-weight:700; margin-top:2px; }
+  .detail .meaning { font-size:20px; font-weight:800; margin-top:6px; }
+  .detail .note { font-size:13.5px; color:#5c6f66; margin-top:8px; line-height:1.55; }
+  .nav { display:flex; justify-content:space-between; align-items:center; margin-top:16px; }
+  .nav button { border:none; background:#eef4f0; color:#20503c; font-family:'Nunito',sans-serif; font-weight:800; font-size:13.5px; padding:9px 16px; border-radius:999px; cursor:pointer; }
+  .nav button:disabled { opacity:.35; cursor:default; }
+  .nav .pos { font-size:12.5px; color:#8a978f; font-weight:700; }
+  .terjemah { font-size:15.5px; line-height:1.65; text-align:center; }
+  .terjemah .lbl { display:block; font-size:11.5px; letter-spacing:1.5px; font-weight:800; color:#2e7d5b; text-transform:uppercase; margin-bottom:8px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .grid .g { background:#fbfaf6; border:1.5px solid #e7e2d2; border-radius:14px; padding:12px 10px; text-align:center; cursor:pointer; }
+  .grid .g.active { border-color:#2e7d5b; background:#eef6f1; }
+  .grid .g .a { font-family:'Amiri Quran','Amiri',serif; font-size:24px; direction:rtl; color:#20503c; }
+  .grid .g .t { font-size:11.5px; font-style:italic; color:#2e7d5b; font-weight:700; }
+  .grid .g .m { font-size:13.5px; font-weight:800; margin-top:2px; }
+  footer { text-align:center; font-size:11.5px; color:#9aa79f; line-height:1.6; margin-top:6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Bedah Kata</div>
+    <h1>Surah Yasin · Ayat 1–5</h1>
+    <p>Selasa, 1 Desember 2026 · Pahami arti setiap kata, satu per satu.</p>
+  </header>
+
+  <div class="card">
+    <div class="ayahnum">Ayat 1</div>
+    <div class="ayah" id="ayah-1"></div>
+    <div class="hint">Ketuk kata pada ayat untuk mendengar &amp; melihat artinya</div>
+    <div class="playrow"><button class="playbtn" id="ayahBtn-1">▶ Putar Ayat</button></div>
+  </div>
+
+  <div class="card detail" id="detail-1">
+    <div id="dInner-1">
+      <div class="big" id="dWord-1"></div>
+      <div class="translit" id="dTranslit-1"></div>
+      <div class="meaning" id="dMeaning-1"></div>
+      <div class="note" id="dNote-1"></div>
+    </div>
+    <button class="speakbtn" id="speakBtn-1">🔊 Dengar Kata Ini</button>
+    <div class="nav">
+      <button id="prevBtn-1">← Sebelumnya</button>
+      <span class="pos" id="posLbl-1"></span>
+      <button id="nextBtn-1">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="terjemah"><span class="lbl">Terjemahan Ayat 1 (Kemenag RI)</span>“Yā Sīn”</div>
+  </div>
+
+  <div class="card">
+    <div class="ayahnum">Ayat 2</div>
+    <div class="ayah" id="ayah-2"></div>
+    <div class="hint">Ketuk kata pada ayat untuk mendengar &amp; melihat artinya</div>
+    <div class="playrow"><button class="playbtn" id="ayahBtn-2">▶ Putar Ayat</button></div>
+  </div>
+
+  <div class="card detail" id="detail-2">
+    <div id="dInner-2">
+      <div class="big" id="dWord-2"></div>
+      <div class="translit" id="dTranslit-2"></div>
+      <div class="meaning" id="dMeaning-2"></div>
+      <div class="note" id="dNote-2"></div>
+    </div>
+    <button class="speakbtn" id="speakBtn-2">🔊 Dengar Kata Ini</button>
+    <div class="nav">
+      <button id="prevBtn-2">← Sebelumnya</button>
+      <span class="pos" id="posLbl-2"></span>
+      <button id="nextBtn-2">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="terjemah"><span class="lbl">Terjemahan Ayat 2 (Kemenag RI)</span>“Demi Alquran yang penuh hikmah,”</div>
+  </div>
+
+  <div class="card">
+    <div class="ayahnum">Ayat 3</div>
+    <div class="ayah" id="ayah-3"></div>
+    <div class="hint">Ketuk kata pada ayat untuk mendengar &amp; melihat artinya</div>
+    <div class="playrow"><button class="playbtn" id="ayahBtn-3">▶ Putar Ayat</button></div>
+  </div>
+
+  <div class="card detail" id="detail-3">
+    <div id="dInner-3">
+      <div class="big" id="dWord-3"></div>
+      <div class="translit" id="dTranslit-3"></div>
+      <div class="meaning" id="dMeaning-3"></div>
+      <div class="note" id="dNote-3"></div>
+    </div>
+    <button class="speakbtn" id="speakBtn-3">🔊 Dengar Kata Ini</button>
+    <div class="nav">
+      <button id="prevBtn-3">← Sebelumnya</button>
+      <span class="pos" id="posLbl-3"></span>
+      <button id="nextBtn-3">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="terjemah"><span class="lbl">Terjemahan Ayat 3 (Kemenag RI)</span>“sungguh, engkau (Muhammad) adalah salah seorang dari rasul-rasul,”</div>
+  </div>
+
+  <div class="card">
+    <div class="ayahnum">Ayat 4</div>
+    <div class="ayah" id="ayah-4"></div>
+    <div class="hint">Ketuk kata pada ayat untuk mendengar &amp; melihat artinya</div>
+    <div class="playrow"><button class="playbtn" id="ayahBtn-4">▶ Putar Ayat</button></div>
+  </div>
+
+  <div class="card detail" id="detail-4">
+    <div id="dInner-4">
+      <div class="big" id="dWord-4"></div>
+      <div class="translit" id="dTranslit-4"></div>
+      <div class="meaning" id="dMeaning-4"></div>
+      <div class="note" id="dNote-4"></div>
+    </div>
+    <button class="speakbtn" id="speakBtn-4">🔊 Dengar Kata Ini</button>
+    <div class="nav">
+      <button id="prevBtn-4">← Sebelumnya</button>
+      <span class="pos" id="posLbl-4"></span>
+      <button id="nextBtn-4">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="terjemah"><span class="lbl">Terjemahan Ayat 4 (Kemenag RI)</span>“(yang berada) di atas jalan yang lurus,”</div>
+  </div>
+
+  <div class="card">
+    <div class="ayahnum">Ayat 5</div>
+    <div class="ayah" id="ayah-5"></div>
+    <div class="hint">Ketuk kata pada ayat untuk mendengar &amp; melihat artinya</div>
+    <div class="playrow"><button class="playbtn" id="ayahBtn-5">▶ Putar Ayat</button></div>
+  </div>
+
+  <div class="card detail" id="detail-5">
+    <div id="dInner-5">
+      <div class="big" id="dWord-5"></div>
+      <div class="translit" id="dTranslit-5"></div>
+      <div class="meaning" id="dMeaning-5"></div>
+      <div class="note" id="dNote-5"></div>
+    </div>
+    <button class="speakbtn" id="speakBtn-5">🔊 Dengar Kata Ini</button>
+    <div class="nav">
+      <button id="prevBtn-5">← Sebelumnya</button>
+      <span class="pos" id="posLbl-5"></span>
+      <button id="nextBtn-5">Berikutnya →</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="terjemah"><span class="lbl">Terjemahan Ayat 5 (Kemenag RI)</span>“(sebagai wahyu) yang diturunkan oleh (Allah) Yang Mahaperkasa, Maha Penyayang,”</div>
+  </div>
+
+  <div class="card">
+    <div class="terjemah" style="text-align:left;"><span class="lbl">Makna Mendalam</span>
+    Surah Yasin dibuka dengan huruf <i>yā sīn</i> — huruf pembuka yang maknanya diserahkan kepada Allah, meski ada riwayat yang memaknainya “wahai manusia” (wahai Muhammad). Pembuka yang misterius ini seperti ketukan pintu: menarik perhatian sebelum pesan besar disampaikan.
+<br><br>
+Pesan itu datang dalam bentuk sumpah: Allah bersumpah demi Al-Qur'an yang penuh hikmah (ayat 2). Hikmah di sini berarti <i>muhkam</i> — pasti benar, tidak ada yang batil di dalamnya, baik makna, tujuan, kisah, maupun hukumnya. Al-Qur'an digambarkan sebagai bekal hidup yang menyucikan hati dan memberi kepuasan rohani; ajarannya sejalan dengan akal sehat dan menuntun manusia pada kemaslahatan.
+<br><br>
+Isi sumpah itu adalah penegasan: Muhammad benar-benar salah seorang rasul Allah (ayat 3) — penolakan tegas terhadap mereka yang meragukan kerasulannya. Ia berada di atas jalan yang lurus (ayat 4): syariat yang dibawanya jelas, tidak mencampuradukkan kebenaran dan kebatilan, tidak mengikuti hawa nafsu, melainkan mengantar pada kebahagiaan dunia dan akhirat.
+<br><br>
+Ayat 5 menutup dengan menegaskan sumber Al-Qur'an: diturunkan oleh Allah Yang Mahaperkasa lagi Maha Penyayang. Perkasa — tidak ada yang bisa menandingi-Nya; Penyayang — kitab ini sendiri adalah rahmat bagi seluruh manusia.
+<br><br>
+<i>Pelajaran (refleksi): di tengah persiapan ujian dan hari-hari yang padat, jalan yang lurus itu bukan soal cepat sampai, tapi soal tetap berada di jalurnya — belajar sedikit demi sedikit dari sumber yang benar, seperti wahyu yang diturunkan tahap demi tahap.</i>
+<br><br>
+<span style="font-size:12px;color:#8a978f;">Diringkas dari Tafsir Kemenag RI, surah Yasin ayat 1–5.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="terjemah" style="text-align:left;"><span class="lbl">Tajwid Hari Ini — Mad Lazim Harfi Mukhaffaf</span>
+Contohnya ada di ayat pertama: <b>يسٓ</b> — huruf <b>س</b> dibaca <b>6 harakat</b>.
+<br><br>
+Huruf-huruf pembuka surah dibaca dengan mengeja nama hurufnya. Huruf س dieja “sīn”: ada huruf mad (ya sukun) yang bertemu sukun asli (nun) — karena itu dibaca panjang 6 harakat. Disebut <i>mukhaffaf</i> (ringan) karena tidak ada tasydid sesudahnya. Bandingkan dengan يٰ yang dieja “yā” dan hanya dibaca 2 harakat (mad thabi'i harfi), karena ejaannya hanya dua huruf tanpa sukun setelah mad.
+<br><br>
+Cara membacanya: “Yāa — sīīīīīīn” — ya dua ketukan, sin enam ketukan. Bandingkan dengan mad lazim kalimi mutsaqqal (15 Nov, ضَالًّا): yang itu mad bertemu tasydid di dalam kata; yang ini mad di huruf ejaan, tanpa tasydid.
+<br><br>
+<i>Latihan: baca ayat 1 tiga kali, tahan sin-nya sampai enam ketukan.</i></div>
+  </div>
+
+  <div class="card">
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <footer>Teks Arab &amp; terjemahan ayat: quran.com (terjemahan Kemenag RI).<br>Arti per kata diselaraskan dengan terjemahan resmi tersebut.<br>Audio kata: quran.com · Audio ayat: Mishary Alafasy (Islamic Network).</footer>
+</div>
+
+<script>
+const AYAH_DATA = [{"num": 1, "audio": "https://cdn.islamic.network/quran/audio/128/ar.alafasy/3706.mp3", "words": [{"a": "يسٓ", "t": "yā-sīn", "m": "Yā Sīn", "n": "Huruf pembuka surah (muqatha'ah). Maknanya diserahkan kepada Allah; ada riwayat yang memaknainya 'wahai manusia' (wahai Muhammad).", "au": "https://audio.qurancdn.com/wbw/036_001_001.mp3"}]}, {"num": 2, "audio": "https://cdn.islamic.network/quran/audio/128/ar.alafasy/3707.mp3", "words": [{"a": "وَٱلْقُرْءَانِ", "t": "wal-qur'āni", "m": "Demi Al-Qur'an", "n": "Wawu sumpah: Allah bersumpah demi Al-Qur'an — tanda betapa agung kedudukan kitab ini.", "au": "https://audio.qurancdn.com/wbw/036_002_001.mp3"}, {"a": "ٱلْحَكِيمِ", "t": "al-ḥakīmi", "m": "yang penuh hikmah", "n": "Hakim: penuh hikmah dan kebijaksanaan; muhkam — pasti benar, tak ada yang batil di dalamnya.", "au": "https://audio.qurancdn.com/wbw/036_002_002.mp3"}]}, {"num": 3, "audio": "https://cdn.islamic.network/quran/audio/128/ar.alafasy/3708.mp3", "words": [{"a": "إِنَّكَ", "t": "innaka", "m": "Sungguh, engkau", "n": "Inna (sesungguhnya) + ka (engkau, wahai Muhammad) — penegasan yang kuat.", "au": "https://audio.qurancdn.com/wbw/036_003_001.mp3"}, {"a": "لَمِنَ", "t": "lamina", "m": "benar-benar termasuk", "n": "Lam taukid (benar-benar) + min (di antara): penegasan ganda.", "au": "https://audio.qurancdn.com/wbw/036_003_002.mp3"}, {"a": "ٱلْمُرْسَلِينَ", "t": "al-mursalīna", "m": "para rasul", "n": "Jamak dari rasul — orang yang diutus membawa kebenaran dari Allah.", "au": "https://audio.qurancdn.com/wbw/036_003_003.mp3"}]}, {"num": 4, "audio": "https://cdn.islamic.network/quran/audio/128/ar.alafasy/3709.mp3", "words": [{"a": "عَلَىٰ", "t": "ʿalā", "m": "di atas", "n": "Menunjukkan kedudukan: berada pada jalan itu.", "au": "https://audio.qurancdn.com/wbw/036_004_001.mp3"}, {"a": "صِرَٰطٍ", "t": "ṣirāṭin", "m": "jalan", "n": "Jalan yang lebar dan jelas — bukan lorong sempit yang membingungkan.", "au": "https://audio.qurancdn.com/wbw/036_004_002.mp3"}, {"a": "مُّسْتَقِيمٍ", "t": "mustaqīmin", "m": "yang lurus", "n": "Dari istiqamah: tegak lurus, tidak bengkok — jalan yang langsung sampai pada tujuan.", "au": "https://audio.qurancdn.com/wbw/036_004_003.mp3"}]}, {"num": 5, "audio": "https://cdn.islamic.network/quran/audio/128/ar.alafasy/3710.mp3", "words": [{"a": "تَنزِيلَ", "t": "tanzīla", "m": "yang diturunkan", "n": "Wahyu yang diturunkan dari atas, sedikit demi sedikit — bukan karangan manusia.", "au": "https://audio.qurancdn.com/wbw/036_005_001.mp3"}, {"a": "ٱلْعَزِيزِ", "t": "al-ʿazīzi", "m": "Yang Mahaperkasa", "n": "Al-'Aziz: Mahaperkasa, tidak ada yang bisa mengalahkan kehendak-Nya.", "au": "https://audio.qurancdn.com/wbw/036_005_002.mp3"}, {"a": "ٱلرَّحِيمِ", "t": "ar-raḥīmi", "m": "Maha Penyayang", "n": "Dari rahmah (kasih sayang): Al-Qur'an itu sendiri adalah rahmat bagi manusia.", "au": "https://audio.qurancdn.com/wbw/036_005_003.mp3"}]}];
+let actx = null;
+function pop(){
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type='sine'; o.frequency.setValueAtTime(620, actx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(880, actx.currentTime+0.08);
+    g.gain.setValueAtTime(0.12, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime+0.12);
+    o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime+0.13);
+  }catch(e){}
+}
+const wordAudio = new Audio();
+function playWord(ai, wi){ wordAudio.src = AYAH_DATA[ai].words[wi].au; wordAudio.play().catch(()=>{}); }
+const ayahAudio = {};
+const cur = {};
+function select(ai, wi, silent){
+  cur[ai]=wi; const a=AYAH_DATA[ai], w=a.words[wi], i=a.num;
+  if(!silent){ pop(); playWord(ai, wi); }
+  const inner=document.getElementById('dInner-'+i);
+  inner.classList.remove('fadein'); void inner.offsetWidth; inner.classList.add('fadein');
+  document.getElementById('dWord-'+i).textContent=w.a;
+  document.getElementById('dTranslit-'+i).textContent=w.t;
+  document.getElementById('dMeaning-'+i).textContent=w.m;
+  document.getElementById('dNote-'+i).textContent=w.n;
+  document.getElementById('posLbl-'+i).textContent='Kata '+(wi+1)+' dari '+a.words.length+' (Ayat '+i+')';
+  document.getElementById('prevBtn-'+i).disabled = wi===0;
+  document.getElementById('nextBtn-'+i).disabled = wi===a.words.length-1;
+  document.querySelectorAll('#ayah-'+i+' .w').forEach((el,j)=>el.classList.toggle('active', j===wi));
+  document.querySelectorAll('.grid .g').forEach((el)=>el.classList.toggle('active', el.dataset.ai==ai && el.dataset.wi==wi));
+}
+AYAH_DATA.forEach((a,ai)=>{
+  const i=a.num;
+  const ayahEl=document.getElementById('ayah-'+i);
+  a.words.forEach((w,wi)=>{
+    const s=document.createElement('span'); s.className='w'; s.textContent=w.a;
+    s.onclick=()=>select(ai,wi); ayahEl.appendChild(s);
+  });
+  const aa=new Audio(); aa.src=a.audio; ayahAudio[ai]=aa;
+  const btn=document.getElementById('ayahBtn-'+i);
+  btn.onclick=()=>{
+    if(aa.paused){ aa.play().catch(()=>{}); btn.textContent='⏸ Berhenti'; btn.classList.add('playing'); }
+    else { aa.pause(); aa.currentTime=0; btn.textContent='▶ Putar Ayat'; btn.classList.remove('playing'); }
+  };
+  aa.onended=()=>{ btn.textContent='▶ Putar Ayat'; btn.classList.remove('playing'); };
+  document.getElementById('speakBtn-'+i).onclick=()=>{ pop(); playWord(ai,cur[ai]); };
+  document.getElementById('prevBtn-'+i).onclick=()=>{ if(cur[ai]>0) select(ai,cur[ai]-1); };
+  document.getElementById('nextBtn-'+i).onclick=()=>{ if(cur[ai]<a.words.length-1) select(ai,cur[ai]+1); };
+  select(ai,0,true);
+});
+const gridEl=document.getElementById('grid');
+AYAH_DATA.forEach((a,ai)=>{
+  a.words.forEach((w,wi)=>{
+    const g=document.createElement('div'); g.className='g'; g.dataset.ai=ai; g.dataset.wi=wi;
+    g.innerHTML='<div class="a">'+w.a+'</div><div class="t">'+w.t+'</div><div class="m">'+w.m+'</div>';
+    g.onclick=()=>{ select(ai,wi); document.getElementById('detail-'+a.num).scrollIntoView({behavior:'smooth',block:'center'}); };
+    gridEl.appendChild(g);
+  });
+});
+</script>
+</body>
+</html>
