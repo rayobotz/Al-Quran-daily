@@ -8,52 +8,65 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:'Nunito',sans-serif; background:#f6f3ea; color:#20302a; min-height:100vh; padding:20px 16px 40px; }
+  body { font-family:'Nunito',sans-serif; background:#f8f5ec; color:#3b362d; font-size:16.5px; min-height:100vh; padding:28px 16px 52px; }
   .wrap { max-width:520px; margin:0 auto; }
-  header { text-align:center; margin-bottom:18px; }
-  header .kicker { font-size:12px; letter-spacing:2px; font-weight:800; color:#2e7d5b; text-transform:uppercase; }
-  header h1 { font-size:24px; font-weight:800; margin-top:4px; }
-  header p { font-size:13px; color:#6b7a72; margin-top:4px; }
-  .card { background:#ffffff; border-radius:20px; padding:22px 18px; box-shadow:0 4px 18px rgba(32,48,42,.08); margin-bottom:16px; }
-  .ayah { direction:rtl; text-align:center; font-family:'Amiri Quran','Amiri',serif; font-size:34px; line-height:2.1; }
-  .ayah .w { cursor:pointer; padding:2px 6px; border-radius:10px; transition:background .2s,color .2s; }
-  .ayah .w:hover { background:#e8f3ec; }
-  .ayah .w.active { background:#2e7d5b; color:#fff; animation:pop .25s ease; }
-  @keyframes pop { 0%{transform:scale(1);} 40%{transform:scale(1.18);} 100%{transform:scale(1);} }
-  .ayah .w { display:inline-block; }
-  .hint { text-align:center; font-size:12.5px; color:#8a978f; margin-top:10px; }
-  .playrow { text-align:center; margin-top:14px; }
-  .playbtn { border:none; background:#2e7d5b; color:#fff; font-family:'Nunito',sans-serif; font-weight:800; font-size:14px; padding:10px 22px; border-radius:999px; cursor:pointer; box-shadow:0 3px 10px rgba(46,125,91,.35); }
-  .playbtn.playing { background:#b3543f; }
-  .detail .fadein { animation:fadeUp .3s ease; }
-  @keyframes fadeUp { from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
-  .speakbtn { border:none; background:#eef4f0; color:#20503c; font-family:'Nunito',sans-serif; font-weight:800; font-size:13.5px; padding:8px 18px; border-radius:999px; cursor:pointer; margin-top:12px; }
-  .detail { text-align:center; }
-  .detail .big { font-family:'Amiri Quran','Amiri',serif; font-size:44px; direction:rtl; color:#20503c; line-height:1.6; }
-  .detail .translit { font-size:15px; font-style:italic; color:#2e7d5b; font-weight:700; margin-top:2px; }
-  .detail .meaning { font-size:20px; font-weight:800; margin-top:6px; }
-  .detail .note { font-size:13.5px; color:#5c6f66; margin-top:8px; line-height:1.55; }
-  .nav { display:flex; justify-content:space-between; align-items:center; margin-top:16px; }
-  .nav button { border:none; background:#eef4f0; color:#20503c; font-family:'Nunito',sans-serif; font-weight:800; font-size:13.5px; padding:9px 16px; border-radius:999px; cursor:pointer; }
+  header { text-align:center; margin-bottom:26px; }
+  header .kicker { font-size:12px; letter-spacing:2.5px; font-weight:800; color:#4a7a63; text-transform:uppercase; }
+  header h1 { font-size:25px; font-weight:800; margin-top:6px; line-height:1.35; }
+  header p { font-size:14px; color:#7d7466; margin-top:6px; line-height:1.65; }
+  .card { background:#ffffff; border-radius:24px; padding:26px 20px; box-shadow:0 2px 16px rgba(59,54,45,.055); margin-bottom:20px; }
+  .ayah { direction:rtl; text-align:center; font-family:'Amiri Quran','Amiri',serif; font-size:34px; line-height:2.35; }
+  .ayah .w { cursor:pointer; padding:3px 7px; border-radius:10px; transition:background .25s,color .25s; display:inline-block; }
+  .ayah .w:hover { background:#e7efe7; }
+  .ayah .w.active { background:#4a7a63; color:#fff; animation:pop .3s ease; }
+  @keyframes pop { 0%{transform:scale(1);} 40%{transform:scale(1.09);} 100%{transform:scale(1);} }
+  .hint { text-align:center; font-size:13px; color:#a29885; margin-top:12px; line-height:1.6; }
+  .playrow { text-align:center; margin-top:16px; }
+  .playbtn { border:none; background:#4a7a63; color:#fff; font-family:'Nunito',sans-serif; font-weight:800; font-size:14px; padding:11px 24px; border-radius:999px; cursor:pointer; box-shadow:0 3px 12px rgba(74,122,99,.28); transition:background .25s; }
+  .playbtn.playing { background:#ad6a52; }
+  .detail { text-align:center; padding-top:30px; padding-bottom:26px; }
+  .detail .fadein { animation:fadeUp .35s ease; }
+  @keyframes fadeUp { from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+  .speakbtn { border:none; background:#edf2ec; color:#3a5f4b; font-family:'Nunito',sans-serif; font-weight:800; font-size:13.5px; padding:9px 18px; border-radius:999px; cursor:pointer; margin-top:14px; transition:background .25s; }
+  .detail .big { font-family:'Amiri Quran','Amiri',serif; font-size:44px; direction:rtl; color:#3a5f4b; line-height:2; padding:6px 0 2px; }
+  .detail .translit { font-size:15.5px; font-style:italic; color:#4a7a63; font-weight:700; margin-top:14px; }
+  .detail .meaning { font-size:20px; font-weight:800; margin-top:8px; }
+  .detail .note { font-size:14px; color:#7d7466; margin-top:10px; line-height:1.65; }
+  .nav { display:flex; justify-content:space-between; align-items:center; margin-top:20px; }
+  .nav button { border:none; background:#edf2ec; color:#3a5f4b; font-family:'Nunito',sans-serif; font-weight:800; font-size:13.5px; padding:9px 16px; border-radius:999px; cursor:pointer; }
   .nav button:disabled { opacity:.35; cursor:default; }
-  .nav .pos { font-size:12.5px; color:#8a978f; font-weight:700; }
-  .terjemah { font-size:15.5px; line-height:1.65; text-align:center; }
-  .terjemah .lbl { display:block; font-size:11.5px; letter-spacing:1.5px; font-weight:800; color:#2e7d5b; text-transform:uppercase; margin-bottom:8px; }
-  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .grid .g { background:#fbfaf6; border:1.5px solid #e7e2d2; border-radius:14px; padding:12px 10px; text-align:center; cursor:pointer; }
-  .grid .g.active { border-color:#2e7d5b; background:#eef6f1; }
-  .grid .g .a { font-family:'Amiri Quran','Amiri',serif; font-size:24px; direction:rtl; color:#20503c; }
-  .grid .g .t { font-size:11.5px; font-style:italic; color:#2e7d5b; font-weight:700; }
-  .grid .g .m { font-size:13.5px; font-weight:800; margin-top:2px; }
-  footer { text-align:center; font-size:11.5px; color:#9aa79f; line-height:1.6; margin-top:6px; }
-  .backlink { display:inline-block; font-size:13px; font-weight:800; color:#20503c; background:#eef4f0; padding:8px 16px; border-radius:999px; text-decoration:none; margin-bottom:16px; }
-  .qari { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:10px; }
-  .qari-chip { border:none; background:#eef4f0; color:#20503c; font-family:'Nunito',sans-serif; font-weight:800; font-size:13.5px; padding:9px 16px; border-radius:999px; cursor:pointer; }
-  .qari-chip.active { background:#2e7d5b; color:#fff; box-shadow:0 3px 10px rgba(46,125,91,.35); }
-  .sec { text-align:center; margin:30px 0 14px; }
-  .sec .no { font-size:11.5px; letter-spacing:2px; font-weight:800; color:#2e7d5b; text-transform:uppercase; }
-  .sec h2 { font-size:20px; font-weight:800; margin-top:3px; }
-  .sec p { font-size:12.5px; color:#8a978f; margin-top:3px; }
+  .nav .pos { font-size:12.5px; color:#a29885; font-weight:700; }
+  .terjemah { font-size:16px; line-height:1.7; text-align:center; }
+  .terjemah .lbl { display:block; font-size:11.5px; letter-spacing:1.5px; font-weight:800; color:#4a7a63; text-transform:uppercase; margin-bottom:10px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .grid .g { background:#fdfcf8; border:1.5px solid #eae4d2; border-radius:16px; padding:15px 10px 13px; text-align:center; cursor:pointer; transition:border-color .25s,background .25s; }
+  .grid .g.active { border-color:#4a7a63; background:#edf3ed; }
+  .grid .g .a { font-family:'Amiri Quran','Amiri',serif; font-size:24px; direction:rtl; color:#3a5f4b; line-height:1.9; }
+  .grid .g .t { font-size:12px; font-style:italic; color:#4a7a63; font-weight:700; margin-top:6px; }
+  .grid .g .m { font-size:13.5px; font-weight:800; margin-top:3px; }
+  footer { text-align:center; font-size:12px; color:#a89d85; line-height:1.7; margin-top:10px; }
+  .backlink { display:inline-block; font-size:13px; font-weight:800; color:#3a5f4b; background:#edf2ec; padding:9px 16px; border-radius:999px; text-decoration:none; margin-bottom:20px; }
+  .qari { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:12px; }
+  .qari-chip { border:none; background:#edf2ec; color:#3a5f4b; font-family:'Nunito',sans-serif; font-weight:800; font-size:13.5px; padding:9px 16px; border-radius:999px; cursor:pointer; transition:background .25s,color .25s; }
+  .qari-chip.active { background:#4a7a63; color:#fff; box-shadow:0 3px 12px rgba(74,122,99,.28); }
+  .sec { text-align:center; margin:38px 0 16px; }
+  .sec .no { font-size:11.5px; letter-spacing:2px; font-weight:800; color:#4a7a63; text-transform:uppercase; }
+  .sec h2 { font-size:20px; font-weight:800; margin-top:4px; }
+  .sec p { font-size:13px; color:#a29885; margin-top:4px; line-height:1.6; }
+  @keyframes rise { from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+  header, .card, .sec, footer { animation:rise .42s cubic-bezier(.22,.61,.36,1) both; }
+  .wrap > *:nth-child(2) { animation-delay:.04s; }
+  .wrap > *:nth-child(3) { animation-delay:.08s; }
+  .wrap > *:nth-child(4) { animation-delay:.12s; }
+  .wrap > *:nth-child(5) { animation-delay:.16s; }
+  .wrap > *:nth-child(6) { animation-delay:.20s; }
+  .wrap > *:nth-child(7) { animation-delay:.24s; }
+  .wrap > *:nth-child(8) { animation-delay:.28s; }
+  .wrap > *:nth-child(9) { animation-delay:.32s; }
+  .wrap > *:nth-child(10) { animation-delay:.36s; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+  }
 </style>
 </head>
 <body>
@@ -112,7 +125,7 @@
     <br><br>
     Terlepas dari perbedaan itu, basmalah mengajarkan satu hal yang sama: mulailah setiap perbuatan baik dengan menyebut nama Allah — sebagai pernyataan bahwa kita melakukannya karena Dia, dan hanya kepada-Nya kita memohon pertolongan dan berkah.
     <br><br>
-    <span style="font-size:12px;color:#8a978f;">Diringkas dari Tafsir Kemenag RI, surah Al-Fatihah ayat 1–2.</span>
+    <span style="font-size:12px;color:#a29885;">Diringkas dari Tafsir Kemenag RI, surah Al-Fatihah ayat 1–2.</span>
     </div>
   </div>
 
@@ -160,7 +173,7 @@
     <br><br>
     <i>Pelajaran (refleksi): bersyukur bukan sekadar ucapan, tapi kesadaran bahwa tidak ada satu pun kebaikan dalam hidup kita yang berdiri sendiri tanpa pemeliharaan-Nya.</i>
     <br><br>
-    <span style="font-size:12px;color:#8a978f;">Diringkas dari Tafsir Kemenag RI dan Tafsir Ibnu Katsir, surah Al-Fatihah ayat 2.</span>
+    <span style="font-size:12px;color:#a29885;">Diringkas dari Tafsir Kemenag RI dan Tafsir Ibnu Katsir, surah Al-Fatihah ayat 2.</span>
     </div>
   </div>
 
@@ -204,7 +217,7 @@
     <br><br>
     Ketuhanan Allah terhadap hamba-Nya berdasar cinta dan kasih sayang. Karena itu manusia menyembah-Nya dengan hati yang aman dan tenteram, dan diajak meneladani sifat itu: mendasarkan pergaulan dan tingkah laku kepada sesama — bahkan kepada hewan — di atas cinta dan kasih sayang.
     <br><br>
-    <span style="font-size:12px;color:#8a978f;">Diringkas dari Tafsir Kemenag RI, surah Al-Fatihah ayat 3.</span>
+    <span style="font-size:12px;color:#a29885;">Diringkas dari Tafsir Kemenag RI, surah Al-Fatihah ayat 3.</span>
     </div>
   </div>
 
@@ -248,7 +261,7 @@
     <br><br>
     Ayat ini menyeimbangkan ayat-ayat sebelumnya: Allah Maha Pengasih dan Maha Penyayang, dan Dia pula yang berkuasa penuh memberi balasan yang adil. Rasa aman karena kasih sayang-Nya berjalan beriringan dengan rasa tanggung jawab atas setiap amal.
     <br><br>
-    <span style="font-size:12px;color:#8a978f;">Diringkas dari Tafsir Kemenag RI, surah Al-Fatihah ayat 4.</span>
+    <span style="font-size:12px;color:#a29885;">Diringkas dari Tafsir Kemenag RI, surah Al-Fatihah ayat 4.</span>
     </div>
   </div>
 
@@ -292,7 +305,7 @@
     <br><br>
     Kata “hanya kepada-Mu” diulang dua kali — menegaskan bahwa ibadah dan permohonan tolong masing-masing khusus dihadapan Allah, tidak dibagi kepada siapa pun.
     <br><br>
-    <span style="font-size:12px;color:#8a978f;">Diringkas dari Tafsir Kemenag RI, surah Al-Fatihah ayat 5.</span>
+    <span style="font-size:12px;color:#a29885;">Diringkas dari Tafsir Kemenag RI, surah Al-Fatihah ayat 5.</span>
     </div>
   </div>
 
@@ -336,7 +349,7 @@
     <br><br>
     Allah telah memberi manusia bermacam hidayah — mulai dari naluri yang dibawa sejak lahir, sampai petunjuk agama. Permintaan ini diulang dalam setiap rakaat salat, karena manusia selalu memerlukan bimbingan: untuk mengetahui jalannya, dan untuk tetap berjalan di atasnya.
     <br><br>
-    <span style="font-size:12px;color:#8a978f;">Diringkas dari Tafsir Kemenag RI, surah Al-Fatihah ayat 6.</span>
+    <span style="font-size:12px;color:#a29885;">Diringkas dari Tafsir Kemenag RI, surah Al-Fatihah ayat 6.</span>
     </div>
   </div>
 
@@ -380,7 +393,7 @@
     <br><br>
     Dan kita memohon dijauhkan dari dua jalan lain: jalan orang yang dimurkai, dan jalan orang yang sesat — seraya mengambil pelajaran dari sejarah umat terdahulu, karena tidak ada yang lebih besar pengaruhnya bagi jiwa selain contoh dan perbandingan dari kisah-kisah mereka.
     <br><br>
-    <span style="font-size:12px;color:#8a978f;">Diringkas dari Tafsir Kemenag RI, surah Al-Fatihah ayat 7.</span>
+    <span style="font-size:12px;color:#a29885;">Diringkas dari Tafsir Kemenag RI, surah Al-Fatihah ayat 7.</span>
     </div>
   </div>
 

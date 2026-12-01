@@ -8,18 +8,26 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:'Nunito',sans-serif; background:#f6f3ea; color:#20302a; min-height:100vh; padding:28px 16px 48px; }
+  body { font-family:'Nunito',sans-serif; background:#f8f5ec; color:#3b362d; font-size:16.5px; min-height:100vh; padding:32px 16px 56px; }
   .wrap { max-width:520px; margin:0 auto; }
-  header { text-align:center; margin-bottom:22px; }
-  header .kicker { font-size:12px; letter-spacing:2px; font-weight:800; color:#2e7d5b; text-transform:uppercase; }
-  header h1 { font-size:27px; font-weight:800; margin-top:6px; line-height:1.3; }
-  header p { font-size:14.5px; color:#5c6f66; margin-top:10px; line-height:1.65; }
-  .card { display:block; background:#ffffff; border-radius:18px; padding:18px; box-shadow:0 4px 18px rgba(32,48,42,.08); margin-bottom:12px; text-decoration:none; color:inherit; border:1.5px solid transparent; transition:border-color .2s; }
-  .card:hover { border-color:#2e7d5b; }
-  .card .surah { font-size:17px; font-weight:800; color:#20503c; }
-  .card .desc { font-size:13.5px; color:#6b7a72; margin-top:3px; line-height:1.55; }
-  .card .arab { font-family:'Amiri',serif; font-size:21px; direction:rtl; text-align:right; color:#20503c; margin-top:8px; }
-  footer { text-align:center; font-size:11.5px; color:#9aa79f; line-height:1.6; margin-top:22px; }
+  header { text-align:center; margin-bottom:28px; }
+  header .kicker { font-size:12px; letter-spacing:2.5px; font-weight:800; color:#4a7a63; text-transform:uppercase; }
+  header h1 { font-size:27px; font-weight:800; margin-top:8px; line-height:1.35; }
+  header p { font-size:15px; color:#7d7466; margin-top:12px; line-height:1.7; }
+  .card { display:block; background:#ffffff; border-radius:22px; padding:22px 20px; box-shadow:0 2px 16px rgba(59,54,45,.055); margin-bottom:16px; text-decoration:none; color:inherit; border:1.5px solid transparent; transition:border-color .25s,box-shadow .25s; }
+  .card:hover { border-color:#4a7a63; box-shadow:0 4px 20px rgba(59,54,45,.08); }
+  .card .surah { font-size:17px; font-weight:800; color:#3a5f4b; line-height:1.45; }
+  .card .desc { font-size:14px; color:#7d7466; margin-top:5px; line-height:1.6; }
+  .card .arab { font-family:'Amiri',serif; font-size:21px; direction:rtl; text-align:right; color:#3a5f4b; margin-top:12px; line-height:1.9; }
+  footer { text-align:center; font-size:12px; color:#a89d85; line-height:1.7; margin-top:26px; }
+  @keyframes rise { from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+  header, .card, footer { animation:rise .42s cubic-bezier(.22,.61,.36,1) both; }
+  .wrap > *:nth-child(2) { animation-delay:.06s; }
+  .wrap > *:nth-child(3) { animation-delay:.12s; }
+  .wrap > *:nth-child(4) { animation-delay:.18s; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+  }
 </style>
 </head>
 <body>
@@ -30,7 +38,7 @@
     <p>Ketuk kata pada ayat untuk mendengar pengucapannya dan melihat artinya satu per satu — pelan-pelan, kata demi kata. Teks Arab dan terjemahan ayat dari quran.com (terjemahan Kemenag RI).</p>
   </header>
 
-  <a class="card" href="alfatihah.html" style="border-color:#2e7d5b; background:#f2f8f4;">
+  <a class="card" href="alfatihah.html" style="border-color:#4a7a63; background:#eff4ee;">
     <div class="surah">Pembuka — Al-Fatihah · 7 ayat · Mulai dari Bismillah</div>
     <div class="desc">Surah pembuka Al-Qur'an, lengkap tujuh ayat. Bedah kata: بِسْمِ · ٱللَّهِ · ٱلرَّحْمَـٰنِ · ٱلرَّحِيمِ · ٱلْحَمْدُ · إِيَّاكَ · ٱهْدِنَا · ٱلضَّآلِّينَ</div>
     <div class="arab">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ</div>

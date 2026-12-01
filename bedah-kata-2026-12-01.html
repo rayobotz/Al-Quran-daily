@@ -8,45 +8,58 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:'Nunito',sans-serif; background:#f6f3ea; color:#20302a; min-height:100vh; padding:20px 16px 40px; }
+  body { font-family:'Nunito',sans-serif; background:#f8f5ec; color:#3b362d; font-size:16.5px; min-height:100vh; padding:28px 16px 52px; }
   .wrap { max-width:520px; margin:0 auto; }
-  header { text-align:center; margin-bottom:18px; }
-  header .kicker { font-size:12px; letter-spacing:2px; font-weight:800; color:#2e7d5b; text-transform:uppercase; }
-  header h1 { font-size:24px; font-weight:800; margin-top:4px; }
-  header p { font-size:13px; color:#6b7a72; margin-top:4px; }
-  .card { background:#ffffff; border-radius:20px; padding:22px 18px; box-shadow:0 4px 18px rgba(32,48,42,.08); margin-bottom:16px; }
-  .ayahnum { font-size:11.5px; letter-spacing:1.5px; font-weight:800; color:#2e7d5b; text-transform:uppercase; text-align:center; margin-bottom:8px; }
-  .ayah { direction:rtl; text-align:center; font-family:'Amiri Quran','Amiri',serif; font-size:34px; line-height:2.1; }
-  .ayah .w { cursor:pointer; padding:2px 6px; border-radius:10px; transition:background .2s,color .2s; }
-  .ayah .w:hover { background:#e8f3ec; }
-  .ayah .w.active { background:#2e7d5b; color:#fff; animation:pop .25s ease; }
-  @keyframes pop { 0%{transform:scale(1);} 40%{transform:scale(1.18);} 100%{transform:scale(1);} }
-  .ayah .w { display:inline-block; }
-  .hint { text-align:center; font-size:12.5px; color:#8a978f; margin-top:10px; }
-  .playrow { text-align:center; margin-top:14px; }
-  .playbtn { border:none; background:#2e7d5b; color:#fff; font-family:'Nunito',sans-serif; font-weight:800; font-size:14px; padding:10px 22px; border-radius:999px; cursor:pointer; box-shadow:0 3px 10px rgba(46,125,91,.35); }
-  .playbtn.playing { background:#b3543f; }
-  .detail .fadein { animation:fadeUp .3s ease; }
-  @keyframes fadeUp { from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
-  .speakbtn { border:none; background:#eef4f0; color:#20503c; font-family:'Nunito',sans-serif; font-weight:800; font-size:13.5px; padding:8px 18px; border-radius:999px; cursor:pointer; margin-top:12px; }
-  .detail { text-align:center; }
-  .detail .big { font-family:'Amiri Quran','Amiri',serif; font-size:44px; direction:rtl; color:#20503c; line-height:1.6; }
-  .detail .translit { font-size:15px; font-style:italic; color:#2e7d5b; font-weight:700; margin-top:2px; }
-  .detail .meaning { font-size:20px; font-weight:800; margin-top:6px; }
-  .detail .note { font-size:13.5px; color:#5c6f66; margin-top:8px; line-height:1.55; }
-  .nav { display:flex; justify-content:space-between; align-items:center; margin-top:16px; }
-  .nav button { border:none; background:#eef4f0; color:#20503c; font-family:'Nunito',sans-serif; font-weight:800; font-size:13.5px; padding:9px 16px; border-radius:999px; cursor:pointer; }
+  header { text-align:center; margin-bottom:26px; }
+  header .kicker { font-size:12px; letter-spacing:2.5px; font-weight:800; color:#4a7a63; text-transform:uppercase; }
+  header h1 { font-size:25px; font-weight:800; margin-top:6px; line-height:1.35; }
+  header p { font-size:14px; color:#7d7466; margin-top:6px; line-height:1.65; }
+  .card { background:#ffffff; border-radius:24px; padding:26px 20px; box-shadow:0 2px 16px rgba(59,54,45,.055); margin-bottom:20px; }
+  .ayah { direction:rtl; text-align:center; font-family:'Amiri Quran','Amiri',serif; font-size:34px; line-height:2.35; }
+  .ayah .w { cursor:pointer; padding:3px 7px; border-radius:10px; transition:background .25s,color .25s; display:inline-block; }
+  .ayah .w:hover { background:#e7efe7; }
+  .ayah .w.active { background:#4a7a63; color:#fff; animation:pop .3s ease; }
+  @keyframes pop { 0%{transform:scale(1);} 40%{transform:scale(1.09);} 100%{transform:scale(1);} }
+  .hint { text-align:center; font-size:13px; color:#a29885; margin-top:12px; line-height:1.6; }
+  .playrow { text-align:center; margin-top:16px; }
+  .playbtn { border:none; background:#4a7a63; color:#fff; font-family:'Nunito',sans-serif; font-weight:800; font-size:14px; padding:11px 24px; border-radius:999px; cursor:pointer; box-shadow:0 3px 12px rgba(74,122,99,.28); transition:background .25s; }
+  .playbtn.playing { background:#ad6a52; }
+  .detail { text-align:center; padding-top:30px; padding-bottom:26px; }
+  .detail .fadein { animation:fadeUp .35s ease; }
+  @keyframes fadeUp { from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+  .speakbtn { border:none; background:#edf2ec; color:#3a5f4b; font-family:'Nunito',sans-serif; font-weight:800; font-size:13.5px; padding:9px 18px; border-radius:999px; cursor:pointer; margin-top:14px; transition:background .25s; }
+  .detail .big { font-family:'Amiri Quran','Amiri',serif; font-size:44px; direction:rtl; color:#3a5f4b; line-height:2; padding:6px 0 2px; }
+  .detail .translit { font-size:15.5px; font-style:italic; color:#4a7a63; font-weight:700; margin-top:14px; }
+  .detail .meaning { font-size:20px; font-weight:800; margin-top:8px; }
+  .detail .note { font-size:14px; color:#7d7466; margin-top:10px; line-height:1.65; }
+  .nav { display:flex; justify-content:space-between; align-items:center; margin-top:20px; }
+  .nav button { border:none; background:#edf2ec; color:#3a5f4b; font-family:'Nunito',sans-serif; font-weight:800; font-size:13.5px; padding:9px 16px; border-radius:999px; cursor:pointer; }
   .nav button:disabled { opacity:.35; cursor:default; }
-  .nav .pos { font-size:12.5px; color:#8a978f; font-weight:700; }
-  .terjemah { font-size:15.5px; line-height:1.65; text-align:center; }
-  .terjemah .lbl { display:block; font-size:11.5px; letter-spacing:1.5px; font-weight:800; color:#2e7d5b; text-transform:uppercase; margin-bottom:8px; }
-  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .grid .g { background:#fbfaf6; border:1.5px solid #e7e2d2; border-radius:14px; padding:12px 10px; text-align:center; cursor:pointer; }
-  .grid .g.active { border-color:#2e7d5b; background:#eef6f1; }
-  .grid .g .a { font-family:'Amiri Quran','Amiri',serif; font-size:24px; direction:rtl; color:#20503c; }
-  .grid .g .t { font-size:11.5px; font-style:italic; color:#2e7d5b; font-weight:700; }
-  .grid .g .m { font-size:13.5px; font-weight:800; margin-top:2px; }
-  footer { text-align:center; font-size:11.5px; color:#9aa79f; line-height:1.6; margin-top:6px; }
+  .nav .pos { font-size:12.5px; color:#a29885; font-weight:700; }
+  .terjemah { font-size:16px; line-height:1.7; text-align:center; }
+  .terjemah .lbl { display:block; font-size:11.5px; letter-spacing:1.5px; font-weight:800; color:#4a7a63; text-transform:uppercase; margin-bottom:10px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .grid .g { background:#fdfcf8; border:1.5px solid #eae4d2; border-radius:16px; padding:15px 10px 13px; text-align:center; cursor:pointer; transition:border-color .25s,background .25s; }
+  .grid .g.active { border-color:#4a7a63; background:#edf3ed; }
+  .grid .g .a { font-family:'Amiri Quran','Amiri',serif; font-size:24px; direction:rtl; color:#3a5f4b; line-height:1.9; }
+  .grid .g .t { font-size:12px; font-style:italic; color:#4a7a63; font-weight:700; margin-top:6px; }
+  .grid .g .m { font-size:13.5px; font-weight:800; margin-top:3px; }
+  footer { text-align:center; font-size:12px; color:#a89d85; line-height:1.7; margin-top:10px; }
+  .ayahnum { font-size:11.5px; letter-spacing:1.5px; font-weight:800; color:#4a7a63; text-transform:uppercase; text-align:center; margin-bottom:10px; }
+  @keyframes rise { from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+  header, .card, .sec, footer { animation:rise .42s cubic-bezier(.22,.61,.36,1) both; }
+  .wrap > *:nth-child(2) { animation-delay:.04s; }
+  .wrap > *:nth-child(3) { animation-delay:.08s; }
+  .wrap > *:nth-child(4) { animation-delay:.12s; }
+  .wrap > *:nth-child(5) { animation-delay:.16s; }
+  .wrap > *:nth-child(6) { animation-delay:.20s; }
+  .wrap > *:nth-child(7) { animation-delay:.24s; }
+  .wrap > *:nth-child(8) { animation-delay:.28s; }
+  .wrap > *:nth-child(9) { animation-delay:.32s; }
+  .wrap > *:nth-child(10) { animation-delay:.36s; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+  }
 </style>
 </head>
 <body>
@@ -199,7 +212,7 @@ Ayat 5 menutup dengan menegaskan sumber Al-Qur'an: diturunkan oleh Allah Yang Ma
 <br><br>
 <i>Pelajaran (refleksi): di tengah persiapan ujian dan hari-hari yang padat, jalan yang lurus itu bukan soal cepat sampai, tapi soal tetap berada di jalurnya — belajar sedikit demi sedikit dari sumber yang benar, seperti wahyu yang diturunkan tahap demi tahap.</i>
 <br><br>
-<span style="font-size:12px;color:#8a978f;">Diringkas dari Tafsir Kemenag RI, surah Yasin ayat 1–5.</span>
+<span style="font-size:12px;color:#a29885;">Diringkas dari Tafsir Kemenag RI, surah Yasin ayat 1–5.</span>
     </div>
   </div>
 
