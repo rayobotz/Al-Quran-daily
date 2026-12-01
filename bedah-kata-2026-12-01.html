@@ -139,10 +139,11 @@
   .sp-titik { position:absolute; bottom:4%; border-radius:50%; background:radial-gradient(circle, rgba(255,246,200,.9) 0%, rgba(255,246,200,0) 68%); filter:blur(.6px); opacity:0; }
   body.story-open .sp-titik { animation-name:spTerbang; animation-timing-function:linear; animation-iteration-count:infinite; }
   @keyframes spTerbang { 0% { transform:translate3d(0,0,0); opacity:0; } 10% { opacity:var(--op,.38); } 88% { opacity:var(--op,.38); } 100% { transform:translate3d(var(--geser,24px),-82vh,0); opacity:0; } }
-  /* — Isyarat ketuk: satu kata berdenyut lembut sampai ketukan kata pertama — */
-  @keyframes denyut { 0%,100% { box-shadow:0 0 0 0 rgba(74,122,99,0); background:rgba(74,122,99,.10); } 50% { box-shadow:0 0 0 6px rgba(74,122,99,.16); background:rgba(74,122,99,.24); } }
+  /* — Isyarat ketuk: KATA itu sendiri berdenyut — pendar huruf bernapas
+       (text-shadow menguat-melemah), TANPA cincin box-shadow/latar (koreksi Ray) — */
+  @keyframes denyut { 0%,100% { text-shadow:0 0 3px rgba(158,190,140,.30), 0 0 9px rgba(122,166,132,.15); } 50% { text-shadow:0 0 8px rgba(158,190,140,.95), 0 0 19px rgba(122,166,132,.60), 0 0 32px rgba(122,166,132,.35); } }
   .ayah .w.isyarat { animation:denyut 1.8s ease-in-out infinite; }
-  @keyframes denyutStory { 0%,100% { box-shadow:0 0 0 0 rgba(253,244,200,0); background:rgba(255,246,200,.10); } 50% { box-shadow:0 0 0 7px rgba(253,244,200,.22); background:rgba(255,246,200,.32); } }
+  @keyframes denyutStory { 0%,100% { text-shadow:0 1px 10px rgba(30,36,32,.5), 0 0 4px rgba(255,246,200,.35), 0 0 10px rgba(255,238,170,.18); } 50% { text-shadow:0 1px 10px rgba(30,36,32,.5), 0 0 9px rgba(255,246,200,.95), 0 0 20px rgba(255,238,170,.65), 0 0 34px rgba(255,238,170,.40); } }
   .spanel .ayah .w.isyarat { animation:denyutStory 1.8s ease-in-out infinite; }
   /* — Sorotan karaoke: titik cahaya melompat dari kata ke kata mengikuti murottal;
        huruf kata aktif berpendar (text-shadow), TANPA kotak latar (koreksi Ray) — */
