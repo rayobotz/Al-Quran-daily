@@ -145,11 +145,12 @@
   .ayah .w.isyarat { animation:denyut 1.8s ease-in-out infinite; }
   @keyframes denyutStory { 0%,100% { text-shadow:0 1px 10px rgba(30,36,32,.5), 0 0 4px rgba(255,246,200,.35), 0 0 10px rgba(255,238,170,.18); } 50% { text-shadow:0 1px 10px rgba(30,36,32,.5), 0 0 9px rgba(255,246,200,.95), 0 0 20px rgba(255,238,170,.65), 0 0 34px rgba(255,238,170,.40); } }
   .spanel .ayah .w.isyarat { animation:denyutStory 1.8s ease-in-out infinite; }
-  /* — Sorotan karaoke: titik cahaya melompat dari kata ke kata mengikuti murottal;
-       huruf kata aktif berpendar (text-shadow), TANPA kotak latar (koreksi Ray) — */
+  /* — Sorotan karaoke: titik cahaya MENGALIR menyusuri kata mengikuti murottal
+       (diperbarui tiap frame, tanpa lompatan); huruf kata aktif berpendar
+       (text-shadow), TANPA kotak latar (koreksi Ray) — */
   .ayah .w.menyala { background:transparent; box-shadow:none; color:#2f4a3c; text-shadow:0 0 6px rgba(158,190,140,.95), 0 0 15px rgba(122,166,132,.60), 0 0 28px rgba(122,166,132,.35); transition:text-shadow .15s ease, color .15s ease; }
   .spanel .ayah .w.menyala { background:transparent; box-shadow:none; color:#fffbe8; text-shadow:0 0 6px rgba(255,246,200,.95), 0 0 16px rgba(255,238,170,.65), 0 0 30px rgba(255,238,170,.40); }
-  .sorot-titik { position:absolute; left:0; top:0; width:9px; height:9px; border-radius:50%; background:radial-gradient(circle, #fff8dc 0%, rgba(255,236,170,.95) 38%, rgba(243,197,92,.55) 65%, rgba(243,197,92,0) 80%); box-shadow:0 0 10px 3px rgba(243,197,92,.45), 0 0 24px 9px rgba(243,197,92,.22); opacity:0; pointer-events:none; z-index:3; transition:transform .35s cubic-bezier(.3,1.5,.45,1), opacity .3s ease; will-change:transform,opacity; }
+  .sorot-titik { position:absolute; left:0; top:0; width:9px; height:9px; border-radius:50%; background:radial-gradient(circle, #fff8dc 0%, rgba(255,236,170,.95) 38%, rgba(243,197,92,.55) 65%, rgba(243,197,92,0) 80%); box-shadow:0 0 10px 3px rgba(243,197,92,.45), 0 0 24px 9px rgba(243,197,92,.22); opacity:0; pointer-events:none; z-index:3; transition:opacity .3s ease; will-change:transform,opacity; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation:none !important; transition:none !important; }
   }
@@ -302,17 +303,8 @@
 
   <div class="card">
     <div class="terjemah" id="makna-1" style="text-align:left;"><span class="lbl">Makna Mendalam</span>
-    Surah Yasin dibuka dengan huruf <i>yā sīn</i> — huruf pembuka yang maknanya diserahkan kepada Allah, meski ada riwayat yang memaknainya “wahai manusia” (wahai Muhammad). Pembuka yang misterius ini seperti ketukan pintu: menarik perhatian sebelum pesan besar disampaikan.
-<br><br>
-Pesan itu datang dalam bentuk sumpah: Allah bersumpah demi Al-Qur'an yang penuh hikmah (ayat 2). Hikmah di sini berarti <i>muhkam</i> — pasti benar, tidak ada yang batil di dalamnya, baik makna, tujuan, kisah, maupun hukumnya. Al-Qur'an digambarkan sebagai bekal hidup yang menyucikan hati dan memberi kepuasan rohani; ajarannya sejalan dengan akal sehat dan menuntun manusia pada kemaslahatan.
-<br><br>
-Isi sumpah itu adalah penegasan: Muhammad benar-benar salah seorang rasul Allah (ayat 3) — penolakan tegas terhadap mereka yang meragukan kerasulannya. Ia berada di atas jalan yang lurus (ayat 4): syariat yang dibawanya jelas, tidak mencampuradukkan kebenaran dan kebatilan, tidak mengikuti hawa nafsu, melainkan mengantar pada kebahagiaan dunia dan akhirat.
-<br><br>
-Ayat 5 menutup dengan menegaskan sumber Al-Qur'an: diturunkan oleh Allah Yang Mahaperkasa lagi Maha Penyayang. Perkasa — tidak ada yang bisa menandingi-Nya; Penyayang — kitab ini sendiri adalah rahmat bagi seluruh manusia.
-<br><br>
-<i>Pelajaran (refleksi): di tengah persiapan ujian dan hari-hari yang padat, jalan yang lurus itu bukan soal cepat sampai, tapi soal tetap berada di jalurnya — belajar sedikit demi sedikit dari sumber yang benar, seperti wahyu yang diturunkan tahap demi tahap.</i>
-<br><br>
-<span style="font-size:12px;color:#a29885;">Diringkas dari Tafsir Kemenag RI, surah Yasin ayat 1–5.</span>
+    Renungan mendalam tentang makna keseluruhan Yasin ayat 1–5 — sumpah demi Al-Qur'an yang penuh hikmah, penegasan kerasulan, dan jalan yang lurus — kini punya halaman baca tersendiri yang tenang, terpisah dari bedah kata per kata.
+    <div style="margin-top:18px; text-align:center;"><a class="playbtn" href="makna-2026-12-01.html" style="display:inline-block; text-decoration:none;">Baca Pendalaman Makna →</a></div>
     </div>
   </div>
 
@@ -394,64 +386,71 @@ AYAH_DATA.forEach((a,ai)=>{
   document.getElementById('nextBtn-'+i).onclick=()=>{ if(cur[ai]<a.words.length-1) select(ai,cur[ai]+1); };
   select(ai,0,true);
 });
-// ===== Sorotan karaoke — titik cahaya melompat dari kata ke kata =====
+// ===== Sorotan karaoke — titik cahaya MENGALIR menyusuri kata =====
 // Waktu per kata RESMI dari API quran.com v4 (recitation 7, Mishary Alafasy),
 // segmen pasangan berkas audio ayat AYAH_DATA; terverifikasi 1 Des 2026:
 // jumlah segmen tiap ayat persis = jumlah kata AYAH_DATA (1, 2, 3, 3, 3).
 // Format kompak per ayat: [mulai1,selesai1, mulai2,selesai2, ...] dalam ms.
 // Bentuk (koreksi Ray 1 Des 2026): TANPA kotak latar — huruf kata aktif
-// berpendar (text-shadow) dan SATU titik cahaya melayang tepat di atas kata
-// aktif, melompat ke kata berikut tiap pergantian segmen; mesin waktunya
-// (rAF + SEGMEN) tidak berubah, hanya presentasinya.
+// berpendar (text-shadow) dan SATU titik cahaya melayang ±7px di atas kata
+// aktif. Titik TIDAK melompat: posisinya diperbarui setiap frame (rAF),
+// menyusuri kotak huruf kata aktif dari tepi kanan ke tepi kiri (Arab
+// dibaca kanan-ke-kiri) menurut kemajuan segmen, dihaluskan redaman
+// eksponensial (tau ±90ms) agar mengalir mulus antar kata.
 const SEGMEN = [[120,4598],[30,1340,1350,4260],[30,1570,1580,2100,2110,5390],[30,570,580,2650,2660,5710],[30,1910,1920,2930,2940,5990]];
-const sorot = { ai:-1, wi:-1, raf:0 };
-const titikMap = new Map();
+const sorot = { ai:-1, wi:-1, raf:0, tFrame:0 };
+const titikMap = new Map(); // wadah -> { el, x, y, siap }
+const gerakKurangi = window.matchMedia('(prefers-reduced-motion: reduce)');
 function titikUntuk(wadah){
-  let t = titikMap.get(wadah);
-  if(!t){
-    t = document.createElement('span'); t.className = 'sorot-titik';
-    wadah.appendChild(t); titikMap.set(wadah, t);
+  let s = titikMap.get(wadah);
+  if(!s){
+    const el = document.createElement('span'); el.className = 'sorot-titik';
+    wadah.appendChild(el);
+    s = { el, x:0, y:0, siap:false };
+    titikMap.set(wadah, s);
   }
-  return t;
+  return s;
 }
 function sembunyikanTitik(){
-  titikMap.forEach(t=>{ t.style.opacity = '0'; t.dataset.nyala = ''; });
+  titikMap.forEach(s=>{ s.el.style.opacity = '0'; s.siap = false; });
 }
 function bersihSorotan(){
   document.querySelectorAll('.w.menyala').forEach(el=>el.classList.remove('menyala'));
   sembunyikanTitik();
   sorot.ai=-1; sorot.wi=-1;
 }
-function gerakkanTitik(kata, lompat){
+// Target titik pada kata aktif: interpolasi menyusuri kotak huruf menurut
+// kemajuan segmen (kanan -> kiri selama kata diucapkan). Pada
+// reduced-motion: langsung ke tengah kata, tanpa aliran.
+function targetTitik(kata, ai, wi, ms){
   const wadah = kata.parentElement;
-  const t = titikUntuk(wadah);
-  if(t.dataset.nyala === '1' && !lompat) return t;
   const wr = kata.getBoundingClientRect(), cr = wadah.getBoundingClientRect();
-  const x = wr.left + wr.width/2 - cr.left;
-  const y = wr.top - cr.top - 10;
-  const tujuan = 'translate(' + x + 'px,' + y + 'px) translate(-50%,-50%)';
-  if(t.dataset.nyala !== '1'){
-    // kemunculan pertama: jepret ke posisi tanpa meluncur dari sudut wadah
-    t.style.transition = 'none';
-    t.style.transform = tujuan;
-    void t.offsetWidth;
-    t.style.transition = '';
-  } else {
-    t.style.transform = tujuan;
+  const y = wr.top - cr.top - 7;
+  if(gerakKurangi.matches) return { wadah, x:wr.left + wr.width/2 - cr.left, y };
+  const sg = SEGMEN[ai];
+  let p = 0;
+  if(sg){
+    const mulai = sg[wi*2], selesai = sg[wi*2+1];
+    if(selesai > mulai) p = Math.min(1, Math.max(0, (ms - mulai)/(selesai - mulai)));
   }
-  t.dataset.nyala = '1';
-  return t;
+  return { wadah, x:(wr.right - p*wr.width) - cr.left, y };
+}
+function alirkanTitik(kata, ai, wi, ms, dt){
+  const tgt = targetTitik(kata, ai, wi, ms);
+  const s = titikUntuk(tgt.wadah);
+  if(!s.siap || gerakKurangi.matches){
+    s.x = tgt.x; s.y = tgt.y; s.siap = true;
+  } else {
+    const k = 1 - Math.exp(-dt/90); // redaman eksponensial, tau ±90ms
+    s.x += (tgt.x - s.x) * k;
+    s.y += (tgt.y - s.y) * k;
+  }
+  s.el.style.transform = 'translate(' + s.x + 'px,' + s.y + 'px) translate(-50%,-50%)';
+  return s;
 }
 window.addEventListener('resize', ()=>{
-  document.querySelectorAll('.w.menyala').forEach(kata=>{
-    const t = titikMap.get(kata.parentElement);
-    if(!t || t.dataset.nyala !== '1') return;
-    const wr = kata.getBoundingClientRect(), cr = kata.parentElement.getBoundingClientRect();
-    t.style.transition = 'none';
-    t.style.transform = 'translate(' + (wr.left + wr.width/2 - cr.left) + 'px,' + (wr.top - cr.top - 10) + 'px) translate(-50%,-50%)';
-    void t.offsetWidth;
-    t.style.transition = '';
-  });
+  // posisi dihitung ulang dari nol pada frame berikutnya
+  titikMap.forEach(s=>{ s.siap = false; });
 });
 function kataPadaWaktu(ai, ms){
   const sg = SEGMEN[ai]; if(!sg) return -1;
@@ -459,7 +458,7 @@ function kataPadaWaktu(ai, ms){
   for(let j=0;j<sg.length;j+=2){ if(ms>=sg[j]) k=j/2; else break; }
   return k;
 }
-function terapkanSorotan(ai, wi){
+function terapkanSorotan(ai, wi, dt){
   const berubah = (sorot.ai!==ai || sorot.wi!==wi);
   if(berubah){
     document.querySelectorAll('.w.menyala').forEach(el=>el.classList.remove('menyala'));
@@ -470,26 +469,30 @@ function terapkanSorotan(ai, wi){
   if(reg[wi] && !reg[wi].classList.contains('menyala')) reg[wi].classList.add('menyala');
   const st = document.querySelectorAll('#storyMode .spanel[data-idx="'+(ai+1)+'"] .w');
   if(st[wi] && !st[wi].classList.contains('menyala')) st[wi].classList.add('menyala');
-  // Titik cahaya di kedua permukaan; di jeda antar-kata titik diam meredup.
+  // Titik cahaya MENGALIR menyusuri kata aktif di kedua permukaan, diperbarui
+  // setiap frame; di jeda antar-kata titik diam meredup di ujung kata terakhir.
   const sg = SEGMEN[ai];
   const ms = ayahAudio[ai] ? ayahAudio[ai].currentTime*1000 : 0;
   const jedaAntar = sg ? (ms > sg[wi*2+1]) : false;
   [reg[wi], st[wi]].forEach(kata=>{
     if(!kata) return;
-    const t = gerakkanTitik(kata, berubah);
-    if(t) t.style.opacity = jedaAntar ? '.35' : '.95';
+    const s = alirkanTitik(kata, ai, wi, ms, dt || 16);
+    s.el.style.opacity = jedaAntar ? '.35' : '.95';
   });
 }
 function putaranSorotan(){
   cancelAnimationFrame(sorot.raf);
-  const langkah = ()=>{
+  sorot.tFrame = 0;
+  const langkah = (t)=>{
+    const dt = sorot.tFrame ? Math.min(100, t - sorot.tFrame) : 16;
+    sorot.tFrame = t;
     let aktif = -1;
     for(let ai=0; ai<AYAH_DATA.length; ai++){
       const aa = ayahAudio[ai];
       if(aa && !aa.paused && !aa.ended){ aktif = ai; break; }
     }
     if(aktif<0){ bersihSorotan(); return; }
-    terapkanSorotan(aktif, kataPadaWaktu(aktif, ayahAudio[aktif].currentTime*1000));
+    terapkanSorotan(aktif, kataPadaWaktu(aktif, ayahAudio[aktif].currentTime*1000), dt);
     sorot.raf = requestAnimationFrame(langkah);
   };
   sorot.raf = requestAnimationFrame(langkah);
@@ -509,7 +512,7 @@ AYAH_DATA.forEach((a,ai)=>{
     gridEl.appendChild(g);
   });
 });
-// ===== Mode Story — hanya ayat (Makna Mendalam tetap di halaman biasa) =====
+// ===== Mode Story — hanya ayat (Makna Mendalam kini halaman tersendiri: makna-2026-12-01.html) =====
 // Panel dibangun dari AYAH_DATA halaman ini (sumber kebenaran yang sama dengan
 // halaman biasa) dan terjemahan yang dibaca dari kartu terjemahan di halaman.
 // Audio ayat memakai berkas quran.com (Alafasy, recitation 7) — pasangan resmi
@@ -657,7 +660,7 @@ function bangunStory(){
   const subT = document.createElement('div'); subT.className='sp-tutup-sub'; subT.textContent='Lanjutkan dengan memahami maknanya lebih dalam, atau bedah lagi kata-katanya satu per satu.'; pT.appendChild(subT);
   const wrapT = document.createElement('div'); wrapT.className='sp-pintu-wrap';
   const bMakna = document.createElement('button'); bMakna.className='sp-pintu'; bMakna.textContent='Pendalaman Makna';
-  bMakna.onclick = ()=>{ tutupStory(); gulirKeId('makna-1'); };
+  bMakna.onclick = ()=>{ location.href = 'makna-2026-12-01.html'; };
   const bBedah = document.createElement('button'); bBedah.className='sp-pintu'; bBedah.textContent='Bedah Kata Lengkap';
   bBedah.onclick = ()=>{ tutupStory(); gulirKeId('detail-1'); };
   wrapT.appendChild(bMakna); wrapT.appendChild(bBedah); pT.appendChild(wrapT);
