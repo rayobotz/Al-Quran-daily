@@ -481,6 +481,7 @@ const wordAudio = new Audio();
 const DASAR_AYAT = 'https://audio.qurancdn.com/Alafasy/mp3/001';
 const murottal = new Audio();
 let murottalIdx = 0;
+let murottalMemuat = 0; // idx ayat yang play()-nya sudah dipanggil & sedang dimuat; dilepas oleh event audio nyata ('playing'/'pause'/'ended'/'error')
 function urlAyat(idx){ return DASAR_AYAT + String(idx).padStart(3,'0') + '.mp3'; }
 const IKON_MAIN = '<svg class="ic-main" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
 const IKON_JEDA = '<svg class="ic-main" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg>';
@@ -513,19 +514,21 @@ function resetTombolAyat(){
 }
 function putarAyat(idx, btn){
   // Handler membaca keadaan NYATA audio (murottal.paused), bukan variabel perkiraan.
-  if(murottalIdx===idx && !murottal.paused){ murottal.pause(); murottal.currentTime=0; resetTombolAyat(); bersihSorot(); return; }
+  if(murottalIdx===idx && !murottal.paused){ murottal.pause(); murottal.currentTime=0; murottalMemuat=0; resetTombolAyat(); bersihSorot(); return; }
   wordAudio.pause();
-  murottal.src = urlAyat(idx); murottalIdx = idx;
+  murottal.src = urlAyat(idx); murottalIdx = idx; murottalMemuat = idx;
   sorotIdx = idx; sorotKata = -1;
   const janji = murottal.play();
-  if(janji && janji.catch) janji.catch(()=>{});
+  // Penolakan janji (kebijakan autoplay) berarti ayat TIDAK sedang dimuat: lepaskan penanda
+  // memuat agar jalur gestur berikutnya tidak terhalang keadaan sisa.
+  if(janji && janji.catch) janji.catch(()=>{ if(murottalMemuat===idx) murottalMemuat = 0; });
   putarSorot();
 }
-murottal.addEventListener('playing', ()=>{ audioMain = true; segarkanTombolAyat(); });
-murottal.addEventListener('pause', ()=>{ audioMain = false; segarkanTombolAyat(); bersihSorot(); });
-murottal.addEventListener('ended', ()=>{ resetTombolAyat(); bersihSorot(); });
+murottal.addEventListener('playing', ()=>{ audioMain = true; murottalMemuat = 0; segarkanTombolAyat(); });
+murottal.addEventListener('pause', ()=>{ audioMain = false; murottalMemuat = 0; segarkanTombolAyat(); bersihSorot(); });
+murottal.addEventListener('ended', ()=>{ murottalMemuat = 0; resetTombolAyat(); bersihSorot(); });
 murottal.addEventListener('waiting', ()=>{ audioMain = false; segarkanTombolAyat(); });
-murottal.addEventListener('error', ()=>{ audioMain = false; segarkanTombolAyat(); });
+murottal.addEventListener('error', ()=>{ audioMain = false; murottalMemuat = 0; segarkanTombolAyat(); });
 murottal.addEventListener('timeupdate', ()=>segarkanSorot(performance.now()));
 // ===== Sorotan karaoke — murottal tunggal Alafasy (keputusan final Ray) =====
 // SEGMEN[ayat] = daftar [mulaiMs, selesaiMs] per kata — data segmen resmi API quran.com v4
@@ -1073,13 +1076,13 @@ function bangunStory(){
         if(sorotKata >= 0 && !murottal.paused) segarPosisiTitik(); // panel berubah -> posisi titik story dihitung ulang (tanpa lompatan)
         sembunyikanSemuaInfo();
         if(!murottal.paused && murottalIdx !== idx){
-          murottal.pause(); murottal.currentTime = 0; murottalIdx = 0; resetTombolAyat();
+          murottal.pause(); murottal.currentTime = 0; murottalIdx = 0; murottalMemuat = 0; resetTombolAyat();
         }
         clearTimeout(timerAutoplay);
         if(idx>=1 && idx<=7 && storySuara && suaraTerbuka){
           timerAutoplay = setTimeout(()=>{
             if(panelAktifStory===idx && storySuara && !document.getElementById('storyMode').hidden
-               && !(murottalIdx===idx && !murottal.paused)){
+               && !(murottalIdx===idx && (!murottal.paused || murottalMemuat===idx))){
               putarAyat(idx, storyBtnAyat[idx]);
             }
           }, 150);
@@ -1099,7 +1102,7 @@ function pilihKataStory(idx, i, spans, info){
   document.querySelectorAll('.isyarat-story').forEach(el=>el.classList.remove('isyarat-story')); // denyut berhenti permanen setelah ketukan pertama
   pop();
   clearTimeout(timerAutoplay);
-  murottal.pause(); murottalIdx = 0; resetTombolAyat();
+  murottal.pause(); murottalIdx = 0; murottalMemuat = 0; resetTombolAyat();
   const w = AYAT_DATA[idx][i];
   wordAudio.src = w.au; wordAudio.play().catch(()=>{});
   spans.forEach((el,j)=>el.classList.toggle('active', j===i));
@@ -1119,18 +1122,62 @@ function gulirKeId(id){
   const t = document.getElementById(id); if(!t) return;
   if(t.scrollIntoView){ t.scrollIntoView({behavior:'smooth', block:'start'}); }
 }
-function bukaKunciSuara(){
-  if(suaraTerbuka) return; suaraTerbuka = true;
-  const idx = panelAktifStory;
-  if(idx>=1 && idx<=7 && storySuara && !document.getElementById('storyMode').hidden){
-    clearTimeout(timerAutoplay);
-    timerAutoplay = setTimeout(()=>{
-      if(panelAktifStory===idx && storySuara && suaraTerbuka && wordAudio.paused
-         && !(murottalIdx===idx && !murottal.paused) && !document.getElementById('storyMode').hidden){
-        putarAyat(idx, storyBtnAyat[idx]);
-      }
-    }, 150);
+// ===== Pergantian ayat mengikuti gulir SENTUHAN: di dalam tumpukan gestur (perbaikan 1 Des 2026) =====
+// Diagnosa laporan Ray "suara berhenti ketika digulir": satu-satunya jalur pergantian ayat panel
+// adalah IntersectionObserver -> setTimeout 150ms -> ganti src -> play(). Di Chrome itu lolos
+// (aktivasi lengket), tetapi iOS Safari menolak play() untuk SUMBER BARU yang dipanggil di luar
+// handler gestur pengguna — penolakan NotAllowedError ditelan .catch(()=>{}) sehingga sumber
+// sudah berganti tetapi qari hening. Karena itu, pada gulir sentuhan pergantian ayat dilakukan
+// SINKRON di dalam handler gestur (pointerdown/pointerup/touchend): panel tujuan dihitung dari
+// posisi gulir saat jari diangkat (snap mandatory menempel ke panel terdekat). Jalur IO+timer
+// tetap dipertahankan sebagai cadangan untuk gulir tanpa sentuhan (roda tetikus di komputer).
+function panelDariGulir(){
+  const sm = document.getElementById('storyMode');
+  let terbaik = 0, jarakMin = Infinity;
+  sm.querySelectorAll('.spanel').forEach(p=>{
+    const j = Math.abs(p.offsetTop - sm.scrollTop);
+    if(j < jarakMin){ jarakMin = j; terbaik = +p.getAttribute('data-idx'); }
+  });
+  return terbaik;
+}
+function sinkronkanPanelStory(){
+  const sm = document.getElementById('storyMode');
+  if(sm.hidden) return;
+  suaraTerbuka = true; // fungsi ini hanya dipanggil dari handler gestur / pembuka kunci gestur
+  clearTimeout(timerAutoplay); // jalur gestur mengambil alih sinkronisasi panel dari timer IO
+  const idx = panelDariGulir();
+  if(idx>=1 && idx<=7){
+    if(!storySuara) return;
+    if(murottalIdx===idx && (!murottal.paused || murottalMemuat===idx)) return; // ayat panel ini sudah berbunyi / sedang dimuat
+    putarAyat(idx, storyBtnAyat[idx]); // sinkron di dalam gestur -> sah menurut kebijakan autoplay
+  } else if(!murottal.paused || murottalIdx !== 0){
+    // Panel pembuka/penutup memang tanpa bacaan: hentikan & reset keadaan (perilaku benar,
+    // tidak diubah) — termasuk sisa idx dari putaran timer yang sempat ditolak kebijakan browser.
+    if(!murottal.paused){ murottal.pause(); murottal.currentTime = 0; }
+    murottalIdx = 0; murottalMemuat = 0; resetTombolAyat();
   }
+}
+let gesturMulai = null; // {st, interaktif} dicatat saat jari/tetikus mulai menyentuh overlay
+function catatMulaiGestur(e){
+  const sm = document.getElementById('storyMode');
+  gesturMulai = { st: sm.scrollTop,
+    interaktif: !!(e.target && e.target.closest && e.target.closest('.w,button,.sp-info')) };
+  suaraTerbuka = true;
+  // Sentuhan pada permukaan panel (bukan kata/tombol): pulihkan ayat panel yang tampil,
+  // tetap di dalam gestur — menambal putaran timer yang sempat ditolak kebijakan browser.
+  if(!gesturMulai.interaktif) sinkronkanPanelStory();
+}
+function akhirGestur(){
+  const sm = document.getElementById('storyMode');
+  if(sm.hidden){ gesturMulai = null; return; }
+  const bergerak = !!gesturMulai && Math.abs(sm.scrollTop - gesturMulai.st) > 10;
+  gesturMulai = null;
+  if(bergerak) sinkronkanPanelStory(); // guliran berakhir di panel baru -> putar ayatnya di dalam gestur
+}
+function bukaKunciSuara(){
+  // Dipanggil dari handler klik/sentuh (tumpukan gestur): sinkronkan langsung, tanpa timer.
+  suaraTerbuka = true;
+  sinkronkanPanelStory();
 }
 function bukaStory(){
   bangunStory();
@@ -1149,7 +1196,7 @@ function tutupStory(){
   sm.hidden = true;
   document.body.classList.remove('story-open');
   clearTimeout(timerAutoplay);
-  murottal.pause(); murottal.currentTime = 0; murottalIdx = 0;
+  murottal.pause(); murottal.currentTime = 0; murottalIdx = 0; murottalMemuat = 0;
   wordAudio.pause();
   resetTombolAyat();
   window.scrollTo(0, gulirSebelum);
@@ -1162,7 +1209,7 @@ function aturSuaraStory(){
   b.classList.toggle('off', !storySuara);
   if(!storySuara){
     clearTimeout(timerAutoplay);
-    if(!murottal.paused){ murottal.pause(); murottal.currentTime = 0; murottalIdx = 0; resetTombolAyat(); }
+    if(!murottal.paused){ murottal.pause(); murottal.currentTime = 0; murottalIdx = 0; murottalMemuat = 0; resetTombolAyat(); }
   } else if(panelAktifStory>=1 && !(murottalIdx===panelAktifStory && !murottal.paused)){
     putarAyat(panelAktifStory, storyBtnAyat[panelAktifStory]);
   }
@@ -1170,11 +1217,14 @@ function aturSuaraStory(){
 document.getElementById('storyBtn').onclick = ()=>{ bukaStory(); bukaKunciSuara(); };
 document.getElementById('storyClose').onclick = tutupStory;
 document.getElementById('storySound').onclick = aturSuaraStory;
-// Sentuhan pertama di mana pun pada overlay membuka kunci audio (kebijakan browser)
+// Sentuhan pada overlay: membuka kunci audio sekaligus menyelaraskan bacaan dengan panel —
+// di dalam tumpukan gestur itu sendiri (lihat sinkronkanPanelStory), bukan lewat timer.
 const overlayStory = document.getElementById('storyMode');
 if(overlayStory.addEventListener){
-  overlayStory.addEventListener('pointerdown', bukaKunciSuara);
-  overlayStory.addEventListener('touchstart', bukaKunciSuara, {passive:true});
+  overlayStory.addEventListener('pointerdown', catatMulaiGestur);
+  overlayStory.addEventListener('touchstart', catatMulaiGestur, {passive:true});
+  overlayStory.addEventListener('pointerup', akhirGestur);
+  overlayStory.addEventListener('touchend', akhirGestur, {passive:true});
 }
 // Halaman terbuka langsung dalam Mode Story (tombol di halaman biasa tetap untuk masuk kembali)
 bukaStory();
