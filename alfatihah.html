@@ -157,11 +157,13 @@
   .ayah .w.isyarat { animation:denyutIsyarat 1.8s ease-in-out infinite; }
   @keyframes denyutIsyaratStory { 0%,100% { text-shadow:0 0 4px rgba(255,246,214,.30), 0 0 10px rgba(255,238,186,.18); } 50% { text-shadow:0 0 9px rgba(255,246,214,.95), 0 0 26px rgba(255,224,150,.65); } }
   .spanel .ayah .w.isyarat-story { animation:denyutIsyaratStory 1.8s ease-in-out infinite; }
-  /* — Selama murottal BERJALAN (kelas body.sedang-baca, dipasang HANYA dari event 'playing' audio):
+  /* — Selama murottal BERJALAN (kelas body.sedang-baca, diturunkan dari keadaan audio NYATA
+     'audioMain' di segarkanTombolAyat — menyala hanya selama event 'playing' berlaku dan lepas
+     pada pause/ended/waiting/error apa pun, sehingga tidak bisa lengket):
      TIDAK ADA kotak apa pun di sekitar kata (koreksi Ray 1 Des 2026) — kotak hijau .active dan latar
      :hover yang menempel disenyapkan, denyut isyarat ketuk pun sembunyi; penunjuk satu-satunya adalah
-     cahaya (titik mengalir + pendar huruf .sorot). Kelas dilepas saat bacaan selesai/dihentikan
-     (resetTombolAyat), sehingga isyarat boleh muncul lagi setelah beres, sesuai kata Ray. — */
+     cahaya (titik mengalir + pendar huruf .sorot). Kelas lepas begitu bacaan berhenti/selesai,
+     sehingga isyarat boleh muncul lagi setelah beres, sesuai kata Ray. — */
   body.sedang-baca .ayah .w.active:not(.sorot) { background:transparent; color:inherit; animation:none; }
   body.sedang-baca .ayah .w:hover { background:transparent; }
   body.sedang-baca .ayah .w.isyarat,
@@ -491,6 +493,13 @@ const IKON_BISU = '<svg class="ic-bisu" viewBox="0 0 24 24" fill="none" stroke="
 // tidak ada lagi keadaan "menyala seperti memutar" padahal qari belum berbunyi.
 let audioMain = false;
 function segarkanTombolAyat(){
+  // Kelas body.sedang-baca DITURUNKAN dari audioMain di sini — satu-satunya tempat yang
+  // menyentuhnya — agar tidak bisa LENGKET: event audio apa pun yang mengubah audioMain
+  // (playing/pause/ended/waiting/error) otomatis menyelaraskan kelas. Sebelumnya kelas hanya
+  // dipasang pada 'playing' dan hanya dilepas lewat resetTombolAyat(); jeda/interupsi/error
+  // yang tidak lewat tombol aplikasi membiarkan kelas menempel selamanya, sehingga denyut
+  // isyarat ketuk mati sampai halaman dimuat ulang (laporan Ray 1 Des 2026).
+  document.body.classList.toggle('sedang-baca', audioMain);
   document.querySelectorAll('.playbtn').forEach(b=>{
     const aktif = audioMain && murottalIdx > 0 && b._idxAyat === murottalIdx;
     if(b.classList.contains('sp-play')){ b.innerHTML = aktif ? (IKON_JEDA + 'Berhenti') : (IKON_MAIN + 'Dengar Ayat'); }
@@ -500,8 +509,7 @@ function segarkanTombolAyat(){
 }
 function resetTombolAyat(){
   audioMain = false;
-  document.body.classList.remove('sedang-baca');
-  segarkanTombolAyat();
+  segarkanTombolAyat(); // kelas sedang-baca ikut lepas lewat penurunan dari audioMain
 }
 function putarAyat(idx, btn){
   // Handler membaca keadaan NYATA audio (murottal.paused), bukan variabel perkiraan.
@@ -513,7 +521,7 @@ function putarAyat(idx, btn){
   if(janji && janji.catch) janji.catch(()=>{});
   putarSorot();
 }
-murottal.addEventListener('playing', ()=>{ audioMain = true; document.body.classList.add('sedang-baca'); segarkanTombolAyat(); });
+murottal.addEventListener('playing', ()=>{ audioMain = true; segarkanTombolAyat(); });
 murottal.addEventListener('pause', ()=>{ audioMain = false; segarkanTombolAyat(); bersihSorot(); });
 murottal.addEventListener('ended', ()=>{ resetTombolAyat(); bersihSorot(); });
 murottal.addEventListener('waiting', ()=>{ audioMain = false; segarkanTombolAyat(); });
