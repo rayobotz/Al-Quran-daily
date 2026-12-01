@@ -47,6 +47,9 @@
   .grid .g .m { font-size:13.5px; font-weight:800; margin-top:2px; }
   footer { text-align:center; font-size:11.5px; color:#9aa79f; line-height:1.6; margin-top:6px; }
   .backlink { display:inline-block; font-size:13px; font-weight:800; color:#20503c; background:#eef4f0; padding:8px 16px; border-radius:999px; text-decoration:none; margin-bottom:16px; }
+  .qari { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:10px; }
+  .qari-chip { border:none; background:#eef4f0; color:#20503c; font-family:'Nunito',sans-serif; font-weight:800; font-size:13.5px; padding:9px 16px; border-radius:999px; cursor:pointer; }
+  .qari-chip.active { background:#2e7d5b; color:#fff; box-shadow:0 3px 10px rgba(46,125,91,.35); }
   .sec { text-align:center; margin:30px 0 14px; }
   .sec .no { font-size:11.5px; letter-spacing:2px; font-weight:800; color:#2e7d5b; text-transform:uppercase; }
   .sec h2 { font-size:20px; font-weight:800; margin-top:3px; }
@@ -62,6 +65,16 @@
     <p>Surah pembuka Al-Qur'an — dimulai dari Bismillah. Pahami arti setiap kata, satu per satu.</p>
   </header>
 
+  <div class="card" style="text-align:center;">
+    <div class="terjemah"><span class="lbl">Murottal — Pilih Qari</span></div>
+    <div class="qari">
+      <button class="qari-chip active" onclick="pilihQari(0)">Husary — versi pengajar</button>
+      <button class="qari-chip" onclick="pilihQari(1)">Alafasy</button>
+      <button class="qari-chip" onclick="pilihQari(2)">Minshawi — murattal</button>
+    </div>
+    <div class="hint">Lalu ketuk tombol “🔊 Dengar Ayat” pada kartu ayat untuk mendengarnya dari qari pilihanmu. Versi pengajar (mu'allim) bertempo lambat — enak untuk ditirukan.</div>
+  </div>
+
   <div class="sec">
     <div class="no">Surah Al-Fatihah</div>
     <h2>Basmalah — Pembuka Surah</h2>
@@ -71,7 +84,7 @@
   <div class="card">
     <div class="ayah" id="ayah1"></div>
     <div class="hint">Ketuk kata pada ayat untuk mendengar &amp; melihat artinya</div>
-    <div class="playrow"><button class="playbtn" id="ayahBtn1">▶ Putar Ayat</button></div>
+    <div class="playrow"><button class="playbtn" id="ayahBtn1">🔊 Dengar Ayat</button></div>
   </div>
 
   <div class="card detail">
@@ -115,7 +128,7 @@
   <div class="card">
     <div class="ayah" id="ayah2"></div>
     <div class="hint">Ketuk kata pada ayat untuk mendengar &amp; melihat artinya</div>
-    <div class="playrow"><button class="playbtn" id="ayahBtn2">▶ Putar Ayat</button></div>
+    <div class="playrow"><button class="playbtn" id="ayahBtn2">🔊 Dengar Ayat</button></div>
   </div>
 
   <div class="card detail">
@@ -163,7 +176,7 @@
   <div class="card">
     <div class="ayah" id="ayah3"></div>
     <div class="hint">Ketuk kata pada ayat untuk mendengar &amp; melihat artinya</div>
-    <div class="playrow"><button class="playbtn" id="ayahBtn3">▶ Putar Ayat</button></div>
+    <div class="playrow"><button class="playbtn" id="ayahBtn3">🔊 Dengar Ayat</button></div>
   </div>
 
   <div class="card detail">
@@ -207,7 +220,7 @@
   <div class="card">
     <div class="ayah" id="ayah4"></div>
     <div class="hint">Ketuk kata pada ayat untuk mendengar &amp; melihat artinya</div>
-    <div class="playrow"><button class="playbtn" id="ayahBtn4">▶ Putar Ayat</button></div>
+    <div class="playrow"><button class="playbtn" id="ayahBtn4">🔊 Dengar Ayat</button></div>
   </div>
 
   <div class="card detail">
@@ -251,7 +264,7 @@
   <div class="card">
     <div class="ayah" id="ayah5"></div>
     <div class="hint">Ketuk kata pada ayat untuk mendengar &amp; melihat artinya</div>
-    <div class="playrow"><button class="playbtn" id="ayahBtn5">▶ Putar Ayat</button></div>
+    <div class="playrow"><button class="playbtn" id="ayahBtn5">🔊 Dengar Ayat</button></div>
   </div>
 
   <div class="card detail">
@@ -295,7 +308,7 @@
   <div class="card">
     <div class="ayah" id="ayah6"></div>
     <div class="hint">Ketuk kata pada ayat untuk mendengar &amp; melihat artinya</div>
-    <div class="playrow"><button class="playbtn" id="ayahBtn6">▶ Putar Ayat</button></div>
+    <div class="playrow"><button class="playbtn" id="ayahBtn6">🔊 Dengar Ayat</button></div>
   </div>
 
   <div class="card detail">
@@ -339,7 +352,7 @@
   <div class="card">
     <div class="ayah" id="ayah7"></div>
     <div class="hint">Ketuk kata pada ayat untuk mendengar &amp; melihat artinya</div>
-    <div class="playrow"><button class="playbtn" id="ayahBtn7">▶ Putar Ayat</button></div>
+    <div class="playrow"><button class="playbtn" id="ayahBtn7">🔊 Dengar Ayat</button></div>
   </div>
 
   <div class="card detail">
@@ -377,7 +390,7 @@
 
   <div style="text-align:center; margin-top:22px;"><a class="backlink" href="index.html">← Kembali ke Beranda</a></div>
 
-  <footer>Teks Arab &amp; terjemahan ayat: quran.com (terjemahan Kemenag RI).<br>Arti per kata: quran.com (kata per kata Bahasa Indonesia), diselaraskan dengan terjemahan resmi tersebut.<br>Makna mendalam diringkas dari Tafsir Kemenag RI (ayat 2 juga dari Tafsir Ibnu Katsir).<br>Audio kata: quran.com · Audio ayat: Mishary Alafasy (Islamic Network).</footer>
+  <footer>Teks Arab &amp; terjemahan ayat: quran.com (terjemahan Kemenag RI).<br>Arti per kata: quran.com (kata per kata Bahasa Indonesia), diselaraskan dengan terjemahan resmi tersebut.<br>Makna mendalam diringkas dari Tafsir Kemenag RI (ayat 2 juga dari Tafsir Ibnu Katsir).<br>Audio kata: quran.com · Audio murottal: EveryAyah (rekaman qari Husary — versi pengajar, Alafasy, dan Minshawi — murattal).</footer>
 </div>
 
 <script>
@@ -394,15 +407,34 @@ function pop(){
   }catch(e){}
 }
 const wordAudio = new Audio();
-function buatBedah(idx, WORDS, AYAH_AUDIO){
-  function playWord(i){ wordAudio.src = WORDS[i].au; wordAudio.play().catch(()=>{}); }
-  const ayahAudio = new Audio(); ayahAudio.src = AYAH_AUDIO;
+const QARI = [
+  { folder:'Husary_Muallim_128kbps' },
+  { folder:'Alafasy_128kbps' },
+  { folder:'Minshawy_Murattal_128kbps' }
+];
+let qariAktif = 0;
+const murottal = new Audio();
+let murottalIdx = 0;
+function urlAyat(idx){ return 'https://everyayah.com/data/' + QARI[qariAktif].folder + '/001' + String(idx).padStart(3,'0') + '.mp3'; }
+function resetTombolAyat(){ document.querySelectorAll('.playbtn').forEach(b=>{ b.textContent='🔊 Dengar Ayat'; b.classList.remove('playing'); }); }
+function putarAyat(idx, btn){
+  if(murottalIdx===idx && !murottal.paused){ murottal.pause(); murottal.currentTime=0; resetTombolAyat(); return; }
+  wordAudio.pause();
+  murottal.src = urlAyat(idx); murottalIdx = idx;
+  murottal.play().catch(()=>{});
+  resetTombolAyat(); btn.textContent='⏸ Berhenti'; btn.classList.add('playing');
+}
+murottal.onended = resetTombolAyat;
+function pilihQari(i){
+  qariAktif = i;
+  murottal.pause(); murottal.currentTime = 0; murottalIdx = 0;
+  resetTombolAyat();
+  document.querySelectorAll('.qari-chip').forEach((c,j)=>c.classList.toggle('active', j===i));
+}
+function buatBedah(idx, WORDS){
+  function playWord(i){ murottal.pause(); resetTombolAyat(); wordAudio.src = WORDS[i].au; wordAudio.play().catch(()=>{}); }
   const ayahBtn = document.getElementById('ayahBtn'+idx);
-  ayahBtn.onclick = ()=>{
-    if(ayahAudio.paused){ ayahAudio.play().catch(()=>{}); ayahBtn.textContent='⏸ Berhenti'; ayahBtn.classList.add('playing'); }
-    else { ayahAudio.pause(); ayahAudio.currentTime=0; ayahBtn.textContent='▶ Putar Ayat'; ayahBtn.classList.remove('playing'); }
-  };
-  ayahAudio.onended = ()=>{ ayahBtn.textContent='▶ Putar Ayat'; ayahBtn.classList.remove('playing'); };
+  ayahBtn.onclick = ()=>{ pop(); putarAyat(idx, ayahBtn); };
   let cur = 0;
   const ayahEl = document.getElementById('ayah'+idx);
   const gridEl = document.getElementById('grid'+idx);
@@ -462,7 +494,7 @@ buatBedah(1, [
     "n": "Kasih sayang-Nya yang khusus dan berkesinambungan bagi hamba-hamba-Nya.",
     "au": "https://audio.qurancdn.com/wbw/001_001_004.mp3"
   }
-], "https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3");
+]);
 buatBedah(2, [
   {
     "a": "ٱلْحَمْدُ",
@@ -492,7 +524,7 @@ buatBedah(2, [
     "n": "Bentuk jamak: semua alam dan semua makhluk di dalamnya — manusia, jin, malaikat, dan seluruh ciptaan.",
     "au": "https://audio.qurancdn.com/wbw/001_002_004.mp3"
   }
-], "https://cdn.islamic.network/quran/audio/128/ar.alafasy/2.mp3");
+]);
 buatBedah(3, [
   {
     "a": "ٱلرَّحْمَـٰنِ",
@@ -508,7 +540,7 @@ buatBedah(3, [
     "n": "Ketuhanan Allah berdasar cinta dan kasih sayang, bukan kezaliman — maka hamba menyembah-Nya dengan hati yang aman dan tenteram.",
     "au": "https://audio.qurancdn.com/wbw/001_003_002.mp3"
   }
-], "https://cdn.islamic.network/quran/audio/128/ar.alafasy/3.mp3");
+]);
 buatBedah(4, [
   {
     "a": "مَـٰلِكِ",
@@ -531,7 +563,7 @@ buatBedah(4, [
     "n": "Ad-dīn punya banyak arti — perhitungan, patuh, agama — dan yang selaras di ayat ini ialah pembalasan: ganjaran atas amal manusia.",
     "au": "https://audio.qurancdn.com/wbw/001_004_003.mp3"
   }
-], "https://cdn.islamic.network/quran/audio/128/ar.alafasy/4.mp3");
+]);
 buatBedah(5, [
   {
     "a": "إِيَّاكَ",
@@ -561,7 +593,7 @@ buatBedah(5, [
     "n": "Memohon pertolongan (isti'ānah) dalam segala urusan — hanya kepada Allah, bukan kepada selain-Nya.",
     "au": "https://audio.qurancdn.com/wbw/001_005_004.mp3"
   }
-], "https://cdn.islamic.network/quran/audio/128/ar.alafasy/5.mp3");
+]);
 buatBedah(6, [
   {
     "a": "ٱهْدِنَا",
@@ -584,7 +616,7 @@ buatBedah(6, [
     "n": "Lurus, tanpa belokan — tidak menyimpang ke kanan maupun ke kiri.",
     "au": "https://audio.qurancdn.com/wbw/001_006_003.mp3"
   }
-], "https://cdn.islamic.network/quran/audio/128/ar.alafasy/6.mp3");
+]);
 buatBedah(7, [
   {
     "a": "صِرَٰطَ",
@@ -649,7 +681,7 @@ buatBedah(7, [
     "n": "Yang sesat: orang yang berjalan tanpa ilmu dan petunjuk, sehingga tersesat dari jalan yang benar.",
     "au": "https://audio.qurancdn.com/wbw/001_007_009.mp3"
   }
-], "https://cdn.islamic.network/quran/audio/128/ar.alafasy/7.mp3");
+]);
 </script>
 </body>
 </html>
