@@ -148,11 +148,13 @@
   .sp-partikel i { position:absolute; bottom:-6%; left:var(--x,50%); width:var(--u,5px); height:var(--u,5px); border-radius:50%; background:radial-gradient(circle, rgba(254,243,205,.95) 0%, rgba(254,243,205,.4) 45%, rgba(254,243,205,0) 72%); filter:blur(1px); opacity:0; }
   body.story-open .spanel.aktif .sp-partikel i { animation:spMelayang var(--d,20s) linear var(--t,0s) infinite; }
   @keyframes spMelayang { 0% { transform:translate3d(0,0,0); opacity:0; } 10% { opacity:var(--o,.4); } 82% { opacity:var(--o,.4); } 100% { transform:translate3d(var(--g,12px),-112dvh,0); opacity:0; } }
-  /* — Isyarat ketuk: SATU kata berdenyut lembut (cincin box-shadow, tanpa menggeser tata letak) sampai ketukan kata pertama — */
-  @keyframes denyutIsyarat { 0% { box-shadow:0 0 0 0 rgba(74,122,99,.45); } 70% { box-shadow:0 0 0 9px rgba(74,122,99,0); } 100% { box-shadow:0 0 0 0 rgba(74,122,99,0); } }
-  .ayah .w.isyarat { animation:denyutIsyarat 1.8s ease-out infinite; }
-  @keyframes denyutIsyaratStory { 0% { box-shadow:0 0 0 0 rgba(253,252,244,.55); } 70% { box-shadow:0 0 0 10px rgba(253,252,244,0); } 100% { box-shadow:0 0 0 0 rgba(253,252,244,0); } }
-  .spanel .ayah .w.isyarat-story { animation:denyutIsyaratStory 1.8s ease-out infinite; }
+  /* — Isyarat ketuk (bentuk PENDAR BERNAPAS, koreksi Ray 1 Des 2026): SATU kata berdenyut sebagai pendar huruf
+     yang menguat-melemah (text-shadow bernapas ±1,8 dtk) — TANPA cincin box-shadow/latar/kotak apa pun,
+     tanpa menggeser tata letak — sampai ketukan kata pertama di permukaannya. — */
+  @keyframes denyutIsyarat { 0%,100% { text-shadow:0 0 4px rgba(168,203,182,.35), 0 0 10px rgba(74,122,99,.18); } 50% { text-shadow:0 0 8px rgba(168,203,182,.95), 0 0 22px rgba(74,122,99,.55); } }
+  .ayah .w.isyarat { animation:denyutIsyarat 1.8s ease-in-out infinite; }
+  @keyframes denyutIsyaratStory { 0%,100% { text-shadow:0 0 4px rgba(255,246,214,.30), 0 0 10px rgba(255,238,186,.18); } 50% { text-shadow:0 0 9px rgba(255,246,214,.95), 0 0 26px rgba(255,224,150,.65); } }
+  .spanel .ayah .w.isyarat-story { animation:denyutIsyaratStory 1.8s ease-in-out infinite; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation:none !important; transition:none !important; }
   }
