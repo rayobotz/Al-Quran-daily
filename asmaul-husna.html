@@ -16,16 +16,6 @@
   header h1 { font-size:29px; font-weight:800; margin-top:8px; line-height:1.35; }
   header .tagline { font-size:15.5px; color:#7d7466; margin-top:10px; line-height:1.7; }
   .kartu { background:#ffffff; border-radius:24px; padding:22px; box-shadow:0 2px 14px rgba(59,54,45,.05); border:1px solid rgba(125,116,102,.16); margin-bottom:16px; }
-  /* Pemutar */
-  .pemutar { position:sticky; top:10px; z-index:30; background:linear-gradient(160deg, rgba(74,122,99,.14), rgba(74,122,99,.04) 60%), #ffffff; border-color:rgba(74,122,99,.45); }
-  .pemutar .baris { display:flex; align-items:center; gap:14px; }
-  #btnPutar { flex:0 0 auto; width:58px; height:58px; border-radius:50%; border:none; background:#4a7a63; color:#fff9f0; font-size:23px; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(74,122,99,.35); }
-  #btnPutar:active { transform:scale(.96); }
-  .pemutar .judul { font-size:15.5px; font-weight:800; color:#3a5f4b; line-height:1.45; }
-  .pemutar .sub { font-size:13px; color:#7d7466; margin-top:2px; line-height:1.5; }
-  .pemutar .waktu { font-size:12.5px; color:#7d7466; margin-top:10px; display:flex; justify-content:space-between; font-variant-numeric:tabular-nums; }
-  #geser { width:100%; margin-top:6px; accent-color:#4a7a63; }
-  .pemutar .petunjuk { font-size:13px; color:#7d7466; margin-top:10px; line-height:1.6; }
   /* Tuntunan */
   .tuntunan { text-align:center; padding:30px 22px 24px; }
   .tuntunan .no { font-size:12.5px; letter-spacing:1.8px; font-weight:800; text-transform:uppercase; color:#4a7a63; }
@@ -42,10 +32,6 @@
   .saklar { display:flex; gap:10px; margin-bottom:16px; }
   .saklar button { flex:1; padding:13px 8px; font-family:inherit; font-size:15px; font-weight:800; border-radius:16px; border:1px solid rgba(125,116,102,.3); background:#ffffff; color:#7d7466; cursor:pointer; }
   .saklar button.aktif { background:#3a5f4b; color:#fff9f0; border-color:#3a5f4b; }
-  .lagam { display:flex; gap:8px; align-items:center; margin-top:14px; }
-  .lagam .lbl { font-size:12px; font-weight:800; letter-spacing:1.4px; text-transform:uppercase; color:#7d7466; }
-  .lagam button { padding:8px 16px; font-family:inherit; font-size:13.5px; font-weight:800; border-radius:99px; border:1px solid rgba(125,116,102,.3); background:#ffffff; color:#7d7466; cursor:pointer; }
-  .lagam button.aktif { background:#4a7a63; color:#fff9f0; border-color:#4a7a63; }
   /* Daftar */
   .item { display:flex; align-items:center; gap:14px; width:100%; text-align:left; font-family:inherit; background:#ffffff; border:1px solid rgba(125,116,102,.16); border-radius:18px; padding:13px 16px; margin-bottom:9px; cursor:pointer; color:inherit; }
   .item:active { transform:scale(.99); }
@@ -83,27 +69,8 @@
   <header>
     <div class="kicker">Asmaul Husna</div>
     <h1>99 Nama Allah</h1>
-    <p class="tagline">Dengarkan lantunannya, lalu ikuti nama demi nama dengan kecepatanmu sendiri. Geser sendiri penuntunnya &mdash; tidak ada yang mengejarmu.</p>
+    <p class="tagline">Baca dan dzikirkan nama demi nama dengan suaramu sendiri, dengan kecepatanmu sendiri. Geser sendiri penuntunnya &mdash; tidak ada yang mengejarmu.</p>
   </header>
-
-  <div class="kartu pemutar">
-    <div class="baris">
-      <button id="btnPutar" aria-label="Putar atau jeda lantunan">&#9654;</button>
-      <div>
-        <div class="judul">Lantunan Asmaul Husna</div>
-        <div class="sub" id="subLantun">Nissa Sabyan &middot; satu trek penuh 99 nama</div>
-      </div>
-    </div>
-    <div class="lagam">
-      <span class="lbl">Lagam</span>
-      <button id="lgSabyan" class="aktif">Sabyan</button>
-      <button id="lgAlafasy">Alafasy</button>
-    </div>
-    <input type="range" id="geser" min="0" max="1000" value="0" aria-label="Geser posisi lantunan">
-    <div class="waktu"><span id="wKini">0:00</span><span id="wTotal">0:00</span></div>
-    <p class="petunjuk">Tekan putar, lalu geser penuntun nama di bawah mengikuti lantunan &mdash; maju saat nama berikutnya dibacakan. Boleh juga dibaca tanpa suara, dengan ritmemu sendiri.</p>
-    <audio id="au" src="https://archive.org/download/download-lagu-asmaul-husna-nissa-sabyan-mp3/download-lagu-asmaul-husna-nissa-sabyan-mp3.mp3" preload="metadata"></audio>
-  </div>
 
   <div class="saklar" role="tablist">
     <button id="tabTuntun" class="aktif">Mode Tuntunan</button>
@@ -129,14 +96,9 @@
   </section>
 
   <div class="kartu sumber">
-    <b>Sumber &amp; atribusi.</b> Lantunan utama: Nissa Sabyan &mdash; lantunan Asmaul Husna bergaya gambus
-    yang dikenal luas di Indonesia, via Internet Archive
-    (<a href="https://archive.org/details/download-lagu-asmaul-husna-nissa-sabyan-mp3" style="color:#4a7a63;">archive.org/details/download-lagu-asmaul-husna-nissa-sabyan-mp3</a>).
-    Pilihan lagam kedua: Mishary Rashid Alafasy, via Internet Archive
-    (<a href="https://archive.org/details/AkaAsmaulHusna" style="color:#4a7a63;">archive.org/details/AkaAsmaulHusna</a>).
-    Teks Arab &amp; transliterasi nama: Aladhan API (api.aladhan.com). Arti Bahasa Indonesia: MyQuran API (api.myquran.com),
-    diselaraskan dengan daftar Asmaul Husna yang umum diterbitkan di Indonesia. Penuntun digeser manual &mdash; halaman ini
-    sengaja tidak menebak waktu bacaan tiap nama.
+    <b>Sumber data.</b> Teks Arab &amp; transliterasi nama: Aladhan API (api.aladhan.com). Arti Bahasa Indonesia: MyQuran API (api.myquran.com),
+    diselaraskan dengan daftar Asmaul Husna yang umum diterbitkan di Indonesia. Halaman ini bacaan teks tanpa audio &mdash;
+    penuntun digeser manual, dibaca dengan suara sendiri dengan ritme masing-masing.
   </div>
 
   <footer><div style="border-top:1px solid rgba(125,116,102,.25); margin-top:14px; padding-top:12px; font-size:13px; color:#a29885; text-align:center;">&copy; 2026 Al-Quran Daily &middot; Dibuat oleh Ray Obotz</div></footer>
@@ -222,55 +184,6 @@ function keDaftar(){
 }
 $('tabTuntun').addEventListener('click', keTuntunan);
 $('tabDaftar').addEventListener('click', keDaftar);
-
-/* Pemutar — ikon hanya mengikuti state audio asli */
-var au = $('au'), btn = $('btnPutar');
-function ikonPutar(){ btn.innerHTML = '&#9654;'; }
-function ikonJeda(){ btn.innerHTML = '&#10073;&#10073;'; }
-au.addEventListener('playing', ikonJeda);
-au.addEventListener('pause', ikonPutar);
-au.addEventListener('ended', ikonPutar);
-au.addEventListener('waiting', ikonPutar);
-au.addEventListener('error', ikonPutar);
-btn.addEventListener('click', function(){
-  if (au.paused || au.ended) { var p = au.play(); if (p && p.catch) p.catch(function(){}); }
-  else { au.pause(); }
-});
-function fmt(s){ if (!isFinite(s)) return '0:00'; s = Math.max(0, Math.floor(s)); return Math.floor(s/60) + ':' + ('0' + (s%60)).slice(-2); }
-au.addEventListener('loadedmetadata', function(){ $('wTotal').textContent = fmt(au.duration); });
-au.addEventListener('timeupdate', function(){
-  $('wKini').textContent = fmt(au.currentTime);
-  if (au.duration) $('geser').value = Math.round(au.currentTime / au.duration * 1000);
-});
-$('geser').addEventListener('input', function(){
-  if (au.duration) au.currentTime = $('geser').value / 1000 * au.duration;
-});
-
-/* Pilihan lagam — trek utama Nissa Sabyan; Alafasy pilihan kedua */
-var TREK = {
-  sabyan: 'https://archive.org/download/download-lagu-asmaul-husna-nissa-sabyan-mp3/download-lagu-asmaul-husna-nissa-sabyan-mp3.mp3',
-  alafasy: 'https://archive.org/download/AkaAsmaulHusna/asmaul_husna_by_mishary_rashid_al_afasy.mp3'
-};
-var SUBLAGAM = {
-  sabyan: 'Nissa Sabyan \u00B7 satu trek penuh 99 nama',
-  alafasy: 'Mishary Rashid Alafasy \u00B7 satu trek penuh 99 nama'
-};
-function pilihLagam(k){
-  $('lgSabyan').classList.toggle('aktif', k === 'sabyan');
-  $('lgAlafasy').classList.toggle('aktif', k === 'alafasy');
-  $('subLantun').textContent = SUBLAGAM[k];
-  if (au.getAttribute('src') !== TREK[k]) {
-    au.pause();
-    au.src = TREK[k];
-    au.load();
-    ikonPutar();
-    $('wKini').textContent = '0:00';
-    $('wTotal').textContent = '0:00';
-    $('geser').value = 0;
-  }
-}
-$('lgSabyan').addEventListener('click', function(){ pilihLagam('sabyan'); });
-$('lgAlafasy').addEventListener('click', function(){ pilihLagam('alafasy'); });
 
 /* Titik mulai dari Beranda (kartu harian): ?mulai=N (1-based) */
 var m = /[?&]mulai=(\d+)/.exec(location.search);
