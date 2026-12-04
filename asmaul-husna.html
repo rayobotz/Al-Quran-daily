@@ -42,6 +42,10 @@
   .saklar { display:flex; gap:10px; margin-bottom:16px; }
   .saklar button { flex:1; padding:13px 8px; font-family:inherit; font-size:15px; font-weight:800; border-radius:16px; border:1px solid rgba(125,116,102,.3); background:#ffffff; color:#7d7466; cursor:pointer; }
   .saklar button.aktif { background:#3a5f4b; color:#fff9f0; border-color:#3a5f4b; }
+  .lagam { display:flex; gap:8px; align-items:center; margin-top:14px; }
+  .lagam .lbl { font-size:12px; font-weight:800; letter-spacing:1.4px; text-transform:uppercase; color:#7d7466; }
+  .lagam button { padding:8px 16px; font-family:inherit; font-size:13.5px; font-weight:800; border-radius:99px; border:1px solid rgba(125,116,102,.3); background:#ffffff; color:#7d7466; cursor:pointer; }
+  .lagam button.aktif { background:#4a7a63; color:#fff9f0; border-color:#4a7a63; }
   /* Daftar */
   .item { display:flex; align-items:center; gap:14px; width:100%; text-align:left; font-family:inherit; background:#ffffff; border:1px solid rgba(125,116,102,.16); border-radius:18px; padding:13px 16px; margin-bottom:9px; cursor:pointer; color:inherit; }
   .item:active { transform:scale(.99); }
@@ -87,13 +91,18 @@
       <button id="btnPutar" aria-label="Putar atau jeda lantunan">&#9654;</button>
       <div>
         <div class="judul">Lantunan Asmaul Husna</div>
-        <div class="sub">Mishary Rashid Alafasy &middot; satu trek penuh 99 nama</div>
+        <div class="sub" id="subLantun">Versi Indonesia (Kastari Animation) &middot; satu trek penuh 99 nama</div>
       </div>
+    </div>
+    <div class="lagam">
+      <span class="lbl">Lagam</span>
+      <button id="lgIndo" class="aktif">Indonesia</button>
+      <button id="lgAlafasy">Alafasy</button>
     </div>
     <input type="range" id="geser" min="0" max="1000" value="0" aria-label="Geser posisi lantunan">
     <div class="waktu"><span id="wKini">0:00</span><span id="wTotal">0:00</span></div>
     <p class="petunjuk">Tekan putar, lalu geser penuntun nama di bawah mengikuti lantunan &mdash; maju saat nama berikutnya dibacakan. Boleh juga dibaca tanpa suara, dengan ritmemu sendiri.</p>
-    <audio id="au" src="https://archive.org/download/AkaAsmaulHusna/asmaul_husna_by_mishary_rashid_al_afasy.mp3" preload="metadata"></audio>
+    <audio id="au" src="https://archive.org/download/ASMAULHUSNALaguAnakIndonesiaHDKastariAnimationOfficial_201801/ASMAUL%20HUSNA%20%20-%20Lagu%20Anak%20Indonesia%20-%20HD%20%C2%A6%20Kastari%20Animation%20Official.mp3" preload="metadata"></audio>
   </div>
 
   <div class="saklar" role="tablist">
@@ -120,7 +129,10 @@
   </section>
 
   <div class="kartu sumber">
-    <b>Sumber &amp; atribusi.</b> Lantunan: Mishary Rashid Alafasy, via Internet Archive
+    <b>Sumber &amp; atribusi.</b> Lantunan utama: versi Indonesia &mdash; &ldquo;Asmaul Husna &ndash; Lagu Anak Indonesia&rdquo;
+    dari Kastari Animation, lagu yang umum dipakai untuk mengajarkan 99 nama Allah di Indonesia, via Internet Archive
+    (<a href="https://archive.org/details/ASMAULHUSNALaguAnakIndonesiaHDKastariAnimationOfficial_201801" style="color:#4a7a63;">archive.org/details/ASMAULHUSNALaguAnakIndonesiaHDKastariAnimationOfficial_201801</a>).
+    Pilihan lagam kedua: Mishary Rashid Alafasy, via Internet Archive
     (<a href="https://archive.org/details/AkaAsmaulHusna" style="color:#4a7a63;">archive.org/details/AkaAsmaulHusna</a>).
     Teks Arab &amp; transliterasi nama: Aladhan API (api.aladhan.com). Arti Bahasa Indonesia: MyQuran API (api.myquran.com),
     diselaraskan dengan daftar Asmaul Husna yang umum diterbitkan di Indonesia. Penuntun digeser manual &mdash; halaman ini
@@ -233,6 +245,32 @@ au.addEventListener('timeupdate', function(){
 $('geser').addEventListener('input', function(){
   if (au.duration) au.currentTime = $('geser').value / 1000 * au.duration;
 });
+
+/* Pilihan lagam — trek utama versi Indonesia; Alafasy pilihan kedua */
+var TREK = {
+  indo: 'https://archive.org/download/ASMAULHUSNALaguAnakIndonesiaHDKastariAnimationOfficial_201801/ASMAUL%20HUSNA%20%20-%20Lagu%20Anak%20Indonesia%20-%20HD%20%C2%A6%20Kastari%20Animation%20Official.mp3',
+  alafasy: 'https://archive.org/download/AkaAsmaulHusna/asmaul_husna_by_mishary_rashid_al_afasy.mp3'
+};
+var SUBLAGAM = {
+  indo: 'Versi Indonesia (Kastari Animation) \u00B7 satu trek penuh 99 nama',
+  alafasy: 'Mishary Rashid Alafasy \u00B7 satu trek penuh 99 nama'
+};
+function pilihLagam(k){
+  $('lgIndo').classList.toggle('aktif', k === 'indo');
+  $('lgAlafasy').classList.toggle('aktif', k === 'alafasy');
+  $('subLantun').textContent = SUBLAGAM[k];
+  if (au.getAttribute('src') !== TREK[k]) {
+    au.pause();
+    au.src = TREK[k];
+    au.load();
+    ikonPutar();
+    $('wKini').textContent = '0:00';
+    $('wTotal').textContent = '0:00';
+    $('geser').value = 0;
+  }
+}
+$('lgIndo').addEventListener('click', function(){ pilihLagam('indo'); });
+$('lgAlafasy').addEventListener('click', function(){ pilihLagam('alafasy'); });
 
 /* Titik mulai dari Beranda (kartu harian): ?mulai=N (1-based) */
 var m = /[?&]mulai=(\d+)/.exec(location.search);
