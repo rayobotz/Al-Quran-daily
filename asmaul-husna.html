@@ -91,18 +91,18 @@
       <button id="btnPutar" aria-label="Putar atau jeda lantunan">&#9654;</button>
       <div>
         <div class="judul">Lantunan Asmaul Husna</div>
-        <div class="sub" id="subLantun">Versi Indonesia (Kastari Animation) &middot; satu trek penuh 99 nama</div>
+        <div class="sub" id="subLantun">Nissa Sabyan &middot; satu trek penuh 99 nama</div>
       </div>
     </div>
     <div class="lagam">
       <span class="lbl">Lagam</span>
-      <button id="lgIndo" class="aktif">Indonesia</button>
+      <button id="lgSabyan" class="aktif">Sabyan</button>
       <button id="lgAlafasy">Alafasy</button>
     </div>
     <input type="range" id="geser" min="0" max="1000" value="0" aria-label="Geser posisi lantunan">
     <div class="waktu"><span id="wKini">0:00</span><span id="wTotal">0:00</span></div>
     <p class="petunjuk">Tekan putar, lalu geser penuntun nama di bawah mengikuti lantunan &mdash; maju saat nama berikutnya dibacakan. Boleh juga dibaca tanpa suara, dengan ritmemu sendiri.</p>
-    <audio id="au" src="https://archive.org/download/ASMAULHUSNALaguAnakIndonesiaHDKastariAnimationOfficial_201801/ASMAUL%20HUSNA%20%20-%20Lagu%20Anak%20Indonesia%20-%20HD%20%C2%A6%20Kastari%20Animation%20Official.mp3" preload="metadata"></audio>
+    <audio id="au" src="https://archive.org/download/download-lagu-asmaul-husna-nissa-sabyan-mp3/download-lagu-asmaul-husna-nissa-sabyan-mp3.mp3" preload="metadata"></audio>
   </div>
 
   <div class="saklar" role="tablist">
@@ -129,9 +129,9 @@
   </section>
 
   <div class="kartu sumber">
-    <b>Sumber &amp; atribusi.</b> Lantunan utama: versi Indonesia &mdash; &ldquo;Asmaul Husna &ndash; Lagu Anak Indonesia&rdquo;
-    dari Kastari Animation, lagu yang umum dipakai untuk mengajarkan 99 nama Allah di Indonesia, via Internet Archive
-    (<a href="https://archive.org/details/ASMAULHUSNALaguAnakIndonesiaHDKastariAnimationOfficial_201801" style="color:#4a7a63;">archive.org/details/ASMAULHUSNALaguAnakIndonesiaHDKastariAnimationOfficial_201801</a>).
+    <b>Sumber &amp; atribusi.</b> Lantunan utama: Nissa Sabyan &mdash; lantunan Asmaul Husna bergaya gambus
+    yang dikenal luas di Indonesia, via Internet Archive
+    (<a href="https://archive.org/details/download-lagu-asmaul-husna-nissa-sabyan-mp3" style="color:#4a7a63;">archive.org/details/download-lagu-asmaul-husna-nissa-sabyan-mp3</a>).
     Pilihan lagam kedua: Mishary Rashid Alafasy, via Internet Archive
     (<a href="https://archive.org/details/AkaAsmaulHusna" style="color:#4a7a63;">archive.org/details/AkaAsmaulHusna</a>).
     Teks Arab &amp; transliterasi nama: Aladhan API (api.aladhan.com). Arti Bahasa Indonesia: MyQuran API (api.myquran.com),
@@ -246,17 +246,17 @@ $('geser').addEventListener('input', function(){
   if (au.duration) au.currentTime = $('geser').value / 1000 * au.duration;
 });
 
-/* Pilihan lagam — trek utama versi Indonesia; Alafasy pilihan kedua */
+/* Pilihan lagam — trek utama Nissa Sabyan; Alafasy pilihan kedua */
 var TREK = {
-  indo: 'https://archive.org/download/ASMAULHUSNALaguAnakIndonesiaHDKastariAnimationOfficial_201801/ASMAUL%20HUSNA%20%20-%20Lagu%20Anak%20Indonesia%20-%20HD%20%C2%A6%20Kastari%20Animation%20Official.mp3',
+  sabyan: 'https://archive.org/download/download-lagu-asmaul-husna-nissa-sabyan-mp3/download-lagu-asmaul-husna-nissa-sabyan-mp3.mp3',
   alafasy: 'https://archive.org/download/AkaAsmaulHusna/asmaul_husna_by_mishary_rashid_al_afasy.mp3'
 };
 var SUBLAGAM = {
-  indo: 'Versi Indonesia (Kastari Animation) \u00B7 satu trek penuh 99 nama',
+  sabyan: 'Nissa Sabyan \u00B7 satu trek penuh 99 nama',
   alafasy: 'Mishary Rashid Alafasy \u00B7 satu trek penuh 99 nama'
 };
 function pilihLagam(k){
-  $('lgIndo').classList.toggle('aktif', k === 'indo');
+  $('lgSabyan').classList.toggle('aktif', k === 'sabyan');
   $('lgAlafasy').classList.toggle('aktif', k === 'alafasy');
   $('subLantun').textContent = SUBLAGAM[k];
   if (au.getAttribute('src') !== TREK[k]) {
@@ -269,7 +269,7 @@ function pilihLagam(k){
     $('geser').value = 0;
   }
 }
-$('lgIndo').addEventListener('click', function(){ pilihLagam('indo'); });
+$('lgSabyan').addEventListener('click', function(){ pilihLagam('sabyan'); });
 $('lgAlafasy').addEventListener('click', function(){ pilihLagam('alafasy'); });
 
 /* Titik mulai dari Beranda (kartu harian): ?mulai=N (1-based) */
