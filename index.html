@@ -63,6 +63,51 @@
   </a>
   <!-- HARI-INI-SELESAI -->
 
+  <!-- ASMAUL HUSNA: kartu spill harian (7 nama bergilir menurut tanggal) + kartu pintu -->
+  <style>
+    .ah-harian::after { content:none; }
+    .ah-harian .baris-nama { display:flex; align-items:baseline; gap:12px; padding:7px 0; border-bottom:1px dashed rgba(125,116,102,.18); }
+    .ah-harian .baris-nama:last-of-type { border-bottom:none; }
+    .ah-harian .baris-nama .a { font-family:'Amiri',serif; font-size:22px; color:#3a5f4b; margin-left:auto; line-height:1.8; }
+    .ah-harian .baris-nama .m { font-size:13.5px; color:#7d7466; }
+    .ah-harian .baris-nama .m b { color:#3b362d; font-size:14.5px; }
+    .ah-tombol { display:block; text-align:center; margin-top:14px; background:#4a7a63; color:#fff9f0; font-weight:800; font-size:15px; padding:13px; border-radius:14px; text-decoration:none; }
+  </style>
+  <div class="card ah-harian">
+    <span class="lencana">Asmaul Husna Hari Ini</span>
+    <div class="surah">Tujuh nama untuk hari ini</div>
+    <div class="desc">Potongan Asmaul Husna berganti setiap hari &mdash; dibaca pelan-pelan, satu nama sekali waktu.</div>
+    <div id="ahDaftar"></div>
+    <a class="ah-tombol" id="ahTombol" href="asmaul-husna.html">Ikuti Tuntunannya &rarr;</a>
+  </div>
+  <script>
+    (function(){
+      var AH = [["الرَّحْمَنُ", "Yang Maha Pengasih"], ["الرَّحِيمُ", "Yang Maha Penyayang"], ["الْمَلِكُ", "Yang Maha Merajai/Memerintah"], ["الْقُدُّوسُ", "Yang Mahasuci"], ["السَّلاَمُ", "Yang Maha Memberi Kesejahteraan"], ["الْمُؤْمِنُ", "Yang Maha Memberi Keamanan"], ["الْمُهَيْمِنُ", "Yang Maha Pemelihara"], ["الْعَزِيزُ", "Yang Memiliki Mutlak Kegagahan"], ["الْجَبَّارُ", "Yang Maha Perkasa"], ["الْمُتَكَبِّرُ", "Yang Maha Megah"], ["الْخَالِقُ", "Yang Maha Pencipta"], ["الْبَارِئُ", "Yang Maha Melepaskan"], ["الْمُصَوِّرُ", "Yang Maha Membentuk Rupa (makhluknya)"], ["الْغَفَّارُ", "Yang Maha Pengampun"], ["الْقَهَّارُ", "Yang Maha Memaksa"], ["الْوَهَّابُ", "Yang Maha Pemberi Karunia"], ["الرَّزَّاقُ", "Yang Maha Pemberi Rezeki"], ["الْفَتَّاحُ", "Yang Maha Pembuka Rahmat"], ["اَلْعَلِيْمُ", "Yang Maha Mengetahui (Memiliki Ilmu)"], ["الْقَابِضُ", "Yang Maha Menyempitkan (makhluknya)"], ["الْبَاسِطُ", "Yang Maha Melapangkan (makhluknya)"], ["الْخَافِضُ", "Yang Maha Merendahkan (makhluknya)"], ["الرَّافِعُ", "Yang Maha Meninggikan (makhluknya)"], ["الْمُعِزُّ", "Yang Maha Memuliakan (makhluknya)"], ["المُذِلُّ", "Yang Maha Menghinakan (makhluknya)"], ["السَّمِيعُ", "Yang Maha Mendengar"], ["الْبَصِيرُ", "Yang Maha Melihat"], ["الْحَكَمُ", "Yang Maha Menetapkan"], ["الْعَدْلُ", "Yang Mahaadil"], ["اللَّطِيفُ", "Yang Mahalembut"], ["الْخَبِيرُ", "Yang Maha Mengetahui Rahasia"], ["الْحَلِيمُ", "Yang Maha Penyantun"], ["الْعَظِيمُ", "Yang Mahaagung"], ["الْغَفُورُ", "Yang Maha Pengampun"], ["الشَّكُورُ", "Yang Maha Pembalas Budi (Menghargai)"], ["الْعَلِيُّ", "Yang Maha Tinggi"], ["الْكَبِيرُ", "Yang Maha Besar"], ["الْحَفِيظُ", "Yang Maha Menjaga"], ["المُقيِت", "Yang Maha Pemberi Kecukupan"], ["الْحسِيبُ", "Yang Maha Membuat Perhitungan"], ["الْجَلِيلُ", "Yang Mahamulia"], ["الْكَرِيمُ", "Yang Maha Pemurah"], ["الرَّقِيبُ", "Yang Maha Mengawasi"], ["الْمُجِيبُ", "Yang Maha Mengabulkan"], ["الْوَاسِعُ", "Yang Maha Luas"], ["الْحَكِيمُ", "Yang Maha Maka Bijaksana"], ["الْوَدُودُ", "Yang Maha Pencinta"], ["الْمَجِيدُ", "Yang Maha Mulia"], ["الْبَاعِثُ", "Yang Maha Membangkitkan"], ["الشَّهِيدُ", "Yang Maha Menyaksikan"], ["الْحَقُّ", "Yang Mahabenar"], ["الْوَكِيلُ", "Yang Maha Memelihara"], ["الْقَوِيُّ", "Yang Mahakuat"], ["الْمَتِينُ", "Yang Mahakokoh"], ["الْوَلِيُّ", "Yang Maha Melindungi"], ["الْحَمِيدُ", "Yang Maha Terpuji"], ["الْمُحْصِي", "Yang Maha Mengalkulasi"], ["الْمُبْدِئُ", "Yang Maha Memulai"], ["الْمُعِيدُ", "Yang Maha Mengembalikan Kehidupan"], ["الْمُحْيِي", "Yang Maha Menghidupkan"], ["اَلْمُمِيتُ", "Yang Maha Mematikan"], ["الْحَيُّ", "Yang Mahahidup"], ["الْقَيُّومُ", "Yang Mahamandiri"], ["الْوَاجِدُ", "Yang Maha Penemu"], ["الْمَاجِدُ", "Yang Mahamulia"], ["الْواحِدُ", "Yang Maha Tunggal"], ["اَلاَحَدُ", "Yang Maha Esa"], ["الصَّمَدُ", "Yang Maha Dibutuhkan, Tempat Meminta"], ["الْقَادِرُ", "Yang Maha Menentukan, Maha Menyeimbangkan"], ["الْمُقْتَدِرُ", "Yang Maha Berkuasa"], ["الْمُقَدِّمُ", "Yang Maha Mendahulukan"], ["الْمُؤَخِّرُ", "Yang Maha Mengakhirkan"], ["الأوَّلُ", "Yang Mahaawal"], ["الآخِرُ", "Yang Mahaakhir"], ["الظَّاهِرُ", "Yang Mahanyata"], ["الْبَاطِنُ", "Yang Maha Ghaib"], ["الْوَالِي", "Yang Maha Memerintah"], ["الْمُتَعَالِي", "Yang Maha Tinggi"], ["الْبَرُّ", "Yang Maha Penderma"], ["التَّوَابُ", "Yang Maha Penerima Tobat"], ["الْمُنْتَقِمُ", "Yang Maha Penuntut Balas"], ["العَفُوُّ", "Yang Maha Pemaaf"], ["الرَّؤُوفُ", "Yang Maha Pengasih"], ["مَالِكُ الْمُلْكِ", "Yang Maha Penguasa Kerajaan (Semesta)"], ["ذُوالْجَلاَلِ وَالإكْرَامِ", "Yang Maha Pemilik Kebesaran dan Kemuliaan"], ["الْمُقْسِطُ", "Yang Mahaadil"], ["الْجَامِعُ", "Yang Maha Mengumpulkan"], ["الْغَنِيُّ", "Yang Maha Berkecukupan"], ["الْمُغْنِي", "Yang Maha Memberi Kekayaan"], ["اَلْمَانِعُ", "Yang Maha Mencegah"], ["الضَّارَّ", "Yang Maha Memberi Derita"], ["النَّافِعُ", "Yang Maha Memberi Manfaat"], ["النُّورُ", "Yang Maha Bercahaya (Menerangi, Memberi Cahaya)"], ["الْهَادِي", "Yang Maha Pemberi Petunjuk"], ["الْبَدِيعُ", "Yang Maha Pencipta"], ["اَلْبَاقِي", "Yang Mahakekal"], ["الْوَارِثُ", "Yang Maha Pewaris"], ["الرَّشِيدُ", "Yang Mahapandai"], ["الصَّبُورُ", "Yang Mahasabar"]];
+      var hari = Math.floor(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate()) / 86400000);
+      var mulai = (hari * 7) % 99;
+      var wadah = document.getElementById('ahDaftar');
+      for (var k = 0; k < 7; k++) {
+        var d = AH[(mulai + k) % 99];
+        var baris = document.createElement('div');
+        baris.className = 'baris-nama';
+        var m = document.createElement('span'); m.className = 'm';
+        var b = document.createElement('b'); b.textContent = ((mulai + k) % 99 + 1) + '. ';
+        m.appendChild(b); m.appendChild(document.createTextNode(d[1]));
+        var a = document.createElement('span'); a.className = 'a'; a.setAttribute('dir','rtl'); a.textContent = d[0];
+        baris.appendChild(m); baris.appendChild(a);
+        wadah.appendChild(baris);
+      }
+      document.getElementById('ahTombol').href = 'asmaul-husna.html?mulai=' + (mulai + 1);
+    })();
+  </script>
+
+  <a class="card" href="asmaul-husna.html">
+    <div class="surah">Asmaul Husna — 99 Nama Allah</div>
+    <div class="desc">Dengarkan &amp; ikuti: lantunan penuh Mishary Rashid Alafasy dengan mode tuntunan nama demi nama, lengkap dengan arti tiap nama.</div>
+    <div class="arab">الرَّحْمَنُ · الرَّحِيمُ · الْمَلِكُ · الْقُدُّوسُ · السَّلاَمُ</div>
+  </a>
+
+
     <a class="card" href="histori.html">
     <div class="surah">Histori Bacaan</div>
     <div class="desc">Semua bacaan hari-hari sebelumnya — buka lagi kapan pun kamu mau.</div>
