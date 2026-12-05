@@ -193,7 +193,6 @@
 
   <div class="card">
   <div class="card">
-  <div class="card">
     <div class="ayahnum">Ayat 256</div>
     <div class="ayah" id="ayah-256"></div>
     <div class="hint">Ketuk kata pada ayat untuk mendengar &amp; melihat artinya</div>
@@ -600,9 +599,9 @@ function bangunStory(){
   const track = document.getElementById('storyTrack');
   const spanduk = document.querySelector('.spanduk');
   const bgSrc = spanduk.getAttribute('src');
-  // Bilah kemajuan: 7 segmen (sampul + 5 ayat + penutup)
+  // Bilah kemajuan: 4 segmen (sampul + 2 ayat + penutup)
   const prog = document.getElementById('storyProg');
-  for(let i=0;i<7;i++){ const sg = document.createElement('div'); sg.className='seg'; prog.appendChild(sg); }
+  for(let i=0;i<4;i++){ const sg = document.createElement('div'); sg.className='seg'; prog.appendChild(sg); }
   perbaruiProgres(0);
   // Panel 0 — pembuka (tanpa pemilih qari: audio halaman ini satu sumber)
   const p0 = document.createElement('section'); p0.className='spanel sp0'; p0.setAttribute('data-idx','0');
@@ -612,12 +611,12 @@ function bangunStory(){
   const petunjuk0 = document.createElement('div'); petunjuk0.className='sp-hint'; petunjuk0.textContent='Sentuh untuk mulai — lalu geser ke atas'; p0.appendChild(petunjuk0);
   track.appendChild(p0);
   // Panel 1–5 — satu panel per ayat
-  AYAH_DATA.forEach(a=>{
-    const idx = a.num, ai = idx-1;
+  AYAH_DATA.forEach((a, ai)=>{
+    const idx = ai+1;
     const p = document.createElement('section'); p.className='spanel'; p.setAttribute('data-idx', String(idx));
     lapisLatar(p, bgSrc, POSISI_LATAR[idx]);
     const lab = document.createElement('div'); lab.className='sp-label';
-    lab.textContent = 'Surah Al-Baqarah · Ayat ' + idx;
+    lab.textContent = 'Surah Al-Baqarah · Ayat ' + a.num;
     p.appendChild(lab);
     const ay = document.createElement('div'); ay.className='ayah sayah';
     ay.style.fontSize = 'clamp(29px,9.5vw,44px)';
@@ -655,16 +654,16 @@ function bangunStory(){
     track.appendChild(p);
   });
   // Panel penutup — pintu ke pendalaman di halaman biasa
-  const pT = document.createElement('section'); pT.className='spanel sp-tutup'; pT.setAttribute('data-idx','6');
+  const pT = document.createElement('section'); pT.className='spanel sp-tutup'; pT.setAttribute('data-idx','3');
   lapisLatar(pT, bgSrc, POSISI_LATAR[0]);
   const labT = document.createElement('div'); labT.className='sp-label'; labT.textContent='Penutup'; pT.appendChild(labT);
-  const teksT = document.createElement('div'); teksT.className='sp-tutup-teks'; teksT.textContent='Lima ayat selesai didengar.'; pT.appendChild(teksT);
+  const teksT = document.createElement('div'); teksT.className='sp-tutup-teks'; teksT.textContent='Dua ayat selesai didengar.'; pT.appendChild(teksT);
   const subT = document.createElement('div'); subT.className='sp-tutup-sub'; subT.textContent='Lanjutkan dengan memahami maknanya lebih dalam, atau bedah lagi kata-katanya satu per satu.'; pT.appendChild(subT);
   const wrapT = document.createElement('div'); wrapT.className='sp-pintu-wrap';
   const bMakna = document.createElement('button'); bMakna.className='sp-pintu'; bMakna.textContent='Pendalaman Makna';
   bMakna.onclick = ()=>{ location.href = 'makna-2026-12-05.html'; };
   const bBedah = document.createElement('button'); bBedah.className='sp-pintu'; bBedah.textContent='Bedah Kata Lengkap';
-  bBedah.onclick = ()=>{ tutupStory(); gulirKeId('detail-1'); };
+  bBedah.onclick = ()=>{ tutupStory(); gulirKeId('detail-256'); };
   wrapT.appendChild(bMakna); wrapT.appendChild(bBedah); pT.appendChild(wrapT);
   track.appendChild(pT);
   // Panel yang menjadi aktif: tandai animasi + kemajuan, hentikan ayat panel
@@ -889,7 +888,7 @@ if(overlayStory.addEventListener){
 // Isyarat ketuk di halaman biasa: kata pertama ayat 1 berdenyut lembut sampai
 // ketukan kata pertama di halaman itu (satu kata saja, tidak berlebihan).
 (function(){
-  const pertama = document.querySelector('#ayah-1 .w');
+  const pertama = document.querySelector('#ayah-256 .w');
   if(pertama) pertama.classList.add('isyarat');
   let sudah = false;
   document.querySelectorAll('.wrap .ayah .w, .wrap .grid .g').forEach(el=>{
@@ -899,9 +898,8 @@ if(overlayStory.addEventListener){
     });
   });
 })();
-// Halaman terbuka di HALAMAN UTAMA (keputusan Ray 5 Des 2026): Mode Story
-// TIDAK dibuka otomatis saat halaman dimuat — masuk lewat tombol
-// "▶ Mode Story" di bagian atas halaman utama.
+// Halaman terbuka langsung dalam Mode Story (tombol di halaman biasa tetap untuk masuk kembali)
+bukaStory();
 
 </script>
 </body>
