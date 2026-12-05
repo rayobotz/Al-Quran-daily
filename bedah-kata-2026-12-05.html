@@ -97,7 +97,18 @@
   .sp-hint { margin-top:auto; font-size:13px; font-weight:700; color:#a29885; animation:spNaik 1.6s ease-in-out infinite; }
   @keyframes spNaik { 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-5px);} }
   .sp-label { font-size:12px; letter-spacing:2px; font-weight:800; color:#4a7a63; text-transform:uppercase; }
-  .sp-blok { margin-top:auto; margin-bottom:auto; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  /* Blok teks ayat = wadah GULIR di dalam panel (perbaikan ayat panjang,
+     5 Des 2026): flex:1 + min-height:0 memberi blok sisa tinggi panel dan
+     overflow-y:auto membuat Arab + terjemahan yang melebihi panel bisa
+     digulir DI DALAM panel itu sendiri — latar ilustrasi & chrome panel
+     tetap diam, tidak ada lagi arti yang terpotong di luar panel.
+     Pemusatan vertikal saat isi pendek dijaga margin auto pada anak
+     pertama & terakhir blok (margin auto runtuh ke 0 saat isi meluap,
+     sehingga gulir selalu mulai dari atas). */
+  .sp-blok { flex:1 1 auto; min-height:0; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; overflow-y:auto; scrollbar-width:none; }
+  .sp-blok::-webkit-scrollbar { display:none; }
+  .sp-blok > .sayah { margin-top:auto; }
+  .sp-blok > .playrow { margin-bottom:auto; }
   .sayah { margin-top:0; }
   .sp-terjemah { font-size:16.5px; line-height:1.7; color:#3b362d; margin-top:22px; max-width:520px; }
   .spanel .playrow { margin-top:18px; }
@@ -619,7 +630,13 @@ function bangunStory(){
     lab.textContent = 'Surah Al-Baqarah · Ayat ' + a.num;
     p.appendChild(lab);
     const ay = document.createElement('div'); ay.className='ayah sayah';
-    ay.style.fontSize = 'clamp(29px,9.5vw,44px)';
+    // Ayat PANJANG (>18 kata): huruf Arab dikecilkan ±13% agar kebutuhan
+    // gulir di dalam panel minimal. Ambang dari pengukuran viewport
+    // 390x844 (5 Des 2026): ayat 16 kata muat penuh di panel, sedangkan
+    // ayat 24 kata (Al-Baqarah 256–257) meluap 331–396px sampai
+    // terjemahannya terpotong seluruhnya di luar panel. Sisa luapan
+    // ditampung gulir dalam .sp-blok.
+    ay.style.fontSize = a.words.length > 18 ? 'clamp(25px,8.2vw,38px)' : 'clamp(29px,9.5vw,44px)';
     const info = document.createElement('div'); info.className='sp-info';
     const petunjuk = document.createElement('div'); petunjuk.className='sp-petunjuk';
     petunjuk.textContent = 'Ketuk kata untuk mendengar & melihat artinya';
