@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doa Harian | Al-Quran Daily</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Nunito',sans-serif; background:#f8f5ec; color:#3b362d; font-size:16.5px; min-height:100vh; padding:28px 16px 118px; }
+  .wrap { max-width:520px; margin:0 auto; }
+  header { text-align:center; margin-bottom:26px; }
+  header .kicker { font-size:12px; letter-spacing:2.5px; font-weight:800; color:#4a7a63; text-transform:uppercase; }
+  header h1 { font-size:25px; font-weight:800; margin-top:6px; line-height:1.35; }
+  header p { font-size:14px; color:#7d7466; margin-top:6px; line-height:1.65; }
+  .card { background:#ffffff; border-radius:24px; padding:26px 20px; box-shadow:0 2px 16px rgba(59,54,45,.055); margin-bottom:20px; }
+  /* BINGKAI TAZHIB (13 Des 2026, Ray — referensi iluminasi mushaf klasik): bingkai iluminasi — garis emas + garis biru tua + garis turquoise tipis di dalam. Motif AMAN: arabesque bunga + bingkai lengkung; motif runcing DILARANG. CSS murni, tanpa gambar. */
+  .bingkai-tazhib { border:1px solid rgba(201,162,90,.9); outline:1px solid rgba(29,58,95,.55); outline-offset:3px; border-radius:14px; background-color:#ffffff; box-shadow:inset 0 0 0 3px #ffffff, inset 0 0 0 4px rgba(42,143,138,.30); padding:14px; }
+  header.bingkai-tazhib { padding:18px 14px; }
+  .card h2 { font-size:18px; font-weight:800; color:#3a5f4b; line-height:1.45; margin-bottom:8px; }
+  .card p { font-size:15.5px; line-height:1.75; color:#3b362d; }
+  .card p + p { margin-top:10px; }
+  .lbl { display:block; font-size:11.5px; letter-spacing:1.5px; font-weight:800; color:#4a7a63; text-transform:uppercase; margin-bottom:10px; }
+
+  /* PITA TAZHIB (kanonik, 13 Des 2026) — salin persis dari snippet kanonik; jangan membuat varian pola baru. */
+  .pita-tazhib { text-align:center; margin:0 0 16px; }
+  .pita-tazhib svg { width:min(100%,340px); height:26px; display:inline-block; }
+
+  /* Kemajuan */
+  .kemajuan-bar { height:9px; border-radius:99px; background:#edf2ec; overflow:hidden; margin-top:10px; }
+  .kemajuan-bar i { display:block; height:100%; background:linear-gradient(90deg,#4a7a63,#2a8f8a); border-radius:99px; transition:width .4s ease; }
+  .kemajuan-teks { font-size:14.5px; font-weight:700; color:#3a5f4b; }
+
+  /* Pemilih potongan */
+  .grup-lbl { font-size:12px; letter-spacing:2px; font-weight:800; color:#4a7a63; text-transform:uppercase; margin:22px 2px 10px; }
+  .potongan { display:block; width:100%; text-align:left; background:#ffffff; border:1px solid rgba(125,116,102,.22); border-radius:18px; padding:16px 18px; margin-bottom:12px; cursor:pointer; font-family:inherit; color:#3b362d; box-shadow:0 2px 10px rgba(59,54,45,.04); }
+  .potongan:active { transform:scale(.985); }
+  .potongan .judul { font-size:17px; font-weight:800; color:#3a5f4b; line-height:1.4; }
+  .potongan .tema { font-size:14px; color:#7d7466; line-height:1.6; margin-top:3px; }
+  .potongan .meta { font-size:12.5px; color:#a89d85; margin-top:8px; }
+  .lencana { display:inline-block; font-size:11px; font-weight:800; padding:3px 9px; border-radius:99px; margin-left:6px; vertical-align:1px; }
+  .lencana.panjang { background:#fdf3e3; color:#96622a; border:1px solid rgba(150,98,42,.35); }
+  .lencana.lancar { background:#e6f2e9; color:#3a5f4b; border:1px solid rgba(74,122,99,.4); }
+
+  /* Latihan */
+  .tab-mode { display:flex; gap:8px; margin-bottom:16px; }
+  .tab-mode button { flex:1; font-family:inherit; font-size:14.5px; font-weight:800; padding:11px 8px; border-radius:14px; border:1.5px solid rgba(74,122,99,.4); background:#ffffff; color:#3a5f4b; cursor:pointer; }
+  .tab-mode button.aktif { background:#3a5f4b; color:#ffffff; border-color:#3a5f4b; }
+  .ayat-nav { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:14px; }
+  .ayat-nav button { font-family:inherit; font-size:13.5px; font-weight:800; padding:8px 13px; border-radius:99px; border:1px solid rgba(74,122,99,.4); background:#edf2ec; color:#3a5f4b; cursor:pointer; }
+  .ayat-nav button:disabled { opacity:.4; cursor:default; }
+  .ayat-nav .pos { font-size:13.5px; font-weight:800; color:#7d7466; white-space:nowrap; }
+  .kata-wrap { direction:rtl; text-align:right; line-height:2.5; margin:6px 0 4px; }
+  .kata { display:inline-block; font-family:'Amiri Quran','Amiri',serif; font-size:30px; line-height:1.9; padding:2px 7px; margin:2px 1px; border:none; border-radius:12px; background:transparent; color:#1d3a5f; cursor:pointer; }
+  .kata:active { background:rgba(74,122,99,.12); }
+  .kata.sembunyi .a { color:transparent; border-bottom:2px dotted #c9a25a; }
+  .kata.sembunyi { background:rgba(201,162,90,.07); }
+  .kata.terbuka-baru { background:rgba(42,143,138,.14); }
+  .petunjuk-mode { font-size:13.5px; color:#7d7466; line-height:1.65; text-align:center; margin-bottom:14px; }
+  .tombol-baris { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:14px 0 6px; }
+  .tombol { font-family:inherit; font-size:14.5px; font-weight:800; padding:11px 18px; border-radius:99px; border:1.5px solid rgba(74,122,99,.45); background:#ffffff; color:#3a5f4b; cursor:pointer; }
+  .tombol:disabled { opacity:.4; cursor:default; }
+  .tombol.utama { background:#3a5f4b; color:#ffffff; border-color:#3a5f4b; }
+  .tombol.emas { background:#c9a25a; color:#ffffff; border-color:#c9a25a; }
+  .detail-kata { background:#f8f5ec; border-radius:16px; padding:16px 14px; text-align:center; margin-top:14px; min-height:118px; }
+  .detail-kata .a { font-family:'Amiri Quran','Amiri',serif; font-size:34px; color:#1d3a5f; line-height:1.7; }
+  .detail-kata .t { font-size:14px; color:#7d7466; font-style:italic; margin-top:2px; }
+  .detail-kata .m { font-size:15.5px; font-weight:700; color:#3b362d; margin-top:4px; }
+  .detail-kata .kosong { font-size:14px; color:#a89d85; line-height:1.7; padding-top:22px; }
+  .terjemah-latih { font-size:14px; color:#7d7466; line-height:1.75; text-align:center; margin-top:14px; }
+  .terjemah-latih .lbl-kecil { display:block; font-size:11px; letter-spacing:1.5px; font-weight:800; color:#4a7a63; text-transform:uppercase; margin-bottom:4px; }
+  .lancar-baris { text-align:center; margin-top:18px; }
+  .tautan-baca { display:block; text-align:center; font-size:14px; font-weight:700; color:#4a7a63; text-decoration:none; margin-top:14px; }
+
+  .kembali { display:inline-block; text-decoration:none; background:#edf2ec; color:#3a5f4b; font-weight:800; font-size:13.5px; padding:9px 18px; border-radius:999px; }
+  .kembali-wrap { text-align:center; margin-bottom:20px; }
+  footer { text-align:center; font-size:12px; color:#a89d85; line-height:1.7; margin-top:10px; }
+  @keyframes rise { from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+  header, .card, .kembali-wrap, footer { animation:rise .42s cubic-bezier(.22,.61,.36,1) both; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+  }
+</style>
+<style>
+  /* BILAH NAVIGASI BAWAH (13 Des 2026) */
+  .navbawah { position:fixed; left:0; right:0; bottom:0; z-index:60; display:flex; justify-content:space-around; align-items:stretch; background:rgba(255,255,255,.97); border-top:1px solid rgba(125,116,102,.28); box-shadow:0 -2px 14px rgba(59,54,45,.06); padding:6px 4px calc(8px + env(safe-area-inset-bottom, 0px)); }
+  .navbawah a { display:flex; flex-direction:column; align-items:center; gap:3px; flex:1; min-width:0; text-decoration:none; color:#7d7466; font-size:11px; font-weight:700; line-height:1.2; padding:6px 2px 4px; border-radius:12px; }
+  .navbawah a svg { width:22px; height:22px; }
+  .navbawah a.aktif { color:#3a5f4b; background:rgba(74,122,99,.12); }
+</style>
+<style>
+  /* BACAAN SHALAT (13 Des 2026) — kartu potongan, langkah belajar, jadwal */
+  .potongan-card { background:#ffffff; border-radius:18px; padding:18px 14px; margin-bottom:16px; box-shadow:0 2px 10px rgba(59,54,45,.04); }
+  .potongan-judul { font-size:14px; font-weight:800; color:#1d3a5f; letter-spacing:1px; text-transform:uppercase; margin-bottom:10px; text-align:center; }
+  .ayat-blok { border-top:1px solid rgba(125,116,102,.18); padding-top:12px; margin-top:12px; }
+  .ayat-blok:first-of-type { border-top:none; padding-top:0; margin-top:0; }
+  .langkah { background:#f8f5ec; border-radius:14px; padding:14px 12px; margin-top:14px; }
+  .langkah-judul { font-size:12.5px; font-weight:800; color:#3a5f4b; letter-spacing:1px; text-transform:uppercase; margin:10px 0 8px; }
+  .langkah-judul:first-child { margin-top:0; }
+  .langkah .tombol { width:100%; margin-bottom:6px; }
+  .selesai-potongan { text-align:center; font-size:14px; font-weight:800; color:#3a5f4b; background:#e6f2e9; border-radius:99px; padding:9px 12px; margin-top:10px; }
+  .lencana.menyusul { background:#fdf3e3; color:#96622a; border:1px solid rgba(150,98,42,.35); }
+  .lencana.mingguini { background:#e6f2e9; color:#3a5f4b; border:1px solid rgba(74,122,99,.4); }
+</style>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+
+<style>
+  /* DOA HARIAN (13 Des 2026) */
+  .sumber { background:#f8f5ec; border-radius:14px; padding:12px 14px; font-size:13.5px; color:#7d7466; line-height:1.75; margin-top:12px; }
+  .sumber b { color:#3a5f4b; }
+  .dipakai-baris { text-align:center; margin-top:10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="pita-tazhib" aria-hidden="true"><svg viewBox="0 0 520 30" aria-hidden="true"><line x1="16" y1="15" x2="208" y2="15" stroke="#c9a25a" stroke-width="1"/><line x1="312" y1="15" x2="504" y2="15" stroke="#c9a25a" stroke-width="1"/><g transform="translate(150 15) rotate(-25) scale(0.62)"><path d="M0 0 C 5 -9 15 -13 20 -13 C 15 -3 7 1 0 0 Z" fill="#2a8f8a" stroke="#c9a25a" stroke-width="0.7"/></g><g transform="translate(370 15) rotate(205) scale(0.62)"><path d="M0 0 C 5 -9 15 -13 20 -13 C 15 -3 7 1 0 0 Z" fill="#6fb3ab" stroke="#c9a25a" stroke-width="0.7"/></g><circle cx="224" cy="15" r="1.9" fill="#c9a25a"/><circle cx="296" cy="15" r="1.9" fill="#c9a25a"/><circle cx="120" cy="15" r="1.5" fill="#c9a25a"/><circle cx="400" cy="15" r="1.5" fill="#c9a25a"/><path d="M260 3 C 269 9 273 13 273 19 C 273 25 267 28 260 28 C 253 28 247 25 247 19 C 247 13 251 9 260 3 Z" fill="none" stroke="#c9a25a" stroke-width="1.1"/><path d="M260 7 C 266 11 269 14 269 19 C 269 23 264 25 260 25 C 256 25 251 23 251 19 C 251 14 254 11 260 7 Z" fill="none" stroke="#1d3a5f" stroke-width="0.7" opacity="0.7"/><g transform="translate(260 17)"><g transform="rotate(-90.0)"><ellipse cx="0" cy="-3.5" rx="2.0" ry="3.5" fill="#2a8f8a" stroke="#c9a25a" stroke-width="1"/></g><g transform="rotate(-18.0)"><ellipse cx="0" cy="-3.5" rx="2.0" ry="3.5" fill="#2a8f8a" stroke="#c9a25a" stroke-width="1"/></g><g transform="rotate(54.0)"><ellipse cx="0" cy="-3.5" rx="2.0" ry="3.5" fill="#2a8f8a" stroke="#c9a25a" stroke-width="1"/></g><g transform="rotate(126.0)"><ellipse cx="0" cy="-3.5" rx="2.0" ry="3.5" fill="#2a8f8a" stroke="#c9a25a" stroke-width="1"/></g><g transform="rotate(198.0)"><ellipse cx="0" cy="-3.5" rx="2.0" ry="3.5" fill="#2a8f8a" stroke="#c9a25a" stroke-width="1"/></g><circle r="1.8" fill="#e3c98f"/></g></svg></div>
+  <header class="bingkai-tazhib">
+    <div class="kicker">Al-Quran Daily</div>
+    <h1>Doa Harian</h1>
+    <p>Satu doa setiap minggu, dipelajari kata per kata, lalu dipakai pada momennya. Pelan-pelan, sampai nempel.</p>
+  </header>
+
+  <!-- ===== PEMILIH DOA ===== -->
+  <div id="pilihView">
+    <div class="card bingkai-tazhib">
+      <span class="lbl">Kemajuan Doa Harian</span>
+      <div class="kemajuan-teks" id="kemajuanTeks">0 dari 12 doa lancar</div>
+      <div class="kemajuan-bar"><i id="kemajuanBar" style="width:0%"></i></div>
+      <p style="margin-top:12px;">Satu doa seminggu. Pelajari sekali duduk: baca 5&times; sambil melihat, lalu tutup dan baca 5&times; tanpa melihat. Kalau sudah lancar, pakai doa itu pada momennya — setiap hari, sampai jadi kebiasaan.</p>
+    </div>
+    <div id="heroMinggu"></div>
+    <div id="saatIni"></div>
+    <div class="card bingkai-tazhib">
+      <span class="lbl">Cara memakai doa</span>
+      <p>Doa bukan untuk dihafal sekaligus. Pilih satu doa minggu ini, pelajari pelan-pelan, lalu ucapkan pada momennya — di pintu rumah, di meja makan, sebelum tidur. Kalau lupa, lihat lagi di sini. Tidak ada utang, tidak ada ketinggalan.</p>
+    </div>
+    <div class="grup-lbl">Semua doa · 12 minggu</div>
+    <div id="daftarDoa"></div>
+  </div>
+
+  <!-- ===== LATIHAN DOA ===== -->
+  <div id="latihView" hidden>
+    <div class="kembali-wrap"><a class="kembali" href="#" id="btnKembali">&larr; Pilih doa lain</a></div>
+    <div class="card bingkai-tazhib">
+      <span class="lbl" id="latihLbl">Minggu 1</span>
+      <h2 id="latihJudul">—</h2>
+      <p id="latihTema" style="color:#7d7466;">—</p>
+      <div class="sumber" id="latihSumber"></div>
+      <div id="potonganWrap"></div>
+      <div class="detail-kata" id="detailKata"><div class="kosong">Ketuk kata untuk melihat artinya</div></div>
+      <div class="lancar-baris">
+        <button class="tombol" id="btnLancar" type="button">Tandai sudah lancar</button>
+      </div>
+      <div class="dipakai-baris">
+        <button class="tombol emas" id="btnDipakai" type="button">Tandai sudah dipakai hari ini</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="kembali-wrap"><a class="kembali" href="index.html">&larr; Kembali ke Beranda</a></div>
+
+  <footer>Teks Arab dan terjemahan ayat dari quran.com (terjemahan Kemenag RI). Hadis diverifikasi dari sunnah.com — perawi, kitab, nomor, dan derajat ditulis apa adanya; perbedaan penilaian antar ulama ditulis jujur di halaman doanya.<div style="border-top:1px solid rgba(125,116,102,.25); margin-top:14px; padding-top:12px; font-size:13px; color:#a29885; text-align:center;">&copy; 2026 Al-Quran Daily &middot; Dibuat oleh Ray Obotz</div></footer>
+</div>
+<nav class="navbawah" aria-label="Navigasi utama">
+  <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Beranda</a>
+  <a href="bedah-kata-2026-12-13.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>Tadabbur Kata</a>
+  <a href="hafalan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>Hafalan</a>
+  <a href="tajwid.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>Peta Tajwid</a>
+  <a href="simpanan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>Simpanan</a>
+</nav>
+<audio id="audioKata" preload="none"></audio>
+<audio id="audioAyat" preload="none"></audio>
+<script>
+/* DATA DOA HARIAN — 12 doa (13 Des 2026)
+   Hadis diverifikasi dari sunnah.com pada run ini (perawi + kitab + nomor + derajat);
+   ayat Al-Qur'an diverifikasi dari API quran.com v4 (teks Uthmani + terjemahan Kemenag 33).
+   Arti per kata ditulis sendiri, diselaraskan dengan terjemahan penuh tiap doa.
+   Audio HANYA untuk doa dari Al-Qur'an (audio ayat Alafasy + audio kata wbw quran.com);
+   doa dari hadis TIDAK ada audionya — teks dan artinya yang dipelajari.
+   Format: {id, minggu, judul, momen, jam:[[h0,h1],...] atau null, tema, sumber, perawi,
+   derajat, catatan, au:[{label,url}], t, tj, kata:[[arab,translit,arti,urlAudio|null]]}
+   Minggu 1 = minggu 14 Des 2026 (Bangun Tidur); tiap minggu maju satu doa; dihitung dari tanggal. */
+const DOA_DATA = [{"id": "d01", "minggu": 1, "judul": "Bangun Tidur", "momen": "Bangun tidur · pagi", "jam": [[4, 8]], "tema": "Bangun dengan bersyukur — tidur itu seperti mati kecil, bangun itu hidup baru.", "sumber": "Sahih al-Bukhari 6312", "perawi": "Hudzaifah", "derajat": "Sahih", "catatan": "", "au": [], "t": "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ", "tj": "Segala puji bagi Allah yang telah menghidupkan kami setelah mematikan kami (tidur), dan kepada-Nya kami dibangkitkan.", "kata": [["الْحَمْدُ", "al-ḥamdu", "Segala puji", null], ["لِلَّهِ", "lillāhi", "bagi Allah", null], ["الَّذِي", "alladhī", "yang", null], ["أَحْيَانَا", "aḥyānā", "menghidupkan kami", null], ["بَعْدَ", "ba'da", "setelah", null], ["مَا", "mā", "apa yang", null], ["أَمَاتَنَا", "amātanā", "mematikan kami", null], ["وَإِلَيْهِ", "wa ilayhi", "dan kepada-Nya", null], ["النُّشُورُ", "an-nushūr", "kebangkitan", null]]}, {"id": "d02", "minggu": 2, "judul": "Sebelum Tidur", "momen": "Sebelum tidur · malam", "jam": [[22, 24], [0, 4]], "tema": "Menyerahkan tidur dan bangun kepada Allah.", "sumber": "Sahih al-Bukhari 6312 (juga 6314)", "perawi": "Hudzaifah", "derajat": "Sahih", "catatan": "", "au": [], "t": "بِاسْمِكَ أَمُوتُ وَأَحْيَا", "tj": "Dengan nama-Mu aku mati dan aku hidup.", "kata": [["بِاسْمِكَ", "bismika", "Dengan nama-Mu", null], ["أَمُوتُ", "amūtu", "aku mati", null], ["وَأَحْيَا", "wa aḥyā", "dan aku hidup", null]]}, {"id": "d03", "minggu": 7, "judul": "Masuk Kamar Mandi", "momen": "Kapan saja", "jam": null, "tema": "Minta perlindungan sebelum masuk ke tempat yang tidak pantas disebut nama Allah di dalamnya.", "sumber": "Sahih al-Bukhari 142", "perawi": "Anas bin Malik", "derajat": "Sahih", "catatan": "Diucapkan di pintu, sebelum melangkah masuk — bukan setelah berada di dalam.", "au": [], "t": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ", "tj": "Ya Allah, aku berlindung kepada-Mu dari setan laki-laki dan setan perempuan.", "kata": [["اللَّهُمَّ", "allāhumma", "Ya Allah", null], ["إِنِّي", "innī", "sesungguhnya aku", null], ["أَعُوذُ", "a'ūdhu", "berlindung", null], ["بِكَ", "bika", "kepada-Mu", null], ["مِنَ", "mina", "dari", null], ["الْخُبُثِ", "al-khubuthi", "setan laki-laki", null], ["وَالْخَبَائِثِ", "wal-khabā'ith", "dan setan perempuan", null]]}, {"id": "d04", "minggu": 8, "judul": "Keluar Kamar Mandi", "momen": "Kapan saja", "jam": null, "tema": "Satu kata: minta ampun setelah selesai.", "sumber": "Sunan Abi Dawud 30", "perawi": "Aisyah", "derajat": "Sahih (al-Albani)", "catatan": "Riwayat yang sama ada di Jami’ at-Tirmidhi 7 (hasan gharib).", "au": [], "t": "غُفْرَانَكَ", "tj": "Ampunan-Mu (aku memohon ampunan-Mu).", "kata": [["غُفْرَانَكَ", "ghufrānaka", "Ampunan-Mu — aku memohon ampunan-Mu", null]]}, {"id": "d05", "minggu": 5, "judul": "Keluar Rumah", "momen": "Keluar rumah", "jam": [[14, 17]], "tema": "Keluar rumah dengan nama Allah dan tawakal.", "sumber": "Sunan Abi Dawud 5095", "perawi": "Anas bin Malik", "derajat": "Sahih (al-Albani)", "catatan": "", "au": [], "t": "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ", "tj": "Dengan nama Allah, aku bertawakal kepada Allah; tidak ada daya dan tidak ada kekuatan kecuali dengan Allah.", "kata": [["بِسْمِ", "bismi", "Dengan nama", null], ["اللَّهِ", "allāhi", "Allah", null], ["تَوَكَّلْتُ", "tawakkaltu", "aku bertawakal", null], ["عَلَى", "'alā", "kepada", null], ["اللَّهِ", "allāhi", "Allah", null], ["لَا", "lā", "tidak ada", null], ["حَوْلَ", "ḥawla", "daya", null], ["وَلَا", "wa lā", "dan tidak ada", null], ["قُوَّةَ", "quwwata", "kekuatan", null], ["إِلَّا", "illā", "kecuali", null], ["بِاللَّهِ", "billāhi", "dengan Allah", null]]}, {"id": "d06", "minggu": 6, "judul": "Masuk Rumah", "momen": "Pulang ke rumah", "jam": [[17, 20]], "tema": "Masuk rumah dengan nama Allah, lalu beri salam.", "sumber": "Sunan Abi Dawud 5096", "perawi": "Abu Malik al-Asy’ari", "derajat": "Diperselisihkan — lihat catatan", "catatan": "Derajat hadis ini diperselisihkan: al-Albani menilainya dhaif dalam Sunan Abi Dawud, tetapi menilainya sahih dalam as-Silsilah as-Sahihah (225); Ibnu Baz dan Ibnu Muflih menilainya hasan. Yang pasti dari hadis sahih: ucapkan Bismillah dan beri salam saat masuk rumah (Sahih Muslim 2018).", "au": [], "t": "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ الْمَوْلِجِ وَخَيْرَ الْمَخْرَجِ بِسْمِ اللَّهِ وَلَجْنَا وَبِسْمِ اللَّهِ خَرَجْنَا وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا", "tj": "Ya Allah, aku memohon kepada-Mu kebaikan ketika masuk dan kebaikan ketika keluar. Dengan nama Allah kami masuk, dengan nama Allah kami keluar, dan kepada Allah, Tuhan kami, kami bertawakal.", "kata": [["اللَّهُمَّ", "allāhumma", "Ya Allah", null], ["إِنِّي", "innī", "sesungguhnya aku", null], ["أَسْأَلُكَ", "as'aluka", "memohon kepada-Mu", null], ["خَيْرَ", "khayra", "kebaikan", null], ["الْمَوْلِجِ", "al-mawlaji", "ketika masuk", null], ["وَخَيْرَ", "wa khayra", "dan kebaikan", null], ["الْمَخْرَجِ", "al-makhraji", "ketika keluar", null], ["بِسْمِ", "bismi", "Dengan nama", null], ["اللَّهِ", "allāhi", "Allah", null], ["وَلَجْنَا", "walajnā", "kami masuk", null], ["وَبِسْمِ", "wa bismi", "dan dengan nama", null], ["اللَّهِ", "allāhi", "Allah", null], ["خَرَجْنَا", "kharajnā", "kami keluar", null], ["وَعَلَى", "wa 'alā", "dan kepada", null], ["اللَّهِ", "allāhi", "Allah", null], ["رَبِّنَا", "rabbinā", "Tuhan kami", null], ["تَوَكَّلْنَا", "tawakkalnā", "kami bertawakal", null]]}, {"id": "d07", "minggu": 3, "judul": "Sebelum Makan", "momen": "Sebelum makan", "jam": [[11, 14]], "tema": "Sebut nama Allah sebelum makan.", "sumber": "Sunan Abi Dawud 3767 & Jami’ at-Tirmidhi 1858", "perawi": "Aisyah", "derajat": "Sahih (al-Albani)", "catatan": "Yang sahih dari Nabi ﷺ: sebutlah nama Allah (Bismillah). Tambahan populer \"wa ’ala barakatillah\" riwayatnya sangat lemah, jadi yang diajarkan di sini cukup Bismillah. Kalau lupa di tengah makan, ucapkan: \"Bismillahi awwalahu wa akhirahu\" (Abu Dawud 3767, sahih).", "au": [], "t": "بِسْمِ اللَّهِ", "tj": "Dengan nama Allah.", "kata": [["بِسْمِ", "bismi", "Dengan nama", null], ["اللَّهِ", "allāhi", "Allah", null]]}, {"id": "d08", "minggu": 4, "judul": "Sesudah Makan", "momen": "Sesudah makan", "jam": [[20, 22]], "tema": "Bersyukur atas makanan — bukan karena usahamu sendiri.", "sumber": "Jami’ at-Tirmidhi 3458", "perawi": "Mu’adz bin Anas (dari ayahnya)", "derajat": "Hasan (Darussalam)", "catatan": "", "au": [], "t": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ", "tj": "Segala puji bagi Allah yang telah memberi makan ini kepadaku dan memberikannya sebagai rezeki kepadaku, tanpa daya dan kekuatan dariku.", "kata": [["الْحَمْدُ", "al-ḥamdu", "Segala puji", null], ["لِلَّهِ", "lillāhi", "bagi Allah", null], ["الَّذِي", "alladhī", "yang", null], ["أَطْعَمَنِي", "aṭ'amanī", "memberi makan kepadaku", null], ["هَذَا", "hādhā", "ini", null], ["وَرَزَقَنِيهِ", "wa razaqanīhi", "dan memberikannya sebagai rezeki kepadaku", null], ["مِنْ", "min", "dari", null], ["غَيْرِ", "ghayri", "tanpa", null], ["حَوْلٍ", "ḥawlin", "daya", null], ["مِنِّي", "minnī", "dariku", null], ["وَلَا", "wa lā", "dan tidak ada", null], ["قُوَّةٍ", "quwwatin", "kekuatan", null]]}, {"id": "d09", "minggu": 9, "judul": "Doa Pagi — Memulai Hari", "momen": "Pagi hari · setelah Subuh", "jam": [[8, 11]], "tema": "Tiga permintaan untuk memulai hari: ilmu yang bermanfaat, rezeki yang baik, amal yang diterima.", "sumber": "Sunan Ibnu Majah 925", "perawi": "Ummu Salamah", "derajat": "Sahih (Darussalam)", "catatan": "Ibnu al-Qayyim menilai sanadnya hasan (Zad al-Ma’ad 2/375). Diucapkan Nabi ﷺ setelah salam salat Subuh.", "au": [], "t": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا", "tj": "Ya Allah, aku memohon kepada-Mu ilmu yang bermanfaat, rezeki yang baik, dan amal yang diterima.", "kata": [["اللَّهُمَّ", "allāhumma", "Ya Allah", null], ["إِنِّي", "innī", "sesungguhnya aku", null], ["أَسْأَلُكَ", "as'aluka", "memohon kepada-Mu", null], ["عِلْمًا", "'ilman", "ilmu", null], ["نَافِعًا", "nāfi'an", "yang bermanfaat", null], ["وَرِزْقًا", "wa rizqan", "dan rezeki", null], ["طَيِّبًا", "ṭayyiban", "yang baik", null], ["وَعَمَلًا", "wa 'amalan", "dan amal", null], ["مُتَقَبَّلًا", "mutaqabbalā", "yang diterima", null]]}, {"id": "d10", "minggu": 11, "judul": "Ketika Gelisah", "momen": "Kapan saja", "jam": null, "tema": "Berlindung dari delapan beban hati: khawatir, sedih, lemah, malas, kikir, takut, utang, dan tekanan orang.", "sumber": "Sahih al-Bukhari 6369", "perawi": "Anas bin Malik", "derajat": "Sahih", "catatan": "", "au": [], "t": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ وَالْعَجْزِ وَالْكَسَلِ وَالْبُخْلِ وَالْجُبْنِ وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ", "tj": "Ya Allah, aku berlindung kepada-Mu dari kekhawatiran dan kesedihan, dari ketidakmampuan dan kemalasan, dari kekikiran dan sifat pengecut, dari beban utang dan dari dikalahkan oleh orang-orang.", "kata": [["اللَّهُمَّ", "allāhumma", "Ya Allah", null], ["إِنِّي", "innī", "sesungguhnya aku", null], ["أَعُوذُ", "a'ūdhu", "berlindung", null], ["بِكَ", "bika", "kepada-Mu", null], ["مِنَ", "mina", "dari", null], ["الْهَمِّ", "al-hammi", "kekhawatiran", null], ["وَالْحَزَنِ", "wal-ḥazani", "dan kesedihan", null], ["وَالْعَجْزِ", "wal-'ajzi", "dan ketidakmampuan", null], ["وَالْكَسَلِ", "wal-kasali", "dan kemalasan", null], ["وَالْبُخْلِ", "wal-bukhli", "dan kekikiran", null], ["وَالْجُبْنِ", "wal-jubni", "dan sifat pengecut", null], ["وَضَلَعِ", "wa ḍala'i", "dan beban", null], ["الدَّيْنِ", "ad-dayni", "utang", null], ["وَغَلَبَةِ", "wa ghalabati", "dan dikalahkan", null], ["الرِّجَالِ", "ar-rijāli", "oleh orang-orang", null]]}, {"id": "d11", "minggu": 12, "judul": "Ketika Bersyukur", "momen": "Kapan saja", "jam": null, "tema": "Saat melihat sesuatu yang disukai, puji Allah yang menyempurnakan nikmat.", "sumber": "Sunan Ibnu Majah 3803", "perawi": "Aisyah", "derajat": "Diperselisihkan — lihat catatan", "catatan": "Derajat hadis ini diperselisihkan: Darussalam menilainya dhaif, al-Albani menilainya hasan, Syu’aib al-Arna’ut menilainya hasan li-ghairihi.", "au": [], "t": "الْحَمْدُ لِلَّهِ الَّذِي بِنِعْمَتِهِ تَتِمُّ الصَّالِحَاتُ", "tj": "Segala puji bagi Allah, yang dengan nikmat-Nya menjadi sempurna amal-amal saleh.", "kata": [["الْحَمْدُ", "al-ḥamdu", "Segala puji", null], ["لِلَّهِ", "lillāhi", "bagi Allah", null], ["الَّذِي", "alladhī", "yang", null], ["بِنِعْمَتِهِ", "bini'matihi", "dengan nikmat-Nya", null], ["تَتِمُّ", "tatimmu", "menjadi sempurna", null], ["الصَّالِحَاتُ", "aṣ-ṣāliḥātu", "amal-amal saleh", null]]}, {"id": "d12", "minggu": 10, "judul": "Naik Kendaraan", "momen": "Kapan saja", "jam": null, "tema": "Naik kendaraan sambil mengingat: yang menundukkan kendaraan ini Allah, dan kita akan kembali kepada-Nya.", "sumber": "QS Az-Zukhruf 43:13–14", "perawi": "Al-Qur’an", "derajat": "Ayat Al-Qur’an (terjemahan Kemenag RI)", "catatan": "Doa ini adalah bagian dari ayat 13 (mulai kata ke-12) dan seluruh ayat 14.", "au": [{"label": "Putar QS 43:13", "url": "https://audio.qurancdn.com/Alafasy/mp3/043013.mp3"}, {"label": "Putar QS 43:14", "url": "https://audio.qurancdn.com/Alafasy/mp3/043014.mp3"}], "t": "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ", "tj": "Mahasuci (Allah) yang telah menundukkan semua ini bagi kami, padahal kami sebelumnya tidak mampu menguasainya, dan sesungguhnya kami akan kembali kepada Tuhan kami.", "kata": [["سُبْحَانَ", "sub'ḥāna", "Mahasuci", "https://audio.qurancdn.com/wbw/043_013_012.mp3"], ["الَّذِي", "alladhī", "yang", "https://audio.qurancdn.com/wbw/043_013_013.mp3"], ["سَخَّرَ", "sakhara", "menundukkan", "https://audio.qurancdn.com/wbw/043_013_014.mp3"], ["لَنَا", "lanā", "bagi kami", "https://audio.qurancdn.com/wbw/043_013_015.mp3"], ["هَذَا", "hādhā", "ini", "https://audio.qurancdn.com/wbw/043_013_016.mp3"], ["وَمَا", "wamā", "padahal tidak", "https://audio.qurancdn.com/wbw/043_013_017.mp3"], ["كُنَّا", "kunnā", "kami", "https://audio.qurancdn.com/wbw/043_013_018.mp3"], ["لَهُ", "lahu", "atasnya", "https://audio.qurancdn.com/wbw/043_013_019.mp3"], ["مُقْرِنِينَ", "muq'rinīna", "mampu menguasainya", "https://audio.qurancdn.com/wbw/043_013_020.mp3"], ["وَإِنَّا", "wa-innā", "dan sesungguhnya kami", "https://audio.qurancdn.com/wbw/043_014_001.mp3"], ["إِلَى", "ilā", "kepada", "https://audio.qurancdn.com/wbw/043_014_002.mp3"], ["رَبِّنَا", "rabbinā", "Tuhan kami", "https://audio.qurancdn.com/wbw/043_014_003.mp3"], ["لَمُنْقَلِبُونَ", "lamunqalibūna", "akan kembali", "https://audio.qurancdn.com/wbw/043_014_004.mp3"]]}];
+
+const KUNCI = 'aqd:doa:v1';
+let simpan = { lancar: {}, pot: {}, dipakai: {} };
+try { const s = JSON.parse(localStorage.getItem(KUNCI) || '{}'); if (s && typeof s === 'object') simpan = { lancar: s.lancar || {}, pot: s.pot || {}, dipakai: s.dipakai || {} }; } catch (e) {}
+function tulisSimpan() { try { localStorage.setItem(KUNCI, JSON.stringify(simpan)); } catch (e) {} }
+
+const BASE_MINGGU = new Date(2026, 11, 14); // Senin, 14 Des 2026 = Minggu 1
+function mingguIni() {
+  const kini = new Date(); kini.setHours(0, 0, 0, 0);
+  const d = Math.floor((kini - BASE_MINGGU) / 86400000);
+  return Math.min(12, Math.max(1, Math.floor(d / 7) + 1));
+}
+function tanggalHariIni() {
+  const n = new Date();
+  return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
+}
+function doaSaatIni() {
+  const jam = new Date().getHours();
+  const cocok = DOA_DATA.find(d => d.jam && d.jam.some(r => jam >= r[0] && jam < r[1]));
+  return cocok || null;
+}
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+let doaAktif = null;
+
+function jumlahLancar() { return DOA_DATA.filter(d => simpan.lancar[d.id]).length; }
+function jumlahDipakaiHariIni() {
+  const t = tanggalHariIni();
+  return DOA_DATA.filter(d => simpan.dipakai[d.id] === t).length;
+}
+function muatKemajuan() {
+  const n = jumlahLancar();
+  $('kemajuanTeks').textContent = n + ' dari 12 doa lancar · ' + jumlahDipakaiHariIni() + ' doa dipakai hari ini';
+  $('kemajuanBar').style.width = (n / 12 * 100) + '%';
+}
+
+function renderPicker() {
+  const mg = mingguIni();
+  const kini = DOA_DATA.find(d => d.minggu === mg);
+  const hero = document.createElement('div');
+  hero.className = 'card bingkai-tazhib';
+  hero.innerHTML = '<span class="lbl">Doa minggu ini · Minggu ' + mg + '</span>'
+    + '<h2>' + esc(kini.judul) + '</h2>'
+    + '<p style="color:#7d7466;">' + esc(kini.tema) + '</p>'
+    + '<p style="margin-top:8px; font-size:14px; color:#a89d85;">Dipakai saat: ' + esc(kini.momen) + ' · ' + kini.kata.length + ' kata</p>'
+    + '<div class="tombol-baris"><button class="tombol utama" id="btnMingguIni" type="button">Mulai belajar minggu ini</button></div>';
+  const hm = $('heroMinggu'); hm.innerHTML = ''; hm.appendChild(hero);
+  hero.querySelector('#btnMingguIni').addEventListener('click', () => bukaDoa(kini.id));
+
+  const kini2 = doaSaatIni();
+  const ss = $('saatIni');
+  if (kini2) {
+    ss.innerHTML = '<div class="card bingkai-tazhib"><span class="lbl">Doa saat ini</span>'
+      + '<h2>' + esc(kini2.judul) + '</h2>'
+      + '<p style="color:#7d7466;">Sekarang waktunya: ' + esc(kini2.momen) + '. ' + esc(kini2.tema) + '</p>'
+      + '<div class="tombol-baris"><button class="tombol utama" id="btnSaatIni" type="button">Buka doa ini</button></div></div>';
+    ss.querySelector('#btnSaatIni').addEventListener('click', () => bukaDoa(kini2.id));
+  } else {
+    ss.innerHTML = '';
+  }
+
+  const daftar = $('daftarDoa'); daftar.innerHTML = '';
+  const t = tanggalHariIni();
+  DOA_DATA.forEach(d => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'potongan';
+    const lancar = simpan.lancar[d.id];
+    const dipakai = simpan.dipakai[d.id] === t;
+    b.innerHTML = '<div class="judul">Minggu ' + d.minggu + ' — ' + esc(d.judul)
+      + (d.minggu === mg ? '<span class="lencana lancar">Minggu ini</span>' : '')
+      + (lancar ? '<span class="lencana lancar">Lancar ✓</span>' : '')
+      + (dipakai ? '<span class="lencana lancar">Dipakai hari ini ✓</span>' : '') + '</div>'
+      + '<div class="tema">' + esc(d.tema) + '</div>'
+      + '<div class="meta">Dipakai saat: ' + esc(d.momen) + ' · ' + d.kata.length + ' kata · ' + esc(d.sumber) + '</div>';
+    b.addEventListener('click', () => bukaDoa(d.id));
+    daftar.appendChild(b);
+  });
+  muatKemajuan();
+}
+
+function bukaDoa(id) {
+  doaAktif = DOA_DATA.find(d => d.id === id);
+  if (!doaAktif) return;
+  hentikanAyat();
+  $('latihLbl').textContent = 'Minggu ' + doaAktif.minggu + ' · ' + doaAktif.momen;
+  $('latihJudul').textContent = doaAktif.judul;
+  $('latihTema').textContent = doaAktif.tema;
+  const sb = $('latihSumber');
+  sb.innerHTML = '<b>Sumber:</b> ' + esc(doaAktif.sumber) + ' — dari ' + esc(doaAktif.perawi) + ' · Derajat: ' + esc(doaAktif.derajat)
+    + (doaAktif.catatan ? '<br>' + esc(doaAktif.catatan) : '');
+  segarkanTombolLancar();
+  segarkanTombolDipakai();
+  renderLatihan();
+  $('pilihView').hidden = true;
+  $('latihView').hidden = false;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  resetDetail();
+}
+
+function kembaliKePicker() {
+  hentikanAyat();
+  doaAktif = null;
+  $('latihView').hidden = true;
+  $('pilihView').hidden = false;
+  renderPicker();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function segarkanTombolLancar() {
+  const b = $('btnLancar');
+  const sudah = !!(doaAktif && simpan.lancar[doaAktif.id]);
+  b.textContent = sudah ? '✓ Sudah lancar — ketuk untuk membatalkan' : 'Tandai sudah lancar';
+}
+function segarkanTombolDipakai() {
+  const b = $('btnDipakai');
+  const sudah = !!(doaAktif && simpan.dipakai[doaAktif.id] === tanggalHariIni());
+  b.textContent = sudah ? '✓ Sudah dipakai hari ini' : 'Tandai sudah dipakai hari ini';
+}
+
+function renderLatihan() {
+  const d = doaAktif;
+  const wrap = $('potonganWrap'); wrap.innerHTML = '';
+  const card = document.createElement('div');
+  card.className = 'potongan-card'; card.dataset.ci = '0';
+  let html = '<div class="potongan-judul">Doa · ' + d.kata.length + ' kata</div>';
+  html += '<div class="ayat-blok">'
+    + '<div class="kata-wrap" dir="rtl">'
+    + d.kata.map((w, i) => '<button type="button" class="kata" data-ci="0" data-i="' + i + '" data-u="' + esc(w[3] || '') + '" data-a="' + esc(w[0]) + '" data-t="' + esc(w[1]) + '" data-m="' + esc(w[2]) + '"><span class="a">' + esc(w[0]) + '</span></button>').join('')
+    + '</div>'
+    + '<div class="terjemah-latih"><span class="lbl-kecil">Arti doa</span><span>' + esc(d.tj) + '</span></div>';
+  if (d.au && d.au.length) {
+    html += '<div class="tombol-baris">' + d.au.map(a => '<button type="button" class="tombol tombol-putar" data-au="' + esc(a.url) + '" data-ayat="' + esc(a.label) + '">▶ ' + esc(a.label) + '</button>').join('') + '</div>';
+  } else {
+    html += '<p class="petunjuk-mode" style="margin-top:10px;">Doa ini tidak ada audionya — pelajari dari teks dan artinya.</p>';
+  }
+  html += '</div>';
+  const st = (simpan.pot[d.id] && simpan.pot[d.id][0]) || { baca: 0, tutup: 0 };
+  html += '<div class="langkah">'
+    + '<div class="langkah-judul">Langkah 1 — Baca 5× sambil melihat</div>'
+    + '<button type="button" class="tombol hitung" data-ci="0" data-jenis="baca">Ketuk setiap selesai membaca · ' + st.baca + '/5</button>'
+    + '<div class="langkah-judul">Langkah 2 — Tutup &amp; baca 5×</div>'
+    + '<div class="tombol-baris" style="margin-top:0;">'
+    + '<button type="button" class="tombol" data-ci="0" data-jenis="sembunyi">Sembunyikan kata</button>'
+    + '<button type="button" class="tombol hitung" data-ci="0" data-jenis="tutup">Bacaan tanpa melihat · ' + st.tutup + '/5</button>'
+    + '</div>'
+    + '<div class="selesai-potongan" data-ci="0"' + (st.baca >= 5 && st.tutup >= 5 ? '' : ' hidden') + '>✓ Doa ini selesai dipelajari — pakai di momennya, setiap hari.</div>'
+    + '</div>';
+  card.innerHTML = html;
+  wrap.appendChild(card);
+}
+
+function ambilStatePot(ci) {
+  if (!simpan.pot[doaAktif.id]) simpan.pot[doaAktif.id] = {};
+  if (!simpan.pot[doaAktif.id][ci]) simpan.pot[doaAktif.id][ci] = { baca: 0, tutup: 0 };
+  return simpan.pot[doaAktif.id][ci];
+}
+
+function segarkanPotongan(ci) {
+  const st = ambilStatePot(ci);
+  const card = document.querySelector('.potongan-card[data-ci="' + ci + '"]');
+  if (!card) return;
+  const hb = card.querySelector('[data-jenis="baca"]');
+  const ht = card.querySelector('[data-jenis="tutup"]');
+  if (hb) hb.textContent = 'Ketuk setiap selesai membaca · ' + st.baca + '/5';
+  if (ht) ht.textContent = 'Bacaan tanpa melihat · ' + st.tutup + '/5';
+  const sl = card.querySelector('.selesai-potongan');
+  if (sl) sl.hidden = !(st.baca >= 5 && st.tutup >= 5);
+  tulisSimpan();
+}
+
+function resetDetail() {
+  $('detailKata').innerHTML = '<div class="kosong">Ketuk kata untuk melihat artinya' + (doaAktif && doaAktif.au && doaAktif.au.length ? ' &amp; mendengar pengucapannya' : '') + '</div>';
+}
+
+function ketukKata(btn) {
+  const a = btn.dataset.a, t = btn.dataset.t, m = btn.dataset.m, u = btn.dataset.u;
+  if (btn.classList.contains('sembunyi')) { btn.classList.remove('sembunyi'); btn.classList.add('terbuka-baru'); }
+  const ak = $('audioKata');
+  if (u) { ak.src = u; ak.play().catch(() => {}); }
+  $('detailKata').innerHTML = '<div class="a">' + esc(a) + '</div>'
+    + (t ? '<div class="t">' + esc(t) + '</div>' : '')
+    + '<div class="m">' + esc(m) + '</div>';
+}
+
+let tombolPutarAktif = null;
+const audioAyat = $('audioAyat');
+function hentikanAyat() {
+  audioAyat.pause();
+  if (tombolPutarAktif) { tombolPutarAktif.textContent = '▶ ' + tombolPutarAktif.dataset.ayat; tombolPutarAktif = null; }
+}
+audioAyat.addEventListener('playing', () => { if (tombolPutarAktif) tombolPutarAktif.textContent = '❚❚ Jeda · ' + tombolPutarAktif.dataset.ayat; });
+audioAyat.addEventListener('pause', () => { if (tombolPutarAktif) tombolPutarAktif.textContent = '▶ ' + tombolPutarAktif.dataset.ayat; });
+audioAyat.addEventListener('ended', () => { if (tombolPutarAktif) tombolPutarAktif.textContent = '▶ ' + tombolPutarAktif.dataset.ayat; });
+audioAyat.addEventListener('error', () => { if (tombolPutarAktif) tombolPutarAktif.textContent = '▶ ' + tombolPutarAktif.dataset.ayat; });
+
+$('potonganWrap').addEventListener('click', (e) => {
+  const kata = e.target.closest('.kata');
+  if (kata) { ketukKata(kata); return; }
+  const putar = e.target.closest('.tombol-putar');
+  if (putar) {
+    if (tombolPutarAktif === putar && !audioAyat.paused) { audioAyat.pause(); return; }
+    hentikanAyat();
+    tombolPutarAktif = putar;
+    audioAyat.src = putar.dataset.au;
+    audioAyat.play().catch(() => {});
+    return;
+  }
+  const hitung = e.target.closest('.hitung');
+  if (hitung) {
+    const ci = hitung.dataset.ci, jenis = hitung.dataset.jenis;
+    const st = ambilStatePot(ci);
+    st[jenis] = st[jenis] >= 5 ? 0 : st[jenis] + 1;
+    segarkanPotongan(ci);
+    return;
+  }
+  const smb = e.target.closest('[data-jenis="sembunyi"]');
+  if (smb) {
+    const ci = smb.dataset.ci;
+    const card = document.querySelector('.potongan-card[data-ci="' + ci + '"]');
+    const kataBtns = card.querySelectorAll('.kata');
+    const adaTerbuka = card.querySelector('.kata:not(.sembunyi)');
+    kataBtns.forEach(b => { b.classList.remove('terbuka-baru'); if (adaTerbuka) b.classList.add('sembunyi'); else b.classList.remove('sembunyi'); });
+    smb.textContent = adaTerbuka ? 'Buka semua kata' : 'Sembunyikan kata';
+    return;
+  }
+});
+
+$('btnKembali').addEventListener('click', (e) => { e.preventDefault(); kembaliKePicker(); });
+$('btnLancar').addEventListener('click', () => {
+  if (!doaAktif) return;
+  if (simpan.lancar[doaAktif.id]) delete simpan.lancar[doaAktif.id];
+  else simpan.lancar[doaAktif.id] = 1;
+  tulisSimpan();
+  segarkanTombolLancar();
+});
+$('btnDipakai').addEventListener('click', () => {
+  if (!doaAktif) return;
+  if (simpan.dipakai[doaAktif.id] === tanggalHariIni()) delete simpan.dipakai[doaAktif.id];
+  else simpan.dipakai[doaAktif.id] = tanggalHariIni();
+  tulisSimpan();
+  segarkanTombolDipakai();
+});
+
+renderPicker();
+
+</script>
+</body>
+</html>
