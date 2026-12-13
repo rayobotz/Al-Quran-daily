@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:'Nunito',sans-serif; background:#f8f5ec; color:#3b362d; font-size:16.5px; min-height:100vh; padding:28px 16px 52px; }
+  body { font-family:'Nunito',sans-serif; background:#f8f5ec; color:#3b362d; font-size:16.5px; min-height:100vh; padding:28px 16px 118px; }
   .wrap { max-width:520px; margin:0 auto; }
   header { text-align:center; margin-bottom:26px; }
   header .kicker { font-size:12px; letter-spacing:2.5px; font-weight:800; color:#4a7a63; text-transform:uppercase; }
@@ -188,6 +188,17 @@
 </style>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
+<style>
+  /* BILAH NAVIGASI BAWAH (13 Des 2026) */
+  .navbawah { position:fixed; left:0; right:0; bottom:0; z-index:60; display:flex; justify-content:space-around; align-items:stretch; background:rgba(255,255,255,.97); border-top:1px solid rgba(125,116,102,.28); box-shadow:0 -2px 14px rgba(59,54,45,.06); padding:6px 4px calc(8px + env(safe-area-inset-bottom, 0px)); }
+  .navbawah a { display:flex; flex-direction:column; align-items:center; gap:3px; flex:1; min-width:0; text-decoration:none; color:#7d7466; font-size:11px; font-weight:700; line-height:1.2; padding:6px 2px 4px; border-radius:12px; }
+  .navbawah a svg { width:22px; height:22px; }
+  .navbawah a.aktif { color:#3a5f4b; background:rgba(74,122,99,.12); }
+
+  .simpanrow { text-align:center; margin-top:12px; }
+  .simpanbtn { border:1px solid rgba(74,122,99,.45); background:#edf2ec; color:#3a5f4b; font-family:'Nunito',sans-serif; font-weight:800; font-size:13px; padding:8px 18px; border-radius:999px; cursor:pointer; }
+  .simpanbtn.tersimpan { background:#4a7a63; color:#fff9f0; border-color:#4a7a63; }
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -210,6 +221,7 @@
     <div class="ayah" id="ayah-28"></div>
     <div class="hint">Ketuk kata pada ayat untuk mendengar &amp; melihat artinya</div>
     <div class="playrow"><button class="playbtn" id="ayahBtn-28">▶ Putar Ayat</button></div>
+    <div class="simpanrow"><button class="simpanbtn" type="button" data-surah="Ar-Ra'd" data-ayat="28" data-href="bedah-kata-2026-12-13.html" data-tanggal="2026-12-13">☆ Simpan ayat</button></div>
   </div>
 
   <div class="card detail" id="detail-28">
@@ -236,6 +248,7 @@
     <div class="ayah" id="ayah-29"></div>
     <div class="hint">Ketuk kata pada ayat untuk mendengar &amp; melihat artinya</div>
     <div class="playrow"><button class="playbtn" id="ayahBtn-29">▶ Putar Ayat</button></div>
+    <div class="simpanrow"><button class="simpanbtn" type="button" data-surah="Ar-Ra'd" data-ayat="29" data-href="bedah-kata-2026-12-13.html" data-tanggal="2026-12-13">☆ Simpan ayat</button></div>
   </div>
 
   <div class="card detail" id="detail-29">
@@ -923,6 +936,42 @@ if(overlayStory.addEventListener){
 // Halaman terbuka langsung dalam Mode Story (tombol di halaman biasa tetap untuk masuk kembali)
 bukaStory();
 
+</script>
+<nav class="navbawah" aria-label="Navigasi utama">
+  <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Beranda</a>
+  <a href="bedah-kata-2026-12-13.html" class="aktif" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>Bedah Kata</a>
+  <a href="hafalan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>Hafalan</a>
+  <a href="tajwid.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>Peta Tajwid</a>
+  <a href="simpanan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>Simpanan</a>
+</nav>
+<script>
+/* TOMBOL SIMPAN (13 Des 2026) — terpisah dari mesin story/karaoke; hanya membaca
+   teks Arab ayat yang sudah dirender dan localStorage 'aqd:simpanan:v1'. */
+(function(){
+  var KUNCI = 'aqd:simpanan:v1';
+  function baca(){ try { var v = JSON.parse(localStorage.getItem(KUNCI) || '[]'); return Array.isArray(v) ? v : []; } catch(e){ return []; } }
+  function tulis(d){ try { localStorage.setItem(KUNCI, JSON.stringify(d)); } catch(e){} }
+  function kunci(it){ return it.surah + '|' + it.ayat + '|' + it.href; }
+  document.querySelectorAll('.simpanbtn').forEach(function(btn){
+    var ayat = btn.getAttribute('data-ayat');
+    var el = document.getElementById('ayah-' + ayat);
+    var teks = el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+    var item = { surah: btn.getAttribute('data-surah'), ayat: ayat, teks: teks,
+                 href: btn.getAttribute('data-href'), tanggal: btn.getAttribute('data-tanggal') };
+    function segarkan(){
+      var ada = baca().some(function(x){ return kunci(x) === kunci(item); });
+      btn.classList.toggle('tersimpan', ada);
+      btn.textContent = ada ? 'Tersimpan \u2713' : '\u2606 Simpan ayat';
+    }
+    btn.addEventListener('click', function(){
+      var daftar = baca(); var k = kunci(item);
+      var i = daftar.findIndex(function(x){ return kunci(x) === k; });
+      if (i >= 0) { daftar.splice(i, 1); } else { daftar.push(item); }
+      tulis(daftar); segarkan();
+    });
+    segarkan();
+  });
+})();
 </script>
 </body>
 </html>

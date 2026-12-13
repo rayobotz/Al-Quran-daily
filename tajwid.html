@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peta Tajwid — Al-Quran Daily</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Nunito',sans-serif; background:#f8f5ec; color:#3b362d; font-size:16.5px; min-height:100vh; padding:28px 16px 118px; }
+  .wrap { max-width:520px; margin:0 auto; }
+  header { text-align:center; margin-bottom:26px; }
+  header .kicker { font-size:12px; letter-spacing:2.5px; font-weight:800; color:#4a7a63; text-transform:uppercase; }
+  header h1 { font-size:25px; font-weight:800; margin-top:6px; line-height:1.35; }
+  header p { font-size:14px; color:#7d7466; margin-top:6px; line-height:1.65; }
+  .card { background:#ffffff; border-radius:24px; padding:26px 20px; box-shadow:0 2px 16px rgba(59,54,45,.055); margin-bottom:20px; }
+  .card h2 { font-size:18px; font-weight:800; color:#3a5f4b; line-height:1.45; margin-bottom:8px; }
+  .card p { font-size:15.5px; line-height:1.75; color:#3b362d; }
+  .card p + p { margin-top:10px; }
+  .lbl { display:block; font-size:11.5px; letter-spacing:1.5px; font-weight:800; color:#4a7a63; text-transform:uppercase; margin-bottom:10px; }
+
+  .penghitung { text-align:center; }
+  .penghitung .angka { font-size:44px; font-weight:800; color:#3a5f4b; line-height:1.1; }
+  .penghitung .ket { font-size:14px; color:#7d7466; margin-top:6px; line-height:1.65; }
+  .tj { display:flex; gap:14px; background:#ffffff; border-radius:24px; padding:20px 18px; box-shadow:0 2px 16px rgba(59,54,45,.055); margin-bottom:14px; }
+  .tj-no { flex:0 0 34px; height:34px; border-radius:50%; background:#4a7a63; color:#fff9f0; font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; margin-top:2px; }
+  .tj-isi { min-width:0; }
+  .tj-isi h2 { font-size:17px; font-weight:800; color:#3a5f4b; line-height:1.45; }
+  .tj-meta { font-size:12.5px; font-weight:700; color:#4a7a63; letter-spacing:.4px; margin:4px 0 8px; }
+  .tj-isi p { font-size:15px; line-height:1.7; }
+  .tj-isi p + p { margin-top:8px; }
+  .tj-contoh { font-family:'Amiri Quran','Amiri',serif; font-size:19px; direction:rtl; text-align:right; line-height:2; color:#3a5f4b; }
+  .tj-tautan { font-size:13.5px; font-weight:800; color:#4a7a63; text-decoration:none; }
+  .tj-tautan:hover { text-decoration:underline; }
+  .tj-catatan { font-size:13.5px; color:#a29885; }
+  .tj-link { margin-top:10px; }
+
+  .kembali { display:inline-block; text-decoration:none; background:#edf2ec; color:#3a5f4b; font-weight:800; font-size:13.5px; padding:9px 18px; border-radius:999px; }
+  .kembali-wrap { text-align:center; margin-bottom:20px; }
+  footer { text-align:center; font-size:12px; color:#a89d85; line-height:1.7; margin-top:10px; }
+  @keyframes rise { from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+  header, .card, .kembali-wrap, footer { animation:rise .42s cubic-bezier(.22,.61,.36,1) both; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+  }
+</style>
+<style>
+  /* BILAH NAVIGASI BAWAH (13 Des 2026) */
+  .navbawah { position:fixed; left:0; right:0; bottom:0; z-index:60; display:flex; justify-content:space-around; align-items:stretch; background:rgba(255,255,255,.97); border-top:1px solid rgba(125,116,102,.28); box-shadow:0 -2px 14px rgba(59,54,45,.06); padding:6px 4px calc(8px + env(safe-area-inset-bottom, 0px)); }
+  .navbawah a { display:flex; flex-direction:column; align-items:center; gap:3px; flex:1; min-width:0; text-decoration:none; color:#7d7466; font-size:11px; font-weight:700; line-height:1.2; padding:6px 2px 4px; border-radius:12px; }
+  .navbawah a svg { width:22px; height:22px; }
+  .navbawah a.aktif { color:#3a5f4b; background:rgba(74,122,99,.12); }
+</style>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Al-Quran Daily</div>
+    <h1>Peta Tajwid</h1>
+    <p>Semua hukum tajwid yang sudah dipelajari, urut dari hari pertama.</p>
+  </header>
+  <div class="card penghitung">
+    <div class="angka">40</div>
+    <div class="ket">hukum sudah dipelajari<br>Peta ini diperbarui tiap hari dari log bacaan — satu hukum baru setiap hari.</div>
+  </div>
+  <article class="tj">
+    <div class="tj-no">1</div>
+    <div class="tj-isi">
+      <h2>Ikhfa Haqiqi</h2>
+      <div class="tj-meta">4 November 2026 &middot; Asy-Syarh 94:2–3</div>
+      <p>Nun sukun/tanwin bertemu huruf ikhfa dibaca samar dengan dengung 2 harakat.</p>
+      <p class="tj-link"><span class="tj-catatan">Halaman bedah kata hari itu belum diterbitkan sebagai HTML — bacaan tercatat di log harian.</span></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">2</div>
+    <div class="tj-isi">
+      <h2>Idgham Bighunnah</h2>
+      <div class="tj-meta">5 November 2026 &middot; Az-Zalzalah 99:7–8</div>
+      <p>Nun sukun/tanwin bertemu ي ن م و dilebur ke huruf berikutnya dengan dengung.</p>
+      <p class="tj-link"><span class="tj-catatan">Halaman bedah kata hari itu belum diterbitkan sebagai HTML — bacaan tercatat di log harian.</span></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">3</div>
+    <div class="tj-isi">
+      <h2>Idgham Bilaghunnah</h2>
+      <div class="tj-meta">6 November 2026 &middot; Al-Ikhlas 112:1–4</div>
+      <p>Nun sukun/tanwin bertemu ل atau ر dilebur tanpa dengung.</p>
+      <p class="tj-link"><span class="tj-catatan">Halaman bedah kata hari itu belum diterbitkan sebagai HTML — bacaan tercatat di log harian.</span></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">4</div>
+    <div class="tj-isi">
+      <h2>Izhar Halqi</h2>
+      <div class="tj-meta">7 November 2026 &middot; Quraysh 106:1–4</div>
+      <p>Nun sukun/tanwin bertemu huruf halqi dibaca jelas, tanpa dengung.</p>
+    <p class="tj-contoh">Contoh: مِنْ خَوْفٍ — nun sukun + خ dibaca jelas.</p>
+      <p class="tj-link"><span class="tj-catatan">Halaman bedah kata hari itu belum diterbitkan sebagai HTML — bacaan tercatat di log harian.</span></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">5</div>
+    <div class="tj-isi">
+      <h2>Iqlab</h2>
+      <div class="tj-meta">8 November 2026 &middot; Al-Humazah 104:1–9</div>
+      <p>Nun sukun/tanwin bertemu ب berubah menjadi mim, dibaca dengan dengung.</p>
+      <p class="tj-link"><span class="tj-catatan">Halaman bedah kata hari itu belum diterbitkan sebagai HTML — bacaan tercatat di log harian.</span></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">6</div>
+    <div class="tj-isi">
+      <h2>Hukum Mim Sukun (Izhar Syafawi)</h2>
+      <div class="tj-meta">9 November 2026 &middot; Al-Ma'un 107:1–7</div>
+      <p>Mim sukun bertemu huruf selain mim dan ba dibaca jelas.</p>
+    <p class="tj-contoh">Contoh: هُمْ عَنْ (ayat 5), هُمْ يُرَاءُونَ (ayat 6).</p>
+      <p class="tj-link"><span class="tj-catatan">Halaman bedah kata hari itu belum diterbitkan sebagai HTML — bacaan tercatat di log harian.</span></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">7</div>
+    <div class="tj-isi">
+      <h2>Mad Thabi'i</h2>
+      <div class="tj-meta">10 November 2026 &middot; Al-Kawthar 108:1–3</div>
+      <p>Mad asli, dibaca 2 harakat.</p>
+    <p class="tj-contoh">Contoh: إِنَّا (ayat 1), شَانِئَكَ (ayat 3).</p>
+      <p class="tj-link"><span class="tj-catatan">Halaman bedah kata hari itu belum diterbitkan sebagai HTML — bacaan tercatat di log harian.</span></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">8</div>
+    <div class="tj-isi">
+      <h2>Mad Wajib Muttasil</h2>
+      <div class="tj-meta">11 November 2026 &middot; An-Nasr 110:1–3</div>
+      <p>Mad bertemu hamzah dalam satu kata, dibaca 4–5 harakat.</p>
+    <p class="tj-contoh">Contoh: جَاءَ (ayat 1).</p>
+      <p class="tj-link"><span class="tj-catatan">Halaman bedah kata hari itu belum diterbitkan sebagai HTML — bacaan tercatat di log harian.</span></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">9</div>
+    <div class="tj-isi">
+      <h2>Mad Jaiz Munfasil</h2>
+      <div class="tj-meta">12 November 2026 &middot; Al-Kafirun 109:1–6</div>
+      <p>Mad bertemu hamzah di kata berikutnya, dibaca 2/4/5 harakat.</p>
+    <p class="tj-contoh">Contoh: لَا أَعْبُدُ (ayat 2), وَلَا أَنْتُمْ (ayat 3 &amp; 5), يَا أَيُّهَا (ayat 1).</p>
+      <p class="tj-link"><span class="tj-catatan">Halaman bedah kata hari itu belum diterbitkan sebagai HTML — bacaan tercatat di log harian.</span></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">10</div>
+    <div class="tj-isi">
+      <h2>Qalqalah Kubra saat Waqaf</h2>
+      <div class="tj-meta">13 November 2026 &middot; Al-Falaq 113:1–5</div>
+      <p>Huruf qalqalah di akhir kata saat berhenti dibaca dengan pantulan kuat.</p>
+    <p class="tj-contoh">Contoh: الْفَلَقْ، خَلَقْ، وَقَبْ، الْعُقَدْ، حَسَدْ.</p>
+      <p class="tj-link"><span class="tj-catatan">Halaman bedah kata hari itu belum diterbitkan sebagai HTML — bacaan tercatat di log harian.</span></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">11</div>
+    <div class="tj-isi">
+      <h2>Lam Jalalah</h2>
+      <div class="tj-meta">14 November 2026 &middot; Al-Bayyinah 98:5</div>
+      <p>Lam pada lafaz Allah dibaca tebal (tafkhim) bila huruf sebelumnya berbaris dammah, dan tipis (tarqiq) bila kasrah.</p>
+    <p class="tj-contoh">Contoh: Tafkhim: لِيَعْبُدُوا اللَّهَ — dammah sebelumnya. Tarqiq: بِسْمِ اللَّهِ.</p>
+      <p class="tj-link"><span class="tj-catatan">Halaman bedah kata hari itu belum diterbitkan sebagai HTML — bacaan tercatat di log harian.</span></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">12</div>
+    <div class="tj-isi">
+      <h2>Mad Lazim Kalimi Mutsaqqal</h2>
+      <div class="tj-meta">15 November 2026 &middot; Ad-Dhuha 93:1–11</div>
+      <p>Mad bertemu huruf bertasydid dalam satu kata, dibaca 6 harakat.</p>
+    <p class="tj-contoh">Contoh: ضَالًّا (ayat 7).</p>
+      <p class="tj-link"><span class="tj-catatan">Halaman bedah kata hari itu belum diterbitkan sebagai HTML — bacaan tercatat di log harian.</span></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">13</div>
+    <div class="tj-isi">
+      <h2>Ghunnah</h2>
+      <div class="tj-meta">16 November 2026 &middot; An-Nas 114:1–6</div>
+      <p>Nun dan mim bertasydid dibaca dengan dengung 2 harakat.</p>
+    <p class="tj-contoh">Contoh: النَّاسِ، الْخَنَّاسِ، الْجِنَّةِ.</p>
+      <p class="tj-link"><span class="tj-catatan">Halaman bedah kata hari itu belum diterbitkan sebagai HTML — bacaan tercatat di log harian.</span></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">14</div>
+    <div class="tj-isi">
+      <h2>Mad 'Arid Lissukun</h2>
+      <div class="tj-meta">17 November 2026 &middot; Al-Fil 105:1–5</div>
+      <p>Mad thabi'i di akhir ayat saat waqaf, boleh dibaca 2/4/6 harakat.</p>
+    <p class="tj-contoh">Contoh: الْفِيلِ، تَضْلِيلٍ، أَبَابِيلَ، سِجِّيلٍ، مَّأْكُولٍ.</p>
+      <p class="tj-link"><span class="tj-catatan">Halaman bedah kata hari itu belum diterbitkan sebagai HTML — bacaan tercatat di log harian.</span></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">15</div>
+    <div class="tj-isi">
+      <h2>Mad Badal</h2>
+      <div class="tj-meta">18 November 2026 &middot; Al-'Asr 103:1–3</div>
+      <p>Hamzah bertemu alif mad, dibaca 2 harakat.</p>
+    <p class="tj-contoh">Contoh: آمَنُوا (ayat 3).</p>
+      <p class="tj-link"><span class="tj-catatan">Halaman bedah kata hari itu belum diterbitkan sebagai HTML — bacaan tercatat di log harian.</span></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">16</div>
+    <div class="tj-isi">
+      <h2>Alif Lam Syamsiyah</h2>
+      <div class="tj-meta">19 November 2026 &middot; At-Takatsur 102:1–8</div>
+      <p>Lam pada ال tidak dibaca; huruf setelahnya bertasydid.</p>
+    <p class="tj-contoh">Contoh: التَّكَاثُرُ (ayat 1), النَّعِيمِ (ayat 8). Bandingkan qamariyah: الْمَقَابِرَ، الْجَحِيمَ.</p>
+      <p class="tj-link"><span class="tj-catatan">Halaman bedah kata hari itu belum diterbitkan sebagai HTML — bacaan tercatat di log harian.</span></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">17</div>
+    <div class="tj-isi">
+      <h2>Mad Iwad</h2>
+      <div class="tj-meta">20 November 2026 &middot; Al-'Adiyat 100:1–5</div>
+      <p>Tanwin fathah di akhir kata saat waqaf berubah menjadi alif, dibaca 2 harakat.</p>
+    <p class="tj-contoh">Contoh: ضَبْحًا، قَدْحًا، صُبْحًا، نَقْعًا، جَمْعًا.</p>
+      <p class="tj-link"><span class="tj-catatan">Halaman bedah kata hari itu belum diterbitkan sebagai HTML — bacaan tercatat di log harian.</span></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">18</div>
+    <div class="tj-isi">
+      <h2>Idgham Mitslain / Idgham Syafawi</h2>
+      <div class="tj-meta">21 November 2026 &middot; Al-Qadr 97:1–5</div>
+      <p>Mim sukun bertemu mim dilebur dengan dengung.</p>
+    <p class="tj-contoh">Contoh: رَبِّهِمْ مِنْ (ayat 4).</p>
+      <p class="tj-link"><span class="tj-catatan">Halaman bedah kata hari itu belum diterbitkan sebagai HTML — bacaan tercatat di log harian.</span></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">19</div>
+    <div class="tj-isi">
+      <h2>Mad Shilah Thawilah</h2>
+      <div class="tj-meta">22 November 2026 &middot; At-Tin 95:1–8</div>
+      <p>Ha dhamir bertemu hamzah, dibaca 4–5 harakat.</p>
+    <p class="tj-contoh">Contoh: رَدَدْنَاهُ أَسْفَلَ (ayat 5).</p>
+      <p class="tj-link"><span class="tj-catatan">Halaman bedah kata hari itu belum diterbitkan sebagai HTML — bacaan tercatat di log harian.</span></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">20</div>
+    <div class="tj-isi">
+      <h2>Mad Shilah Qashirah</h2>
+      <div class="tj-meta">23 November 2026 &middot; Asy-Syams 91:1–10</div>
+      <p>Ha dhamir bertemu huruf selain hamzah, dibaca 2 harakat.</p>
+    <p class="tj-contoh">Contoh: فَأَلْهَمَهَا فُجُورَهَا (ayat 8).</p>
+      <p class="tj-link"><span class="tj-catatan">Halaman bedah kata hari itu belum diterbitkan sebagai HTML — bacaan tercatat di log harian.</span></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">21</div>
+    <div class="tj-isi">
+      <h2>Mad Lin</h2>
+      <div class="tj-meta">24 November 2026 &middot; Al-Lail 92:1–7</div>
+      <p>Waw atau ya sukun setelah fathah saat waqaf, dibaca 2/4/6 harakat.</p>
+    <p class="tj-contoh">Contoh: وَاللَّيْلِ (ayat 1), سَعْيَكُمْ (ayat 4).</p>
+      <p class="tj-link"><span class="tj-catatan">Halaman bedah kata hari itu belum diterbitkan sebagai HTML — bacaan tercatat di log harian.</span></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">22</div>
+    <div class="tj-isi">
+      <h2>Ikhfa Syafawi</h2>
+      <div class="tj-meta">25 November 2026 &middot; Al-Ghashiyah 88:21–26</div>
+      <p>Mim sukun bertemu ba dibaca samar dengan dengung.</p>
+    <p class="tj-contoh">Contoh: عَلَيْهِم بِمُصَيْطِرٍ (ayat 22).</p>
+      <p class="tj-link"><span class="tj-catatan">Halaman bedah kata hari itu belum diterbitkan sebagai HTML — bacaan tercatat di log harian.</span></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">23</div>
+    <div class="tj-isi">
+      <h2>Hukum Ra: Tafkhim &amp; Tarqiq</h2>
+      <div class="tj-meta">26 November 2026 &middot; Al-Fajr 89:27–30</div>
+      <p>Ra dibaca tebal bila berbaris fathah/dammah, dan tipis bila berbaris kasrah.</p>
+    <p class="tj-contoh">Contoh: رَبِّكِ (ayat 28, tarqiq), رَاضِيَةً &amp; مَّرْضِيَّةً (ayat 28, tafkhim).</p>
+      <p class="tj-link"><span class="tj-catatan">Halaman bedah kata hari itu belum diterbitkan sebagai HTML — bacaan tercatat di log harian.</span></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">24</div>
+    <div class="tj-isi">
+      <h2>Saktah</h2>
+      <div class="tj-meta">27 November 2026 &middot; Al-Kahf 18:1–2</div>
+      <p>Berhenti sejenak tanpa mengambil napas.</p>
+    <p class="tj-contoh">Contoh: عِوَجًا ۜ قَيِّمًا.</p>
+      <p class="tj-link"><span class="tj-catatan">Halaman bedah kata hari itu belum diterbitkan sebagai HTML — bacaan tercatat di log harian.</span></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">25</div>
+    <div class="tj-isi">
+      <h2>Qalqalah Sughra</h2>
+      <div class="tj-meta">28 November 2026 &middot; Al-'Alaq 96:1–5</div>
+      <p>Huruf qalqalah sukun di tengah kata dibaca dengan pantulan ringan.</p>
+    <p class="tj-contoh">Contoh: اقْرَأْ (ayat 1 &amp; 3).</p>
+      <p class="tj-link"><span class="tj-catatan">Halaman bedah kata hari itu belum diterbitkan sebagai HTML — bacaan tercatat di log harian.</span></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">26</div>
+    <div class="tj-isi">
+      <h2>Hamzah Washal</h2>
+      <div class="tj-meta">29 November 2026 &middot; At-Tariq 86:1–10</div>
+      <p>Hamzah pada ال dilewati saat sambung, dibaca saat memulai dari kata itu.</p>
+    <p class="tj-contoh">Contoh: وَالسَّمَاءِ، الطَّارِقُ، النَّجْمُ. Bandingkan hamzah qatha': الْإِنسَانُ (ayat 5).</p>
+      <p class="tj-link"><span class="tj-catatan">Halaman bedah kata hari itu belum diterbitkan sebagai HTML — bacaan tercatat di log harian.</span></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">27</div>
+    <div class="tj-isi">
+      <h2>Alif Lam Qamariyah</h2>
+      <div class="tj-meta">30 November 2026 &middot; Al-A'la 87:1–5</div>
+      <p>Lam pada ال dibaca jelas saat bertemu huruf qamariyah.</p>
+    <p class="tj-contoh">Contoh: الْأَعْلَىٰ (ayat 1), الْمَرْعَىٰ (ayat 4).</p>
+      <p class="tj-link"><span class="tj-catatan">Halaman bedah kata hari itu belum diterbitkan sebagai HTML — bacaan tercatat di log harian.</span></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">28</div>
+    <div class="tj-isi">
+      <h2>Mad Lazim Harfi Mukhaffaf</h2>
+      <div class="tj-meta">1 Desember 2026 &middot; Yasin 36:1–5</div>
+      <p>Huruf muqatha'ah dibaca 6 harakat.</p>
+    <p class="tj-contoh">Contoh: يسٓ — huruf س dibaca 6 harakat.</p>
+      <p class="tj-link"><a class="tj-tautan" href="bedah-kata-2026-12-01.html">Buka halaman bedah kata 1 Desember 2026 &rarr;</a></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">29</div>
+    <div class="tj-isi">
+      <h2>Izhar Mutlaq</h2>
+      <div class="tj-meta">2 Desember 2026 &middot; Al-Mulk 67:1–5</div>
+      <p>Nun sukun bertemu ya dalam satu kata dibaca jelas, tanpa idgham.</p>
+    <p class="tj-contoh">Contoh: ٱلدُّنْيَا (ayat 5).</p>
+      <p class="tj-link"><a class="tj-tautan" href="bedah-kata-2026-12-02.html">Buka halaman bedah kata 2 Desember 2026 &rarr;</a></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">30</div>
+    <div class="tj-isi">
+      <h2>Mad Lazim Harfi Mutsaqqal</h2>
+      <div class="tj-meta">3 Desember 2026 &middot; Al-Baqarah 2:1–5</div>
+      <p>Huruf muqatha'ah dibaca 6 harakat.</p>
+    <p class="tj-contoh">Contoh: الٓمٓ (ayat 1).</p>
+      <p class="tj-link"><a class="tj-tautan" href="bedah-kata-2026-12-03.html">Buka halaman bedah kata 3 Desember 2026 &rarr;</a></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">31</div>
+    <div class="tj-isi">
+      <h2>Idgham Mutamatsilain</h2>
+      <div class="tj-meta">4 Desember 2026 &middot; Al-Kahf 18:1–5</div>
+      <p>Dua huruf yang sama bertemu; huruf pertama dilebur tanpa dengung.</p>
+    <p class="tj-contoh">Contoh: وَلَمْ يَجْعَل لَّهُ (ayat 1) — lam + lam dilebur tanpa dengung.</p>
+      <p class="tj-link"><a class="tj-tautan" href="bedah-kata-2026-12-04.html">Buka halaman bedah kata 4 Desember 2026 &rarr;</a></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">32</div>
+    <div class="tj-isi">
+      <h2>Idgham Mutajanisain</h2>
+      <div class="tj-meta">5 Desember 2026 &middot; Al-Baqarah 2:256–257</div>
+      <p>Dua huruf satu makhraj bertemu; huruf pertama dilebur tanpa dengung.</p>
+    <p class="tj-contoh">Contoh: قَد تَّبَيَّنَ (ayat 256) — dal + ta dilebur tanpa dengung.</p>
+      <p class="tj-link"><a class="tj-tautan" href="bedah-kata-2026-12-05.html">Buka halaman bedah kata 5 Desember 2026 &rarr;</a></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">33</div>
+    <div class="tj-isi">
+      <h2>Idgham Mutaqaribain</h2>
+      <div class="tj-meta">6 Desember 2026 &middot; Al-Isra' 17:79–81</div>
+      <p>Dua huruf yang makhrajnya berdekatan bertemu; huruf pertama dilebur tanpa dengung.</p>
+    <p class="tj-contoh">Contoh: وَقُل رَّبِّ (ayat 80) — lam + ra dilebur tanpa dengung.</p>
+      <p class="tj-link"><a class="tj-tautan" href="bedah-kata-2026-12-06.html">Buka halaman bedah kata 6 Desember 2026 &rarr;</a></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">34</div>
+    <div class="tj-isi">
+      <h2>Mad Farq</h2>
+      <div class="tj-meta">7 Desember 2026 &middot; An-Naml 27:59–63</div>
+      <p>Hamzah istifham bertemu hamzah washal pada ال, dibaca 6 harakat.</p>
+    <p class="tj-contoh">Contoh: ءَآللَّهُ (ayat 59).</p>
+      <p class="tj-link"><a class="tj-tautan" href="bedah-kata-2026-12-07.html">Buka halaman bedah kata 7 Desember 2026 &rarr;</a></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">35</div>
+    <div class="tj-isi">
+      <h2>Ha Saktah</h2>
+      <div class="tj-meta">8 Desember 2026 &middot; Al-Haqqah 69:19–24</div>
+      <p>Ha bersukun di ujung kata dibaca jelas.</p>
+    <p class="tj-contoh">Contoh: كِتَـٰبِيَهْ (ayat 19), حِسَابِيَهْ (ayat 20).</p>
+      <p class="tj-link"><a class="tj-tautan" href="bedah-kata-2026-12-08.html">Buka halaman bedah kata 8 Desember 2026 &rarr;</a></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">36</div>
+    <div class="tj-isi">
+      <h2>Mad Tamkin</h2>
+      <div class="tj-meta">9 Desember 2026 &middot; Al-Mutaffifin 83:18–22</div>
+      <p>Ya mad setelah ya bertasydid dibaca jelas 2 harakat.</p>
+    <p class="tj-contoh">Contoh: عِلِّيِّينَ (ayat 18).</p>
+      <p class="tj-link"><a class="tj-tautan" href="bedah-kata-2026-12-09.html">Buka halaman bedah kata 9 Desember 2026 &rarr;</a></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">37</div>
+    <div class="tj-isi">
+      <h2>Tafkhim Huruf Isti'la</h2>
+      <div class="tj-meta">10 Desember 2026 &middot; Al-Qasas 28:22–24</div>
+      <p>Huruf خص ضغط قظ selalu dibaca tebal, pangkal lidah terangkat.</p>
+    <p class="tj-contoh">Contoh: خَيْرٍ، فَسَقَىٰ، الظِّلِّ، يُصْدِرَ، يَسْقُونَ.</p>
+      <p class="tj-link"><a class="tj-tautan" href="bedah-kata-2026-12-10.html">Buka halaman bedah kata 10 Desember 2026 &rarr;</a></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">38</div>
+    <div class="tj-isi">
+      <h2>Huruf Istifal Dibaca Tipis</h2>
+      <div class="tj-meta">11 Desember 2026 &middot; Al-Kahf 18:6–10</div>
+      <p>Huruf selain isti'la dibaca tipis.</p>
+    <p class="tj-contoh">Contoh: حَسِبْتَ (ayat 9, sin tipis) vs أَصْحَٰبَ (shad tebal); أَسَفًا (ayat 6), زِينَةً (ayat 7).</p>
+      <p class="tj-link"><a class="tj-tautan" href="bedah-kata-2026-12-11.html">Buka halaman bedah kata 11 Desember 2026 &rarr;</a></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">39</div>
+    <div class="tj-isi">
+      <h2>Sifat Hams</h2>
+      <div class="tj-meta">12 Desember 2026 &middot; Al-Isra' 17:23–24</div>
+      <p>Huruf فحثه شخص سكت diucapkan dengan napas yang mengalir terdengar.</p>
+    <p class="tj-contoh">Contoh: إِحْسَانًا (ayat 23), وَٱخْفِضْ (ayat 24), أُفٍّ (ayat 23).</p>
+      <p class="tj-link"><a class="tj-tautan" href="bedah-kata-2026-12-12.html">Buka halaman bedah kata 12 Desember 2026 &rarr;</a></p>
+    </div>
+  </article>
+  <article class="tj">
+    <div class="tj-no">40</div>
+    <div class="tj-isi">
+      <h2>Sifat Jahr</h2>
+      <div class="tj-meta">13 Desember 2026 &middot; Ar-Ra'd 13:28–29</div>
+      <p>Lawan hams: suara tertahan dan pita suara bergetar jelas saat huruf diucapkan.</p>
+    <p class="tj-contoh">Contoh: بِذِكْرِ (ayat 28, dzal jahr), قُلُوبُهُم (qaf), تَطْمَئِنُّ (tha).</p>
+      <p class="tj-link"><a class="tj-tautan" href="bedah-kata-2026-12-13.html">Buka halaman bedah kata 13 Desember 2026 &rarr;</a></p>
+    </div>
+  </article>
+
+  <div class="kembali-wrap"><a class="kembali" href="index.html">&larr; Kembali ke Beranda</a></div>
+
+  <footer>Teks Arab dan terjemahan ayat dari quran.com (terjemahan Kemenag RI).<div style="border-top:1px solid rgba(125,116,102,.25); margin-top:14px; padding-top:12px; font-size:13px; color:#a29885; text-align:center;">&copy; 2026 Al-Quran Daily &middot; Dibuat oleh Ray Obotz</div></footer>
+</div>
+<nav class="navbawah" aria-label="Navigasi utama">
+  <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Beranda</a>
+  <a href="bedah-kata-2026-12-13.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>Bedah Kata</a>
+  <a href="hafalan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>Hafalan</a>
+  <a href="tajwid.html" class="aktif" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>Peta Tajwid</a>
+  <a href="simpanan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>Simpanan</a>
+</nav>
+</body>
+</html>
