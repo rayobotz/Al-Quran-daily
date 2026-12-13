@@ -40,12 +40,10 @@
   .hero .card .arab { font-size:23px; }
   .tombol-baca { display:block; text-align:center; background:#4a7a63; color:#fff9f0; font-weight:800; font-size:17px; padding:15px; border-radius:16px; text-decoration:none; margin-top:12px; box-shadow:0 3px 12px rgba(74,122,99,.28); }
   .tombol-baca:active { background:#3a5f4b; }
-  /* BAGIAN 2 — BARIS IKON RUANGAN (13 Des 2026): 5 ruangan, satu baris ringkas */
-  .ikon-ruangan { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; background:#ffffff; border:1px solid rgba(125,116,102,.16); border-radius:20px; padding:14px 6px 12px; box-shadow:0 2px 14px rgba(59,54,45,.05); margin-bottom:10px; }
-  .ikon-ruangan a { display:flex; flex-direction:column; align-items:center; gap:6px; text-decoration:none; color:#7d7466; font-size:11.5px; font-weight:700; line-height:1.25; text-align:center; padding:4px 2px; min-width:0; }
-  .ikon-ruangan a svg { width:26px; height:26px; color:#3a5f4b; flex:none; }
-  .ikon-ruangan a:active { color:#3a5f4b; }
-  /* BAGIAN 3 — TAUTAN TIPIS: pintu ringkas ke halaman yang tidak masuk 2 bagian di atas */
+  /* TOMBOL ILMU PAGI (13 Des 2026): aksi kedua di bawah tombol utama — gaya sekunder (garis), bukan duplikat bilah bawah */
+  .tombol-ilmu { display:block; text-align:center; background:#ffffff; color:#3a5f4b; font-weight:800; font-size:16px; padding:13px; border-radius:16px; text-decoration:none; margin-top:10px; border:1.5px solid rgba(74,122,99,.55); box-shadow:0 2px 8px rgba(59,54,45,.05); }
+  .tombol-ilmu:active { background:rgba(74,122,99,.10); }
+  /* BAGIAN 2 — TAUTAN TIPIS: pintu ringkas ke halaman yang tidak masuk bagian di atas */
   .tautan-tipis { text-align:center; font-size:13px; color:#a89d85; margin-bottom:4px; }
   .tautan-tipis a { color:#7d7466; text-decoration:none; font-weight:700; }
   .tautan-tipis a:hover { text-decoration:underline; }
@@ -145,27 +143,19 @@
     <p class="tagline">Satu ayat setiap hari, dipahami kata per kata.</p>
   </header>
 
-  <!-- BAGIAN 1 — HERO HARI INI: cron mengganti SELURUH kartu di antara dua penanda ini dengan entri harian terbaru (pola: a.card + span.lencana 'Hari Ini' + .surah/.desc/.arab). Tombol 'Mulai Membaca' di LUAR penanda (href disinkronkan JS dari kartu hero) supaya tidak ikut terganti saat kartu diganti. -->
+  <!-- BAGIAN 1 — HERO HARI INI: cron mengganti SELURUH kartu di antara dua penanda ini dengan entri harian terbaru (pola: div.card.hero + data-href + span.lencana 'Hari Ini' + .surah/.desc/.arab — kartu BUKAN tautan, hanya pajangan). Dua tombol di LUAR penanda — 'Mulai Membaca' dan 'Ilmu Pagi' (href keduanya disinkronkan JS dari kartu hero) — supaya tidak ikut terganti saat kartu diganti. -->
   <section class="hero" aria-label="Bacaan hari ini">
   <!-- HARI-INI-MULAI -->
-  <a class="card" href="bedah-kata-2026-12-13.html">
+  <div class="card hero" data-href="bedah-kata-2026-12-13.html">
     <span class="lencana">Hari Ini</span>
     <div class="surah">13 Desember 2026 — Surah Ar-Ra'd ayat 28–29</div>
     <div class="desc">Hati menjadi tenteram dengan mengingat Allah. Tadabbur kata: ٱلَّذِينَ · ءَامَنُوا۟ · وَتَطْمَئِنُّ · قُلُوبُهُم · بِذِكْرِ · ٱللَّهِ ۗ · أَلَا · بِذِكْرِ · …</div>
     <div class="arab">ٱلَّذِينَ ءَامَنُوا۟ وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ ٱللَّهِ ۗ أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ …</div>
-  </a>
+  </div>
   <!-- HARI-INI-SELESAI -->
   <a class="tombol-baca" id="tombolBaca" href="bedah-kata-2026-12-13.html">Mulai Membaca &rarr;</a>
+  <a class="tombol-ilmu" id="tombolIlmu" href="ilmu-2026-12-13.html">Ilmu Pagi &rarr;</a>
   </section>
-
-  <!-- BAGIAN 2 — BARIS IKON RUANGAN: 5 ruangan dalam satu baris ringkas (bukan kartu-kartu besar). href Bedah Kata & Ilmu Pagi disinkronkan JS dari kartu hero (tanggal yang sama); tiga lainnya statis. -->
-  <nav class="ikon-ruangan" aria-label="Ruangan">
-    <a id="ikonBedah" href="bedah-kata-2026-12-13.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>Tadabbur Kata</a>
-    <a href="hafalan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>Hafalan</a>
-    <a href="tajwid.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>Peta Tajwid</a>
-    <a href="simpanan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>Simpanan</a>
-    <a id="ikonIlmu" href="ilmu-2026-12-13.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>Ilmu Pagi</a>
-  </nav>
 
   <!-- BAGIAN 3 — TAUTAN TIPIS: Asmaul Husna, Histori, Kategori — halamannya tetap utuh, hanya pintunya yang ringkas. -->
   <p class="tautan-tipis"><a href="asmaul-husna.html">Asmaul Husna</a> &middot; <a href="histori.html">Histori Bacaan</a> &middot; <a href="kategori.html">Kategori Kehidupan</a></p>
@@ -173,15 +163,14 @@
   <footer>Teks Arab dan terjemahan ayat dari quran.com (terjemahan Kemenag RI).<div style="border-top:1px solid rgba(125,116,102,.25); margin-top:14px; padding-top:12px; font-size:13px; color:#a29885; text-align:center;">&copy; 2026 Al-Quran Daily &middot; Dibuat oleh Ray Obotz</div></footer>
 </div>
 <script>
-  /* SINKRON TANGGAL (13 Des 2026): kartu hero diganti cron tiap pagi; tombol & ikon mengikuti href kartu hero supaya tidak pernah basi. Halaman bedah kata terbuka langsung dalam Mode Story, jadi 'Mulai Membaca' langsung membuka story. */
+  /* SINKRON TANGGAL (13 Des 2026, diperbarui: baris ikon dihapus — hanya tombol & nav yang mengikuti href kartu hero supaya tidak pernah basi. Halaman bedah kata terbuka langsung dalam Mode Story, jadi 'Mulai Membaca' langsung membuka story. */
   (function(){
-    var kartu = document.querySelector('.hero a.card');
+    var kartu = document.querySelector('.hero .card');
     if(!kartu) return;
-    var href = kartu.getAttribute('href');
+    var href = kartu.getAttribute('data-href');
     var baca = document.getElementById('tombolBaca'); if(baca) baca.setAttribute('href', href);
-    var bk = document.getElementById('ikonBedah'); if(bk) bk.setAttribute('href', href);
     var nb = document.getElementById('navBedah'); if(nb) nb.setAttribute('href', href);
-    var ilmu = document.getElementById('ikonIlmu');
+    var ilmu = document.getElementById('tombolIlmu');
     if(ilmu && href.indexOf('bedah-kata-') === 0) ilmu.setAttribute('href', href.replace('bedah-kata-', 'ilmu-'));
   })();
 </script>
