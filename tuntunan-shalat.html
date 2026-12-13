@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tuntunan Bacaan Shalat | Al-Quran Daily</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Nunito',sans-serif; background:#f8f5ec; color:#3b362d; font-size:16.5px; min-height:100vh; padding:28px 16px 118px; }
+  .wrap { max-width:520px; margin:0 auto; }
+  header { text-align:center; margin-bottom:26px; }
+  header .kicker { font-size:12px; letter-spacing:2.5px; font-weight:800; color:#4a7a63; text-transform:uppercase; }
+  header h1 { font-size:25px; font-weight:800; margin-top:6px; line-height:1.35; }
+  header p { font-size:14px; color:#7d7466; margin-top:6px; line-height:1.65; }
+  .card { background:#ffffff; border-radius:24px; padding:26px 20px; box-shadow:0 2px 16px rgba(59,54,45,.055); margin-bottom:20px; }
+  /* BINGKAI TAZHIB (13 Des 2026, Ray — referensi iluminasi mushaf klasik): bingkai iluminasi — garis emas + garis biru tua + garis turquoise tipis di dalam. Motif AMAN: arabesque bunga + bingkai lengkung; motif runcing DILARANG. CSS murni, tanpa gambar. */
+  .bingkai-tazhib { border:1px solid rgba(201,162,90,.9); outline:1px solid rgba(29,58,95,.55); outline-offset:3px; border-radius:14px; background-color:#ffffff; box-shadow:inset 0 0 0 3px #ffffff, inset 0 0 0 4px rgba(42,143,138,.30); padding:14px; }
+  header.bingkai-tazhib { padding:18px 14px; }
+  .card h2 { font-size:18px; font-weight:800; color:#3a5f4b; line-height:1.45; margin-bottom:8px; }
+  .card p { font-size:15.5px; line-height:1.75; color:#3b362d; }
+  .card p + p { margin-top:10px; }
+  .lbl { display:block; font-size:11.5px; letter-spacing:1.5px; font-weight:800; color:#4a7a63; text-transform:uppercase; margin-bottom:10px; }
+
+  /* PITA TAZHIB (kanonik, 13 Des 2026) — salin persis dari snippet kanonik; jangan membuat varian pola baru. */
+  .pita-tazhib { text-align:center; margin:0 0 16px; }
+  .pita-tazhib svg { width:min(100%,340px); height:26px; display:inline-block; }
+
+  /* Kemajuan */
+  .kemajuan-bar { height:9px; border-radius:99px; background:#edf2ec; overflow:hidden; margin-top:10px; }
+  .kemajuan-bar i { display:block; height:100%; background:linear-gradient(90deg,#4a7a63,#2a8f8a); border-radius:99px; transition:width .4s ease; }
+  .kemajuan-teks { font-size:14.5px; font-weight:700; color:#3a5f4b; }
+
+  /* Pemilih bacaan */
+  .grup-lbl { font-size:12px; letter-spacing:2px; font-weight:800; color:#4a7a63; text-transform:uppercase; margin:22px 2px 10px; }
+  .potongan { display:block; width:100%; text-align:left; background:#ffffff; border:1px solid rgba(125,116,102,.22); border-radius:18px; padding:16px 18px; margin-bottom:12px; cursor:pointer; font-family:inherit; color:#3b362d; box-shadow:0 2px 10px rgba(59,54,45,.04); text-decoration:none; }
+  .potongan:active { transform:scale(.985); }
+  .potongan .judul { font-size:17px; font-weight:800; color:#3a5f4b; line-height:1.4; }
+  .potongan .tema { font-size:14px; color:#7d7466; line-height:1.6; margin-top:3px; }
+  .potongan .meta { font-size:12.5px; color:#a89d85; margin-top:8px; }
+  .lencana { display:inline-block; font-size:11px; font-weight:800; padding:3px 9px; border-radius:99px; margin-left:6px; vertical-align:1px; }
+  .lencana.pilihan { background:#fdf3e3; color:#96622a; border:1px solid rgba(150,98,42,.35); }
+  .lencana.lancar { background:#e6f2e9; color:#3a5f4b; border:1px solid rgba(74,122,99,.4); }
+
+  /* Latihan */
+  .kata-wrap { direction:rtl; text-align:right; line-height:2.5; margin:6px 0 4px; }
+  .kata { display:inline-block; font-family:'Amiri Quran','Amiri',serif; font-size:30px; line-height:1.9; padding:2px 7px; margin:2px 1px; border:none; border-radius:12px; background:transparent; color:#1d3a5f; cursor:pointer; }
+  .kata:active { background:rgba(74,122,99,.12); }
+  .kata.sembunyi .a { color:transparent; border-bottom:2px dotted #c9a25a; }
+  .kata.sembunyi { background:rgba(201,162,90,.07); }
+  .kata.terbuka-baru { background:rgba(42,143,138,.14); }
+  .petunjuk-mode { font-size:13.5px; color:#7d7466; line-height:1.65; text-align:center; margin-bottom:14px; }
+  .tombol-baris { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:14px 0 6px; }
+  .tombol { font-family:inherit; font-size:14.5px; font-weight:800; padding:11px 18px; border-radius:99px; border:1.5px solid rgba(74,122,99,.45); background:#ffffff; color:#3a5f4b; cursor:pointer; }
+  .tombol:disabled { opacity:.4; cursor:default; }
+  .tombol.utama { background:#3a5f4b; color:#ffffff; border-color:#3a5f4b; }
+  .detail-kata { background:#f8f5ec; border-radius:16px; padding:16px 14px; text-align:center; margin-top:14px; min-height:118px; }
+  .detail-kata .a { font-family:'Amiri Quran','Amiri',serif; font-size:34px; color:#1d3a5f; line-height:1.7; }
+  .detail-kata .t { font-size:14px; color:#7d7466; font-style:italic; margin-top:2px; }
+  .detail-kata .m { font-size:15.5px; font-weight:700; color:#3b362d; margin-top:4px; }
+  .detail-kata .kosong { font-size:14px; color:#a89d85; line-height:1.7; padding-top:22px; }
+  .terjemah-latih { font-size:14px; color:#7d7466; line-height:1.75; text-align:center; margin-top:14px; }
+  .terjemah-latih .lbl-kecil { display:block; font-size:11px; letter-spacing:1.5px; font-weight:800; color:#4a7a63; text-transform:uppercase; margin-bottom:4px; }
+  .lancar-baris { text-align:center; margin-top:18px; }
+
+  .kembali { display:inline-block; text-decoration:none; background:#edf2ec; color:#3a5f4b; font-weight:800; font-size:13.5px; padding:9px 18px; border-radius:999px; }
+  .kembali-wrap { text-align:center; margin-bottom:20px; }
+  footer { text-align:center; font-size:12px; color:#a89d85; line-height:1.7; margin-top:10px; }
+  @keyframes rise { from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+  header, .card, .kembali-wrap, footer { animation:rise .42s cubic-bezier(.22,.61,.36,1) both; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+  }
+</style>
+<style>
+  /* BILAH NAVIGASI BAWAH (13 Des 2026) */
+  .navbawah { position:fixed; left:0; right:0; bottom:0; z-index:60; display:flex; justify-content:space-around; align-items:stretch; background:rgba(255,255,255,.97); border-top:1px solid rgba(125,116,102,.28); box-shadow:0 -2px 14px rgba(59,54,45,.06); padding:6px 4px calc(8px + env(safe-area-inset-bottom, 0px)); }
+  .navbawah a { display:flex; flex-direction:column; align-items:center; gap:3px; flex:1; min-width:0; text-decoration:none; color:#7d7466; font-size:11px; font-weight:700; line-height:1.2; padding:6px 2px 4px; border-radius:12px; }
+  .navbawah a svg { width:22px; height:22px; }
+  .navbawah a.aktif { color:#3a5f4b; background:rgba(74,122,99,.12); }
+</style>
+<style>
+  /* TUNTUNAN SHALAT (13 Des 2026) — kartu potongan, langkah belajar */
+  .potongan-card { background:#ffffff; border-radius:18px; padding:18px 14px; margin-bottom:16px; box-shadow:0 2px 10px rgba(59,54,45,.04); }
+  .potongan-judul { font-size:14px; font-weight:800; color:#1d3a5f; letter-spacing:1px; text-transform:uppercase; margin-bottom:10px; text-align:center; }
+  .langkah { background:#f8f5ec; border-radius:14px; padding:14px 12px; margin-top:14px; }
+  .langkah-judul { font-size:12.5px; font-weight:800; color:#3a5f4b; letter-spacing:1px; text-transform:uppercase; margin:10px 0 8px; }
+  .langkah-judul:first-child { margin-top:0; }
+  .langkah .tombol { width:100%; margin-bottom:6px; }
+  .selesai-potongan { text-align:center; font-size:14px; font-weight:800; color:#3a5f4b; background:#e6f2e9; border-radius:99px; padding:9px 12px; margin-top:10px; }
+  .sumber { background:#f8f5ec; border-radius:14px; padding:12px 14px; font-size:13.5px; color:#7d7466; line-height:1.75; margin-top:12px; }
+  .sumber b { color:#3a5f4b; }
+</style>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+<div class="wrap">
+  <div class="pita-tazhib" aria-hidden="true"><svg viewBox="0 0 520 30" aria-hidden="true"><line x1="16" y1="15" x2="208" y2="15" stroke="#c9a25a" stroke-width="1"/><line x1="312" y1="15" x2="504" y2="15" stroke="#c9a25a" stroke-width="1"/><g transform="translate(150 15) rotate(-25) scale(0.62)"><path d="M0 0 C 5 -9 15 -13 20 -13 C 15 -3 7 1 0 0 Z" fill="#2a8f8a" stroke="#c9a25a" stroke-width="0.7"/></g><g transform="translate(370 15) rotate(205) scale(0.62)"><path d="M0 0 C 5 -9 15 -13 20 -13 C 15 -3 7 1 0 0 Z" fill="#2a8f8a" stroke="#c9a25a" stroke-width="0.7"/></g><circle cx="224" cy="15" r="1.9" fill="#c9a25a"/><circle cx="296" cy="15" r="1.9" fill="#c9a25a"/><circle cx="120" cy="15" r="1.5" fill="#c9a25a"/><circle cx="400" cy="15" r="1.5" fill="#c9a25a"/><path d="M260 3 C 269 9 273 13 273 19 C 273 25 267 28 260 28 C 253 28 247 25 247 19 C 247 13 251 9 260 3 Z" fill="none" stroke="#c9a25a" stroke-width="1.1"/><path d="M260 7 C 266 11 269 14 269 19 C 269 23 264 25 260 25 C 256 25 251 23 251 19 C 251 14 254 11 260 7 Z" fill="none" stroke="#1d3a5f" stroke-width="0.7" opacity="0.7"/><g transform="translate(260 17)"><g transform="rotate(-90.0)"><ellipse cx="0" cy="-3.5" rx="2.0" ry="3.5" fill="#2a8f8a" stroke="#c9a25a" stroke-width="1"/></g><g transform="rotate(-18.0)"><ellipse cx="0" cy="-3.5" rx="2.0" ry="3.5" fill="#2a8f8a" stroke="#c9a25a" stroke-width="1"/></g><g transform="rotate(54.0)"><ellipse cx="0" cy="-3.5" rx="2.0" ry="3.5" fill="#2a8f8a" stroke="#c9a25a" stroke-width="1"/></g><g transform="rotate(126.0)"><ellipse cx="0" cy="-3.5" rx="2.0" ry="3.5" fill="#2a8f8a" stroke="#c9a25a" stroke-width="1"/></g><g transform="rotate(198.0)"><ellipse cx="0" cy="-3.5" rx="2.0" ry="3.5" fill="#2a8f8a" stroke="#c9a25a" stroke-width="1"/></g><circle r="1.8" fill="#e3c98f"/></g></svg></div>
+  <header class="bingkai-tazhib">
+    <div class="kicker">Al-Quran Daily</div>
+    <h1>Tuntunan Bacaan Shalat</h1>
+    <p>Urutan bacaan salat dari niat sampai salam, dipelajari kata per kata. Halaman ini teks saja — tidak ada audio. Pelan-pelan, sampai nempel.</p>
+  </header>
+
+  <!-- ===== PEMILIH BACAAN ===== -->
+  <div id="pilihView">
+    <div class="card bingkai-tazhib">
+      <span class="lbl">Kemajuan Tuntunan Shalat</span>
+      <div class="kemajuan-teks" id="kemajuanTeks">0 dari 11 bacaan lancar</div>
+      <div class="kemajuan-bar"><i id="kemajuanBar" style="width:0%"></i></div>
+      <p style="margin-top:12px;">Pelajari satu bacaan sekali duduk: baca 5&times; sambil melihat, lalu tutup dan baca 5&times; tanpa melihat. Kalau sudah lancar, pakai bacaan itu di salatmu — di situlah ia benar-benar nempel.</p>
+    </div>
+    <div class="card bingkai-tazhib">
+      <span class="lbl">Cara memakai tuntunan ini</span>
+      <p>Bacaan salat itu dasar — diucapkan setiap hari, jadi yang salah akan nempel terus. Karena itu setiap bacaan di sini ditulis sumbernya apa adanya: perawi, kitab, nomor, dan derajat hadis. Kalau satu bacaan ternyata gabungan dari beberapa riwayat, atau ada tambahan yang umum di Indonesia, itu ditulis jujur di halaman bacaannya. Ikuti urutannya dari atas ke bawah, seperti urutan salat. Tidak ada utang, tidak ada ketinggalan.</p>
+    </div>
+    <div class="grup-lbl">Urutan bacaan salat · 12 bagian</div>
+    <div id="daftarBacaan"></div>
+  </div>
+
+  <!-- ===== LATIHAN BACAAN ===== -->
+  <div id="latihView" hidden>
+    <div class="kembali-wrap"><a class="kembali" href="#" id="btnKembali">&larr; Pilih bacaan lain</a></div>
+    <div class="card bingkai-tazhib">
+      <span class="lbl" id="latihLbl">Bagian 1</span>
+      <h2 id="latihJudul">—</h2>
+      <p id="latihTema" style="color:#7d7466;">—</p>
+      <div class="sumber" id="latihSumber"></div>
+      <div id="potonganWrap"></div>
+      <div class="detail-kata" id="detailKata"><div class="kosong">Ketuk kata untuk melihat artinya</div></div>
+      <div class="lancar-baris">
+        <button class="tombol" id="btnLancar" type="button">Tandai sudah lancar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="kembali-wrap"><a class="kembali" href="index.html">&larr; Kembali ke Beranda</a></div>
+
+  <footer>Teks Arab dan terjemahan ditulis dari sumber hadis yang diverifikasi dari sunnah.com — perawi, kitab, nomor, dan derajat ditulis apa adanya. Perbedaan penilaian antar ulama, gabungan riwayat, dan tambahan yang umum di Indonesia ditulis jujur di halaman bacaannya. Lafaz niat bukan dari hadis, melainkan susunan ulama mazhab Syafi'i.<div style="border-top:1px solid rgba(125,116,102,.25); margin-top:14px; padding-top:12px; font-size:13px; color:#a29885; text-align:center;">&copy; 2026 Al-Quran Daily &middot; Dibuat oleh Ray Obotz</div></footer>
+</div>
+<nav class="navbawah" aria-label="Navigasi utama">
+  <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Beranda</a>
+  <a href="bedah-kata-2026-12-13.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>Tadabbur Kata</a>
+  <a href="hafalan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>Hafalan</a>
+  <a href="tajwid.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>Peta Tajwid</a>
+  <a href="simpanan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>Simpanan</a>
+</nav>
+<script>
+/* DATA TUNTUNAN BACAAN SHALAT — 12 bagian menurut urutan salat (13 Des 2026)
+   TEKS SAJA, TANPA AUDIO (keputusan Ray, 13 Des 2026).
+   Setiap bacaan diverifikasi ke sunnah.com pada run ini (perawi + kitab + nomor + derajat);
+   perbedaan penilaian antar ulama, gabungan riwayat, dan tambahan yang umum di Indonesia
+   ditulis jujur di kolom "catatan" tiap bacaan — bukan disembunyikan.
+   Arti per kata ditulis sendiri, diselaraskan dengan terjemahan penuh tiap bacaan.
+   Format: {id, no, judul, kapan, tema, sumber, perawi, derajat, catatan, tj,
+   bagian:[{label, kata:[[arab,translit,arti]]}]}
+   Al-Fatihah (t04) hanya kartu tautan ke alfatihah.html — tidak dihitung dalam kemajuan. */
+const TUNTUNAN_DATA = [
+{"id": "t01", "no": 1, "judul": "Niat", "kapan": "Sebelum takbiratul ihram", "tema": "Niat itu di hati, dihadirkan bersamaan dengan takbiratul ihram. Lafaz di bawah ini diucapkan pelan sesaat sebelum takbir — sunnah menurut mazhab Syafi'i, agar lisan membantu hati.", "sumber": "Susunan ulama mazhab Syafi'i (Minhaj ath-Thalibin hlm. 25; Fathul Mu'in hlm. 92–93) — bukan lafaz dari Nabi", "perawi": "Dasar niat di hati: HR Bukhari 1 dan Muslim 1907 (\"Sesungguhnya setiap amalan tergantung niatnya\")", "derajat": "Lafaz: bukan hadis", "catatan": "Yang menentukan sah adalah niat di hati. Melafalkan niat hukumnya sunnah menurut Syafi'iyah. Bila menjadi imam, tambahkan \"imaman\" sebelum \"lillahi ta'ala\"; bila menjadi makmum, tambahkan \"ma'muman\".", "tj": "", "bagian": [
+{"label": "Subuh · 2 rakaat", "tj": "Aku berniat salat fardu Subuh dua rakaat menghadap kiblat, tunai, karena Allah Ta'ala.", "kata": [["أُصَلِّي", "ushallī", "aku berniat salat"], ["فَرْضَ", "fardha", "fardu"], ["الصُّبْحِ", "ash-shubḥi", "Subuh"], ["رَكْعَتَيْنِ", "rak'ataini", "dua rakaat"], ["مُسْتَقْبِلَ", "mustaqbilal", "menghadap"], ["الْقِبْلَةِ", "al-qiblati", "kiblat"], ["أَدَاءً", "adā'an", "tunai (tepat waktu)"], ["لِلَّهِ", "lillāhi", "karena Allah"], ["تَعَالَى", "ta'ālā", "Mahatinggi"]]},
+{"label": "Dzuhur · 4 rakaat", "tj": "Aku berniat salat fardu Dzuhur empat rakaat menghadap kiblat, tunai, karena Allah Ta'ala.", "kata": [["أُصَلِّي", "ushallī", "aku berniat salat"], ["فَرْضَ", "fardha", "fardu"], ["الظُّهْرِ", "azh-zhuhri", "Dzuhur"], ["أَرْبَعَ", "arba'a", "empat"], ["رَكَعَاتٍ", "raka'ātin", "rakaat"], ["مُسْتَقْبِلَ", "mustaqbilal", "menghadap"], ["الْقِبْلَةِ", "al-qiblati", "kiblat"], ["أَدَاءً", "adā'an", "tunai (tepat waktu)"], ["لِلَّهِ", "lillāhi", "karena Allah"], ["تَعَالَى", "ta'ālā", "Mahatinggi"]]},
+{"label": "Ashar · 4 rakaat", "tj": "Aku berniat salat fardu Ashar empat rakaat menghadap kiblat, tunai, karena Allah Ta'ala.", "kata": [["أُصَلِّي", "ushallī", "aku berniat salat"], ["فَرْضَ", "fardha", "fardu"], ["الْعَصْرِ", "al-'ashri", "Ashar"], ["أَرْبَعَ", "arba'a", "empat"], ["رَكَعَاتٍ", "raka'ātin", "rakaat"], ["مُسْتَقْبِلَ", "mustaqbilal", "menghadap"], ["الْقِبْلَةِ", "al-qiblati", "kiblat"], ["أَدَاءً", "adā'an", "tunai (tepat waktu)"], ["لِلَّهِ", "lillāhi", "karena Allah"], ["تَعَالَى", "ta'ālā", "Mahatinggi"]]},
+{"label": "Maghrib · 3 rakaat", "tj": "Aku berniat salat fardu Maghrib tiga rakaat menghadap kiblat, tunai, karena Allah Ta'ala.", "kata": [["أُصَلِّي", "ushallī", "aku berniat salat"], ["فَرْضَ", "fardha", "fardu"], ["الْمَغْرِبِ", "al-maghribi", "Maghrib"], ["ثَلَاثَ", "tsalātsa", "tiga"], ["رَكَعَاتٍ", "raka'ātin", "rakaat"], ["مُسْتَقْبِلَ", "mustaqbilal", "menghadap"], ["الْقِبْلَةِ", "al-qiblati", "kiblat"], ["أَدَاءً", "adā'an", "tunai (tepat waktu)"], ["لِلَّهِ", "lillāhi", "karena Allah"], ["تَعَالَى", "ta'ālā", "Mahatinggi"]]},
+{"label": "Isya · 4 rakaat", "tj": "Aku berniat salat fardu Isya empat rakaat menghadap kiblat, tunai, karena Allah Ta'ala.", "kata": [["أُصَلِّي", "ushallī", "aku berniat salat"], ["فَرْضَ", "fardha", "fardu"], ["الْعِشَاءِ", "al-'isyā'i", "Isya"], ["أَرْبَعَ", "arba'a", "empat"], ["رَكَعَاتٍ", "raka'ātin", "rakaat"], ["مُسْتَقْبِلَ", "mustaqbilal", "menghadap"], ["الْقِبْلَةِ", "al-qiblati", "kiblat"], ["أَدَاءً", "adā'an", "tunai (tepat waktu)"], ["لِلَّهِ", "lillāhi", "karena Allah"], ["تَعَالَى", "ta'ālā", "Mahatinggi"]]}]},
+{"id": "t02", "no": 2, "judul": "Takbiratul Ihram", "kapan": "Membuka salat", "tema": "Dengan takbir ini salat dimulai — tangan diangkat sejajar bahu atau telinga, lalu ucapkan dengan yakin.", "sumber": "Jami' at-Tirmidhi 238", "perawi": "Abu Sa'id al-Khudri", "derajat": "Hasan (at-Tirmidhi)", "catatan": "Hadisnya: \"Kunci salat adalah bersuci, yang mengharamkannya (memasukinya) adalah takbir, dan yang menghalalkannya (mengakhirinya) adalah salam.\" At-Tirmidhi menilainya hasan; Darussalam menilainya dhaif pada sanad Abu Sa'id, tetapi riwayat Ali tentang hal yang sama dinilai sahih.", "tj": "Allah Mahabesar.", "bagian": [
+{"label": "Takbiratul ihram", "tj": "Allah Mahabesar.", "kata": [["اللَّهُ", "allāhu", "Allah"], ["أَكْبَرُ", "akbaru", "Mahabesar"]]}]},
+{"id": "t03", "no": 3, "judul": "Doa Iftitah", "kapan": "Setelah takbiratul ihram, sebelum Al-Fatihah · rakaat pertama", "tema": "Doa pembuka salat. Dibaca sekali, pelan, sebelum membaca Al-Fatihah.", "sumber": "Sahih Muslim 601 (bagian pertama) + Sahih Muslim 771 (bagian kedua)", "perawi": "Ibnu Umar (bagian pertama) dan Ali ibn Abi Thalib (bagian kedua)", "derajat": "Sahih", "catatan": "Bacaan ini menggabungkan dua riwayat sahih: bagian \"Allahu akbar kabira...\" dari Ibnu Umar (Muslim 601), dan bagian \"wajjahtu wajhiya...\" dari Ali (Muslim 771) — penggabungan ini yang dipakai dalam mazhab Syafi'i. Dalam hadis Muslim 771 lafaznya \"wajjahtu\" tanpa \"inni\"; kata \"inni\" mengikuti ayat QS Al-An'am 6:79, seperti yang umum diajarkan di Indonesia. Hadis 771 selengkapnya berlanjut dengan \"Allahumma antal-malik...\" — bagian itu tidak dimasukkan di sini.", "tj": "Allah Mahabesar, Mahabesar. Segala puji bagi Allah, pujian yang banyak. Mahasuci Allah di waktu pagi dan petang. Sesungguhnya aku menghadapkan wajahku kepada (Allah) yang menciptakan langit dan bumi, dengan lurus dan berserah diri, dan aku bukanlah termasuk orang-orang musyrik. Sesungguhnya salatku, ibadahku, hidupku, dan matiku hanyalah untuk Allah, Tuhan semesta alam. Tidak ada sekutu bagi-Nya, dan dengan itulah aku diperintahkan, dan aku termasuk orang-orang muslim.", "bagian": [
+{"label": "Doa iftitah", "tj": "Allah Mahabesar, Mahabesar. Segala puji bagi Allah, pujian yang banyak. Mahasuci Allah di waktu pagi dan petang. Sesungguhnya aku menghadapkan wajahku kepada (Allah) yang menciptakan langit dan bumi, dengan lurus dan berserah diri, dan aku bukanlah termasuk orang-orang musyrik. Sesungguhnya salatku, ibadahku, hidupku, dan matiku hanyalah untuk Allah, Tuhan semesta alam. Tidak ada sekutu bagi-Nya, dan dengan itulah aku diperintahkan, dan aku termasuk orang-orang muslim.", "kata": [["اللَّهُ", "allāhu", "Allah"], ["أَكْبَرُ", "akbaru", "Mahabesar"], ["كَبِيرًا", "kabīrā", "Mahabesar (sungguh besar)"], ["وَالْحَمْدُ", "wal-ḥamdu", "dan segala puji"], ["لِلَّهِ", "lillāhi", "bagi Allah"], ["كَثِيرًا", "katsīrā", "yang banyak"], ["وَسُبْحَانَ", "wa subḥāna", "dan Mahasuci"], ["اللَّهِ", "allāhi", "Allah"], ["بُكْرَةً", "bukratan", "di pagi hari"], ["وَأَصِيلًا", "wa ashīlā", "dan di petang hari"], ["إِنِّي", "innī", "sesungguhnya aku"], ["وَجَّهْتُ", "wajjahtu", "menghadapkan"], ["وَجْهِيَ", "wajhiya", "wajahku"], ["لِلَّذِي", "lilladhī", "kepada (Allah) yang"], ["فَطَرَ", "fathara", "menciptakan"], ["السَّمَاوَاتِ", "as-samāwāti", "langit"], ["وَالْأَرْضَ", "wal-ardha", "dan bumi"], ["حَنِيفًا", "ḥanīfan", "dengan lurus"], ["مُسْلِمًا", "musliman", "dan berserah diri"], ["وَمَا", "wa mā", "dan aku bukan"], ["أَنَا", "anā", "aku"], ["مِنَ", "minal", "termasuk"], ["الْمُشْرِكِينَ", "al-musyrikīn", "orang-orang musyrik"], ["إِنَّ", "inna", "sesungguhnya"], ["صَلَاتِي", "shalātī", "salatku"], ["وَنُسُكِي", "wa nusukī", "dan ibadahku"], ["وَمَحْيَايَ", "wa maḥyāya", "dan hidupku"], ["وَمَمَاتِي", "wa mamātī", "dan matiku"], ["لِلَّهِ", "lillāhi", "hanyalah untuk Allah"], ["رَبِّ", "rabbi", "Tuhan"], ["الْعَالَمِينَ", "al-'ālamīn", "semesta alam"], ["لَا", "lā", "tidak ada"], ["شَرِيكَ", "syarīka", "sekutu"], ["لَهُ", "lahu", "bagi-Nya"], ["وَبِذَلِكَ", "wa bidhālika", "dan dengan itulah"], ["أُمِرْتُ", "umirtu", "aku diperintahkan"], ["وَأَنَا", "wa anā", "dan aku"], ["مِنَ", "minal", "termasuk"], ["الْمُسْلِمِينَ", "al-muslimīn", "orang-orang muslim"]]}]},
+{"id": "t04", "no": 4, "judul": "Al-Fatihah", "link": true, "href": "alfatihah.html", "kapan": "Setiap rakaat", "tema": "Al-Fatihah sudah ada halamannya sendiri di aplikasi — lengkap dengan audio dan bedah kata per kata. Buka di sana.", "sumber": "QS Al-Fatihah 1:1–7", "perawi": "", "derajat": "", "catatan": "", "tj": "", "bagian": []},
+{"id": "t05", "no": 5, "judul": "Ruku'", "kapan": "Dalam ruku' · dibaca 3 kali", "tema": "Bacaan tasbih saat membungkuk. Tenang dulu (tuma'ninah), baru ucapkan — tiga kali.", "sumber": "Sunan Abi Dawud 870", "perawi": "Uqbah ibn Amir", "derajat": "Diperselisihkan — lihat catatan", "catatan": "Tambahan \"wa bihamdih\" diperselisihkan: Abu Dawud sendiri khawatir tambahan itu tidak terjaga, dan al-Albani menilai sanad riwayat ini dhaif; tetapi al-Albani dalam Sifat Salat an-Nabi menilai lafaz ini sahih, dan Zubair Ali Zai juga menilainya sahih. Lafaz tanpa \"wa bihamdih\" — \"Subhana rabbiyal-'azhim\" — sahih tanpa perselisihan (Sahih Muslim 772; Sunan Abi Dawud 871). Hitungan 3 kali berdasarkan riwayat Hudzaifah (Sunan Ibnu Majah 888; Darussalam dhaif, al-Albani sahih).", "tj": "Mahasuci Tuhanku Yang Mahabesar, dan dengan pujian kepada-Nya. (Dibaca 3 kali.)", "bagian": [
+{"label": "Bacaan ruku' · 3 kali", "tj": "Mahasuci Tuhanku Yang Mahabesar, dan dengan pujian kepada-Nya. (Dibaca 3 kali.)", "kata": [["سُبْحَانَ", "subḥāna", "Mahasuci"], ["رَبِّيَ", "rabbiya", "Tuhanku"], ["الْعَظِيمِ", "al-'azhīm", "Yang Mahabesar"], ["وَبِحَمْدِهِ", "wa biḥamdihi", "dan dengan pujian kepada-Nya"]]}]},
+{"id": "t06", "no": 6, "judul": "I'tidal", "kapan": "Bangkit dari ruku', sebelum sujud", "tema": "Saat bangkit dari ruku', imam mengucapkan \"Sami'allahu liman hamidah\", lalu semua mengucapkan pujian sambil berdiri tegak.", "sumber": "Sahih al-Bukhari 799", "perawi": "Rifa'ah ibn Rafi'", "derajat": "Sahih", "catatan": "Dalam hadis ini, \"Sami'allahu liman hamidah\" diucapkan Nabi saat bangkit dari ruku', lalu seorang makmum mengucapkan \"Rabbana wa lakal hamd, hamdan katsiran thayyiban mubarakan fih\" — dan Nabi membenarkannya. Bentuk pendek \"Rabbana lakal hamd\" saja juga sahih dan paling umum (Sahih al-Bukhari 796).", "tj": "Allah mendengar orang yang memuji-Nya. Ya Tuhan kami, bagi-Mu segala puji — pujian yang banyak, baik, dan diberkahi.", "bagian": [
+{"label": "Bacaan i'tidal", "tj": "Allah mendengar orang yang memuji-Nya. Ya Tuhan kami, bagi-Mu segala puji — pujian yang banyak, baik, dan diberkahi.", "kata": [["سَمِعَ", "sami'a", "mendengar"], ["اللَّهُ", "allāhu", "Allah"], ["لِمَنْ", "liman", "orang yang"], ["حَمِدَهُ", "ḥamidahu", "memuji-Nya"], ["رَبَّنَا", "rabbanā", "Ya Tuhan kami"], ["وَلَكَ", "wa laka", "dan bagi-Mu"], ["الْحَمْدُ", "al-ḥamdu", "segala puji"], ["حَمْدًا", "ḥamdan", "pujian"], ["كَثِيرًا", "katsīrā", "yang banyak"], ["طَيِّبًا", "thayyiban", "yang baik"], ["مُبَارَكًا", "mubārakan", "yang diberkahi"], ["فِيهِ", "fīhi", "di dalamnya"]]}]},
+{"id": "t07", "no": 7, "judul": "Sujud", "kapan": "Dalam sujud · dibaca 3 kali", "tema": "Bacaan tasbih saat sujud — posisi terdekat seorang hamba dengan Tuhannya. Tenang dulu, baru ucapkan — tiga kali.", "sumber": "Sunan Abi Dawud 870", "perawi": "Uqbah ibn Amir", "derajat": "Diperselisihkan — lihat catatan", "catatan": "Tambahan \"wa bihamdih\" diperselisihkan seperti pada bacaan ruku': Abu Dawud sendiri khawatir tambahan itu tidak terjaga, dan al-Albani menilai sanad riwayat ini dhaif; tetapi al-Albani dalam Sifat Salat an-Nabi menilai lafaz ini sahih, dan Zubair Ali Zai juga menilainya sahih. Lafaz tanpa \"wa bihamdih\" — \"Subhana rabbiyal-a'la\" — sahih tanpa perselisihan (Sunan Abi Dawud 871). Hitungan 3 kali berdasarkan riwayat Hudzaifah (Sunan Ibnu Majah 888; Darussalam dhaif, al-Albani sahih).", "tj": "Mahasuci Tuhanku Yang Mahatinggi, dan dengan pujian kepada-Nya. (Dibaca 3 kali.)", "bagian": [
+{"label": "Bacaan sujud · 3 kali", "tj": "Mahasuci Tuhanku Yang Mahatinggi, dan dengan pujian kepada-Nya. (Dibaca 3 kali.)", "kata": [["سُبْحَانَ", "subḥāna", "Mahasuci"], ["رَبِّيَ", "rabbiya", "Tuhanku"], ["الْأَعْلَى", "al-a'lā", "Yang Mahatinggi"], ["وَبِحَمْدِهِ", "wa biḥamdihi", "dan dengan pujian kepada-Nya"]]}]},
+{"id": "t08", "no": 8, "judul": "Duduk antara Dua Sujud", "kapan": "Duduk di antara sujud pertama dan kedua", "tema": "Doa duduk di antara dua sujud — tujuh permintaan sekaligus: ampun, sayang, cukup, angkat, rezeki, petunjuk, sehat, dan maaf.", "sumber": "Sunan Abi Dawud 850; Jami' at-Tirmidhi 284; Sunan Ibnu Majah 898", "perawi": "Ibnu Abbas", "derajat": "Gabungan beberapa riwayat — lihat catatan", "catatan": "Bacaan ini adalah gabungan dari beberapa riwayat yang masing-masing berisi sebagian permintaan: Abu Dawud 850 (lima permintaan, hasan menurut al-Albani), at-Tirmidhi 284 (lima permintaan, Darussalam dhaif), Ibnu Majah 898 (lima permintaan, Darussalam dhaif). Susunan tujuh permintaan dikumpulkan dalam Hisnul Muslim 49. Tambahan \"wa'fu 'anni\" (dan maafkanlah aku) tidak ada dalam riwayat-riwayat itu — ia tambahan yang umum diajarkan di Indonesia. Bacaan terpendek yang sahih tanpa perselisihan: \"Rabbighfirli, Rabbighfirli\" (2 kali) — Sunan Abi Dawud 874, sahih (al-Albani).", "tj": "Ya Tuhanku, ampunilah aku, sayangilah aku, cukupkanlah kekuranganku, angkatlah derajatku, berilah aku rezeki, berilah aku petunjuk, sehatkanlah aku, dan maafkanlah aku.", "bagian": [
+{"label": "Doa duduk antara dua sujud", "tj": "Ya Tuhanku, ampunilah aku, sayangilah aku, cukupkanlah kekuranganku, angkatlah derajatku, berilah aku rezeki, berilah aku petunjuk, sehatkanlah aku, dan maafkanlah aku.", "kata": [["رَبِّ", "rabbi", "Ya Tuhanku"], ["اغْفِرْ", "ighfir", "ampunilah"], ["لِي", "lī", "aku"], ["وَارْحَمْنِي", "warḥamnī", "dan sayangilah aku"], ["وَاجْبُرْنِي", "wajburnī", "dan cukupkanlah kekuranganku"], ["وَارْفَعْنِي", "warfa'nī", "dan angkatlah derajatku"], ["وَارْزُقْنِي", "warzuqnī", "dan berilah aku rezeki"], ["وَاهْدِنِي", "wahdinī", "dan berilah aku petunjuk"], ["وَعَافِنِي", "wa'āfinī", "dan sehatkanlah aku"], ["وَاعْفُ", "wa'fu", "dan maafkanlah"], ["عَنِّي", "'annī", "aku"]]}]},
+{"id": "t09", "no": 9, "judul": "Tasyahud Awal", "kapan": "Duduk setelah 2 rakaat (salat 3–4 rakaat)", "tema": "Tasyahud pertama — diucapkan di duduk setelah dua rakaat, lalu berdiri lagi. Di salat dua rakaat, tasyahud ini yang dipakai (lanjut ke salawat).", "sumber": "Sahih Muslim 403 (pembuka) + Sahih al-Bukhari 831 (penutup)", "perawi": "Ibnu Abbas (pembuka) dan Ibnu Mas'ud (penutup)", "derajat": "Sahih", "catatan": "Perhatian: lafaz \"al-mubarakat\" ini berasal dari riwayat Ibnu Abbas (Sahih Muslim 403), BUKAN Ibnu Mas'ud. Riwayat Ibnu Mas'ud (Sahih al-Bukhari 831; Sahih Muslim 402) berbunyi \"At-tahiyyatu lillahi was-salawatu wat-tayyibat\" — tanpa \"al-mubarakat\" — dan berakhir \"...wa asyhadu anna Muhammadan 'abduhu wa rasuluh\". Bacaan yang umum di Indonesia ini menggabungkan pembuka riwayat Ibnu Abbas dengan penutup riwayat Ibnu Mas'ud; mazhab Syafi'i memakai riwayat Ibnu Abbas.", "tj": "Segala penghormatan yang diberkahi, segala salat, dan segala kebaikan adalah milik Allah. Salam sejahtera atasmu, wahai Nabi, serta rahmat Allah dan berkah-Nya. Salam sejahtera atas kami dan atas hamba-hamba Allah yang saleh. Aku bersaksi bahwa tidak ada tuhan selain Allah, dan aku bersaksi bahwa Muhammad adalah hamba-Nya dan utusan-Nya.", "bagian": [
+{"label": "Tasyahud awal", "tj": "Segala penghormatan yang diberkahi, segala salat, dan segala kebaikan adalah milik Allah. Salam sejahtera atasmu, wahai Nabi, serta rahmat Allah dan berkah-Nya. Salam sejahtera atas kami dan atas hamba-hamba Allah yang saleh. Aku bersaksi bahwa tidak ada tuhan selain Allah, dan aku bersaksi bahwa Muhammad adalah hamba-Nya dan utusan-Nya.", "kata": [["التَّحِيَّاتُ", "at-taḥiyyātu", "segala penghormatan"], ["الْمُبَارَكَاتُ", "al-mubārakātu", "yang diberkahi"], ["الصَّلَوَاتُ", "ash-shalawātu", "segala salat"], ["الطَّيِّبَاتُ", "ath-thayyibātu", "dan segala kebaikan"], ["لِلَّهِ", "lillāhi", "adalah milik Allah"], ["السَّلَامُ", "as-salāmu", "salam sejahtera"], ["عَلَيْكَ", "'alayka", "atasmu"], ["أَيُّهَا", "ayyuhā", "wahai"], ["النَّبِيُّ", "an-nabiyyu", "Nabi"], ["وَرَحْمَةُ", "wa raḥmatu", "serta rahmat"], ["اللَّهِ", "allāhi", "Allah"], ["وَبَرَكَاتُهُ", "wa barakātuhu", "dan berkah-Nya"], ["السَّلَامُ", "as-salāmu", "salam sejahtera"], ["عَلَيْنَا", "'alaynā", "atas kami"], ["وَعَلَى", "wa 'alā", "dan atas"], ["عِبَادِ", "'ibādi", "hamba-hamba"], ["اللَّهِ", "allāhi", "Allah"], ["الصَّالِحِينَ", "ash-shāliḥīn", "yang saleh"], ["أَشْهَدُ", "asyhadu", "aku bersaksi"], ["أَنْ", "an", "bahwa"], ["لَا", "lā", "tidak ada"], ["إِلَهَ", "ilāha", "tuhan"], ["إِلَّا", "illā", "selain"], ["اللَّهُ", "allāhu", "Allah"], ["وَأَشْهَدُ", "wa asyhadu", "dan aku bersaksi"], ["أَنَّ", "anna", "bahwa"], ["مُحَمَّدًا", "muḥammadan", "Muhammad"], ["عَبْدُهُ", "'abduhu", "hamba-Nya"], ["وَرَسُولُهُ", "wa rasūluhu", "dan utusan-Nya"]]}]},
+{"id": "t10", "no": 10, "judul": "Tasyahud Akhir + Salawat", "kapan": "Duduk terakhir, sebelum salam", "tema": "Tasyahud akhir — tasyahud yang sama, dilanjutkan salawat Ibrahimiyyah kepada Nabi, lalu salam.", "sumber": "Sahih al-Bukhari 3370; Sahih Muslim 406 (salawat) + Sahih Muslim 405 (\"fil 'alamin\")", "perawi": "Ka'b ibn Ujrah (salawat) dan Abu Mas'ud al-Ansari (\"fil 'alamin\")", "derajat": "Sahih", "catatan": "\"Sayyidina\" (junjungan kami) adalah tambahan penghormatan yang umum di Indonesia — tidak ada dalam lafaz hadis. \"Fil 'alamin\" (di seluruh alam) berasal dari riwayat Sahih Muslim 405. Dalam hadis, \"innaka hamidun majid\" disebut setelah kedua bagian salawat; versi umum Indonesia yang diajarkan di sini menyebutnya sekali di akhir. Untuk tasyahudnya, lihat catatan di Bagian 9.", "tj": "Segala penghormatan yang diberkahi, segala salat, dan segala kebaikan adalah milik Allah. Salam sejahtera atasmu, wahai Nabi, serta rahmat Allah dan berkah-Nya. Salam sejahtera atas kami dan atas hamba-hamba Allah yang saleh. Aku bersaksi bahwa tidak ada tuhan selain Allah, dan aku bersaksi bahwa Muhammad adalah hamba-Nya dan utusan-Nya. Ya Allah, limpahkanlah salawat kepada junjungan kami Muhammad dan kepada keluarga junjungan kami Muhammad, sebagaimana Engkau limpahkan salawat kepada junjungan kami Ibrahim dan kepada keluarga junjungan kami Ibrahim. Dan berkahilah junjungan kami Muhammad dan keluarga junjungan kami Muhammad, sebagaimana Engkau berkahi junjungan kami Ibrahim dan keluarga junjungan kami Ibrahim di seluruh alam. Sesungguhnya Engkau Maha Terpuji lagi Maha Mulia.", "bagian": [
+{"label": "Tasyahud akhir + salawat", "tj": "Segala penghormatan yang diberkahi, segala salat, dan segala kebaikan adalah milik Allah. Salam sejahtera atasmu, wahai Nabi, serta rahmat Allah dan berkah-Nya. Salam sejahtera atas kami dan atas hamba-hamba Allah yang saleh. Aku bersaksi bahwa tidak ada tuhan selain Allah, dan aku bersaksi bahwa Muhammad adalah hamba-Nya dan utusan-Nya. Ya Allah, limpahkanlah salawat kepada junjungan kami Muhammad dan kepada keluarga junjungan kami Muhammad, sebagaimana Engkau limpahkan salawat kepada junjungan kami Ibrahim dan kepada keluarga junjungan kami Ibrahim. Dan berkahilah junjungan kami Muhammad dan keluarga junjungan kami Muhammad, sebagaimana Engkau berkahi junjungan kami Ibrahim dan keluarga junjungan kami Ibrahim di seluruh alam. Sesungguhnya Engkau Maha Terpuji lagi Maha Mulia.", "kata": [["التَّحِيَّاتُ", "at-taḥiyyātu", "segala penghormatan"], ["الْمُبَارَكَاتُ", "al-mubārakātu", "yang diberkahi"], ["الصَّلَوَاتُ", "ash-shalawātu", "segala salat"], ["الطَّيِّبَاتُ", "ath-thayyibātu", "dan segala kebaikan"], ["لِلَّهِ", "lillāhi", "adalah milik Allah"], ["السَّلَامُ", "as-salāmu", "salam sejahtera"], ["عَلَيْكَ", "'alayka", "atasmu"], ["أَيُّهَا", "ayyuhā", "wahai"], ["النَّبِيُّ", "an-nabiyyu", "Nabi"], ["وَرَحْمَةُ", "wa raḥmatu", "serta rahmat"], ["اللَّهِ", "allāhi", "Allah"], ["وَبَرَكَاتُهُ", "wa barakātuhu", "dan berkah-Nya"], ["السَّلَامُ", "as-salāmu", "salam sejahtera"], ["عَلَيْنَا", "'alaynā", "atas kami"], ["وَعَلَى", "wa 'alā", "dan atas"], ["عِبَادِ", "'ibādi", "hamba-hamba"], ["اللَّهِ", "allāhi", "Allah"], ["الصَّالِحِينَ", "ash-shāliḥīn", "yang saleh"], ["أَشْهَدُ", "asyhadu", "aku bersaksi"], ["أَنْ", "an", "bahwa"], ["لَا", "lā", "tidak ada"], ["إِلَهَ", "ilāha", "tuhan"], ["إِلَّا", "illā", "selain"], ["اللَّهُ", "allāhu", "Allah"], ["وَأَشْهَدُ", "wa asyhadu", "dan aku bersaksi"], ["أَنَّ", "anna", "bahwa"], ["مُحَمَّدًا", "muḥammadan", "Muhammad"], ["عَبْدُهُ", "'abduhu", "hamba-Nya"], ["وَرَسُولُهُ", "wa rasūluhu", "dan utusan-Nya"], ["اللَّهُمَّ", "allāhumma", "Ya Allah"], ["صَلِّ", "shalli", "limpahkanlah salawat"], ["عَلَى", "'alā", "kepada"], ["سَيِّدِنَا", "sayyidinā", "junjungan kami"], ["مُحَمَّدٍ", "muḥammadin", "Muhammad"], ["وَعَلَى", "wa 'alā", "dan kepada"], ["آلِ", "āli", "keluarga"], ["سَيِّدِنَا", "sayyidinā", "junjungan kami"], ["مُحَمَّدٍ", "muḥammadin", "Muhammad"], ["كَمَا", "kamā", "sebagaimana"], ["صَلَّيْتَ", "shallayta", "Engkau limpahkan salawat"], ["عَلَى", "'alā", "kepada"], ["سَيِّدِنَا", "sayyidinā", "junjungan kami"], ["إِبْرَاهِيمَ", "ibrāhīma", "Ibrahim"], ["وَعَلَى", "wa 'alā", "dan kepada"], ["آلِ", "āli", "keluarga"], ["سَيِّدِنَا", "sayyidinā", "junjungan kami"], ["إِبْرَاهِيمَ", "ibrāhīma", "Ibrahim"], ["وَبَارِكْ", "wa bārik", "dan berkahilah"], ["عَلَى", "'alā", "kepada"], ["سَيِّدِنَا", "sayyidinā", "junjungan kami"], ["مُحَمَّدٍ", "muḥammadin", "Muhammad"], ["وَعَلَى", "wa 'alā", "dan kepada"], ["آلِ", "āli", "keluarga"], ["سَيِّدِنَا", "sayyidinā", "junjungan kami"], ["مُحَمَّدٍ", "muḥammadin", "Muhammad"], ["كَمَا", "kamā", "sebagaimana"], ["بَارَكْتَ", "bārakta", "Engkau berkahi"], ["عَلَى", "'alā", "kepada"], ["سَيِّدِنَا", "sayyidinā", "junjungan kami"], ["إِبْرَاهِيمَ", "ibrāhīma", "Ibrahim"], ["وَعَلَى", "wa 'alā", "dan kepada"], ["آلِ", "āli", "keluarga"], ["سَيِّدِنَا", "sayyidinā", "junjungan kami"], ["إِبْرَاهِيمَ", "ibrāhīma", "Ibrahim"], ["فِي", "fī", "di"], ["الْعَالَمِينَ", "al-'ālamīn", "seluruh alam"], ["إِنَّكَ", "innaka", "sesungguhnya Engkau"], ["حَمِيدٌ", "ḥamīdun", "Maha Terpuji"], ["مَجِيدٌ", "majīdun", "lagi Maha Mulia"]]}]},
+{"id": "t11", "no": 11, "judul": "Salam", "kapan": "Mengakhiri salat · ke kanan lalu ke kiri", "tema": "Dengan salam ini salat berakhir. Menoleh ke kanan dulu, lalu ke kiri — masing-masing dengan ucapan yang sama.", "sumber": "Sunan Abi Dawud 996; Sahih Muslim 582", "perawi": "Ibnu Mas'ud (lafaz) dan Sa'd ibn Abi Waqqas (perbuatan)", "derajat": "Sahih", "catatan": "Ibnu Mas'ud meriwayatkan lafaznya: Nabi mengucapkan salam ke kanan dan ke kiri dengan \"Assalamu'alaikum warahmatullah\" sampai terlihat putih pipinya (Abu Dawud 996, sahih menurut al-Albani). Sa'd ibn Abi Waqqas melihat Nabi melakukan hal yang sama (Muslim 582).", "tj": "Salam sejahtera atas kalian, serta rahmat Allah. (Diucapkan ke kanan, lalu ke kiri.)", "bagian": [
+{"label": "Salam · kanan lalu kiri", "tj": "Salam sejahtera atas kalian, serta rahmat Allah. (Diucapkan ke kanan, lalu ke kiri.)", "kata": [["السَّلَامُ", "as-salāmu", "salam sejahtera"], ["عَلَيْكُمْ", "'alaykum", "atas kalian"], ["وَرَحْمَةُ", "wa raḥmatu", "serta rahmat"], ["اللَّهِ", "allāhi", "Allah"]]}]},
+{"id": "t12", "no": 12, "judul": "Doa Qunut Subuh", "kapan": "Khusus Subuh · rakaat kedua setelah iktidal · mazhab Syafi'i", "tema": "Doa qunut — dibaca di rakaat kedua salat Subuh, setelah bangkit dari ruku' (iktidal). Bagian pilihan: hanya untuk yang memakai qunut Subuh.", "sumber": "Sunan Abi Dawud 1425", "perawi": "Al-Hasan ibn Ali", "derajat": "Sahih (al-Albani)", "catatan": "Doa ini diajarkan Nabi kepada cucunya, al-Hasan ibn Ali, untuk qunut Witir; mazhab Syafi'i memakainya juga untuk qunut Subuh (sunah ab'adh, di rakaat kedua setelah iktidal). Riwayat at-Tirmidhi 464 sedikit berbeda — tanpa kalimat \"wa la ya'izzu man 'adait\".", "tj": "Ya Allah, berilah aku petunjuk bersama orang-orang yang telah Engkau beri petunjuk. Berilah aku kesehatan bersama orang-orang yang telah Engkau beri kesehatan. Lindungilah aku bersama orang-orang yang telah Engkau lindungi. Berkahilah apa yang telah Engkau berikan kepadaku. Jagalah aku dari keburukan yang telah Engkau tetapkan. Sesungguhnya Engkau yang menetapkan, dan tidak ada yang menetapkan atas-Mu. Sesungguhnya tidak akan hina orang yang Engkau lindungi, dan tidak akan mulia orang yang Engkau musuhi. Mahasuci Engkau, wahai Tuhan kami, dan Mahatinggi.", "bagian": [
+{"label": "Doa qunut Subuh", "tj": "Ya Allah, berilah aku petunjuk bersama orang-orang yang telah Engkau beri petunjuk. Berilah aku kesehatan bersama orang-orang yang telah Engkau beri kesehatan. Lindungilah aku bersama orang-orang yang telah Engkau lindungi. Berkahilah apa yang telah Engkau berikan kepadaku. Jagalah aku dari keburukan yang telah Engkau tetapkan. Sesungguhnya Engkau yang menetapkan, dan tidak ada yang menetapkan atas-Mu. Sesungguhnya tidak akan hina orang yang Engkau lindungi, dan tidak akan mulia orang yang Engkau musuhi. Mahasuci Engkau, wahai Tuhan kami, dan Mahatinggi.", "kata": [["اللَّهُمَّ", "allāhumma", "Ya Allah"], ["اهْدِنِي", "ihdinī", "berilah aku petunjuk"], ["فِيمَنْ", "fīman", "bersama orang-orang yang"], ["هَدَيْتَ", "hadayta", "telah Engkau beri petunjuk"], ["وَعَافِنِي", "wa 'āfinī", "dan berilah aku kesehatan"], ["فِيمَنْ", "fīman", "bersama orang-orang yang"], ["عَافَيْتَ", "'āfayta", "telah Engkau beri kesehatan"], ["وَتَوَلَّنِي", "wa tawallanī", "dan lindungilah aku"], ["فِيمَنْ", "fīman", "bersama orang-orang yang"], ["تَوَلَّيْتَ", "tawallayta", "telah Engkau lindungi"], ["وَبَارِكْ", "wa bārik", "dan berkahilah"], ["لِي", "lī", "bagiku"], ["فِيمَا", "fīmā", "apa yang"], ["أَعْطَيْتَ", "a'ṭayta", "telah Engkau berikan"], ["وَقِنِي", "wa qinī", "dan jagalah aku"], ["شَرَّ", "syarra", "dari keburukan"], ["مَا", "mā", "apa yang"], ["قَضَيْتَ", "qadhayta", "telah Engkau tetapkan"], ["فَإِنَّكَ", "fa innaka", "sesungguhnya Engkau"], ["تَقْضِي", "taqdhī", "yang menetapkan"], ["وَلَا", "wa lā", "dan tidak ada yang"], ["يُقْضَى", "yuqdhā", "menetapkan"], ["عَلَيْكَ", "'alayka", "atas-Mu"], ["وَإِنَّهُ", "wa innahu", "dan sesungguhnya"], ["لَا", "lā", "tidak akan"], ["يَذِلُّ", "yadhillu", "hina"], ["مَنْ", "man", "orang yang"], ["وَالَيْتَ", "wālayta", "Engkau lindungi"], ["وَلَا", "wa lā", "dan tidak akan"], ["يَعِزُّ", "ya'izzu", "mulia"], ["مَنْ", "man", "orang yang"], ["عَادَيْتَ", "'ādayta", "Engkau musuhi"], ["تَبَارَكْتَ", "tabārakta", "Mahasuci Engkau"], ["رَبَّنَا", "rabbanā", "wahai Tuhan kami"], ["وَتَعَالَيْتَ", "wa ta'ālayta", "dan Mahatinggi"]]}]}
+];
+const KUNCI = 'aqd:tuntunan:v1';
+const TOTAL_LANCAR = TUNTUNAN_DATA.filter(d => !d.link).length; // 11 (Al-Fatihah hanya tautan)
+let simpan = { lancar: {}, pot: {} };
+try { const s = JSON.parse(localStorage.getItem(KUNCI) || '{}'); if (s && typeof s === 'object') simpan = { lancar: s.lancar || {}, pot: s.pot || {} }; } catch (e) {}
+function tulisSimpan() { try { localStorage.setItem(KUNCI, JSON.stringify(simpan)); } catch (e) {} }
+
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+let bacaanAktif = null;
+
+function jumlahLancar() { return TUNTUNAN_DATA.filter(d => !d.link && simpan.lancar[d.id]).length; }
+function muatKemajuan() {
+  const n = jumlahLancar();
+  $('kemajuanTeks').textContent = n + ' dari ' + TOTAL_LANCAR + ' bacaan lancar';
+  $('kemajuanBar').style.width = (n / TOTAL_LANCAR * 100) + '%';
+}
+
+function jumlahKata(d) { return (d.bagian || []).reduce((a, b) => a + b.kata.length, 0); }
+
+function renderPicker() {
+  const daftar = $('daftarBacaan'); daftar.innerHTML = '';
+  TUNTUNAN_DATA.forEach(d => {
+    const lancar = simpan.lancar[d.id];
+    if (d.link) {
+      const a = document.createElement('a');
+      a.className = 'potongan'; a.href = d.href;
+      a.innerHTML = '<div class="judul">Bagian ' + d.no + ' — ' + esc(d.judul) + '<span class="lencana lancar">Buka halaman</span></div>'
+        + '<div class="tema">' + esc(d.tema) + '</div>'
+        + '<div class="meta">' + esc(d.kapan) + ' · ' + esc(d.sumber) + '</div>';
+      daftar.appendChild(a);
+      return;
+    }
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'potongan';
+    b.innerHTML = '<div class="judul">Bagian ' + d.no + ' — ' + esc(d.judul)
+      + (d.id === 't12' ? '<span class="lencana pilihan">Pilihan · Subuh</span>' : '')
+      + (lancar ? '<span class="lencana lancar">Lancar ✓</span>' : '') + '</div>'
+      + '<div class="tema">' + esc(d.tema) + '</div>'
+      + '<div class="meta">' + esc(d.kapan) + ' · ' + jumlahKata(d) + ' kata · ' + esc(d.sumber) + '</div>';
+    b.addEventListener('click', () => bukaBacaan(d.id));
+    daftar.appendChild(b);
+  });
+  muatKemajuan();
+}
+
+function bukaBacaan(id) {
+  bacaanAktif = TUNTUNAN_DATA.find(d => d.id === id);
+  if (!bacaanAktif || bacaanAktif.link) return;
+  $('latihLbl').textContent = 'Bagian ' + bacaanAktif.no + ' · ' + bacaanAktif.kapan;
+  $('latihJudul').textContent = bacaanAktif.judul;
+  $('latihTema').textContent = bacaanAktif.tema;
+  const sb = $('latihSumber');
+  sb.innerHTML = '<b>Sumber:</b> ' + esc(bacaanAktif.sumber)
+    + (bacaanAktif.perawi ? ' — dari ' + esc(bacaanAktif.perawi) : '')
+    + ' · Derajat: ' + esc(bacaanAktif.derajat)
+    + (bacaanAktif.catatan ? '<br>' + esc(bacaanAktif.catatan) : '');
+  segarkanTombolLancar();
+  renderLatihan();
+  $('pilihView').hidden = true;
+  $('latihView').hidden = false;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  resetDetail();
+}
+
+function kembaliKePicker() {
+  bacaanAktif = null;
+  $('latihView').hidden = true;
+  $('pilihView').hidden = false;
+  renderPicker();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function segarkanTombolLancar() {
+  const b = $('btnLancar');
+  const sudah = !!(bacaanAktif && simpan.lancar[bacaanAktif.id]);
+  b.textContent = sudah ? '✓ Sudah lancar — ketuk untuk membatalkan' : 'Tandai sudah lancar';
+}
+
+function renderLatihan() {
+  const d = bacaanAktif;
+  const wrap = $('potonganWrap'); wrap.innerHTML = '';
+  d.bagian.forEach((bg, ci) => {
+    const card = document.createElement('div');
+    card.className = 'potongan-card'; card.dataset.ci = String(ci);
+    let html = '<div class="potongan-judul">' + esc(bg.label) + ' · ' + bg.kata.length + ' kata</div>';
+    html += '<div class="kata-wrap" dir="rtl">'
+      + bg.kata.map(w => '<button type="button" class="kata" data-ci="' + ci + '" data-a="' + esc(w[0]) + '" data-t="' + esc(w[1]) + '" data-m="' + esc(w[2]) + '"><span class="a">' + esc(w[0]) + '</span></button>').join('')
+      + '</div>'
+      + '<div class="terjemah-latih"><span class="lbl-kecil">Arti bacaan</span><span>' + esc(bg.tj) + '</span></div>';
+    const st = (simpan.pot[d.id] && simpan.pot[d.id][ci]) || { baca: 0, tutup: 0 };
+    html += '<div class="langkah">'
+      + '<div class="langkah-judul">Langkah 1 — Baca 5&times; sambil melihat</div>'
+      + '<button type="button" class="tombol hitung" data-ci="' + ci + '" data-jenis="baca">Ketuk setiap selesai membaca · ' + st.baca + '/5</button>'
+      + '<div class="langkah-judul">Langkah 2 — Tutup &amp; baca 5&times;</div>'
+      + '<div class="tombol-baris" style="margin-top:0;">'
+      + '<button type="button" class="tombol" data-ci="' + ci + '" data-jenis="sembunyi">Sembunyikan kata</button>'
+      + '<button type="button" class="tombol hitung" data-ci="' + ci + '" data-jenis="tutup">Bacaan tanpa melihat · ' + st.tutup + '/5</button>'
+      + '</div>'
+      + '<div class="selesai-potongan" data-ci="' + ci + '"' + (st.baca >= 5 && st.tutup >= 5 ? '' : ' hidden') + '>✓ Bagian ini selesai dipelajari — pakai di salatmu.</div>'
+      + '</div>';
+    card.innerHTML = html;
+    wrap.appendChild(card);
+  });
+}
+
+function ambilStatePot(ci) {
+  if (!simpan.pot[bacaanAktif.id]) simpan.pot[bacaanAktif.id] = {};
+  if (!simpan.pot[bacaanAktif.id][ci]) simpan.pot[bacaanAktif.id][ci] = { baca: 0, tutup: 0 };
+  return simpan.pot[bacaanAktif.id][ci];
+}
+
+function segarkanPotongan(ci) {
+  const st = ambilStatePot(ci);
+  const card = document.querySelector('.potongan-card[data-ci="' + ci + '"]');
+  if (!card) return;
+  const hb = card.querySelector('[data-jenis="baca"]');
+  const ht = card.querySelector('[data-jenis="tutup"]');
+  if (hb) hb.textContent = 'Ketuk setiap selesai membaca · ' + st.baca + '/5';
+  if (ht) ht.textContent = 'Bacaan tanpa melihat · ' + st.tutup + '/5';
+  const sl = card.querySelector('.selesai-potongan');
+  if (sl) sl.hidden = !(st.baca >= 5 && st.tutup >= 5);
+  tulisSimpan();
+}
+
+function resetDetail() {
+  $('detailKata').innerHTML = '<div class="kosong">Ketuk kata untuk melihat artinya</div>';
+}
+
+function ketukKata(btn) {
+  const a = btn.dataset.a, t = btn.dataset.t, m = btn.dataset.m;
+  if (btn.classList.contains('sembunyi')) { btn.classList.remove('sembunyi'); btn.classList.add('terbuka-baru'); }
+  $('detailKata').innerHTML = '<div class="a">' + esc(a) + '</div>'
+    + (t ? '<div class="t">' + esc(t) + '</div>' : '')
+    + '<div class="m">' + esc(m) + '</div>';
+}
+
+$('potonganWrap').addEventListener('click', (e) => {
+  const kata = e.target.closest('.kata');
+  if (kata) { ketukKata(kata); return; }
+  const hitung = e.target.closest('.hitung');
+  if (hitung) {
+    const ci = hitung.dataset.ci, jenis = hitung.dataset.jenis;
+    const st = ambilStatePot(ci);
+    st[jenis] = st[jenis] >= 5 ? 0 : st[jenis] + 1;
+    segarkanPotongan(ci);
+    return;
+  }
+  const smb = e.target.closest('[data-jenis="sembunyi"]');
+  if (smb) {
+    const ci = smb.dataset.ci;
+    const card = document.querySelector('.potongan-card[data-ci="' + ci + '"]');
+    const kataBtns = card.querySelectorAll('.kata');
+    const adaTerbuka = card.querySelector('.kata:not(.sembunyi)');
+    kataBtns.forEach(b => { b.classList.remove('terbuka-baru'); if (adaTerbuka) b.classList.add('sembunyi'); else b.classList.remove('sembunyi'); });
+    smb.textContent = adaTerbuka ? 'Buka semua kata' : 'Sembunyikan kata';
+    return;
+  }
+});
+
+$('btnKembali').addEventListener('click', (e) => { e.preventDefault(); kembaliKePicker(); });
+$('btnLancar').addEventListener('click', () => {
+  if (!bacaanAktif) return;
+  if (simpan.lancar[bacaanAktif.id]) delete simpan.lancar[bacaanAktif.id];
+  else simpan.lancar[bacaanAktif.id] = 1;
+  tulisSimpan();
+  segarkanTombolLancar();
+});
+
+renderPicker();
+</script>
+</body>
+</html>
