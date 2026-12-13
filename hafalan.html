@@ -15,9 +15,9 @@
   header h1 { font-size:25px; font-weight:800; margin-top:6px; line-height:1.35; }
   header p { font-size:14px; color:#7d7466; margin-top:6px; line-height:1.65; }
   .card { background:#ffffff; border-radius:24px; padding:26px 20px; box-shadow:0 2px 16px rgba(59,54,45,.055); margin-bottom:20px; }
-  /* BINGKAI MOZAIK (13 Des 2026, Ray): bingkai tipis iluminasi mushaf — garis emas + garis sage + strip jalinan wajik di tepi atas/bawah. Motif AMAN: jalinan wajik/persegi, TANPA motif runcing (dilarang Ray 13 Des 2026). CSS murni, tanpa gambar. */
-  .bingkai-mozaik { border:1px solid rgba(201,162,90,.8); outline:1px solid rgba(74,122,99,.35); outline-offset:3px; border-radius:14px; background-color:#ffffff; background-image:repeating-linear-gradient(45deg, rgba(201,162,90,.30) 0 1px, transparent 1px 12px), repeating-linear-gradient(-45deg, rgba(201,162,90,.30) 0 1px, transparent 1px 12px), repeating-linear-gradient(45deg, rgba(201,162,90,.30) 0 1px, transparent 1px 12px), repeating-linear-gradient(-45deg, rgba(201,162,90,.30) 0 1px, transparent 1px 12px); background-size:100% 8px, 100% 8px, 100% 8px, 100% 8px; background-position:top left, top left, bottom left, bottom left; background-repeat:repeat-x, repeat-x, repeat-x, repeat-x; padding:14px; }
-  header.bingkai-mozaik { padding:18px 14px; }
+  /* BINGKAI TAZHIB (13 Des 2026, Ray — referensi iluminasi mushaf klasik): bingkai iluminasi — garis emas + garis biru tua + garis turquoise tipis di dalam. Motif AMAN: arabesque bunga + bingkai lengkung; motif runcing DILARANG. CSS murni, tanpa gambar. */
+  .bingkai-tazhib { border:1px solid rgba(201,162,90,.9); outline:1px solid rgba(29,58,95,.55); outline-offset:3px; border-radius:14px; background-color:#ffffff; box-shadow:inset 0 0 0 3px #ffffff, inset 0 0 0 4px rgba(42,143,138,.30); padding:14px; }
+  header.bingkai-tazhib { padding:18px 14px; }
   .card h2 { font-size:18px; font-weight:800; color:#3a5f4b; line-height:1.45; margin-bottom:8px; }
   .card p { font-size:15.5px; line-height:1.75; color:#3b362d; }
   .card p + p { margin-top:10px; }
@@ -44,12 +44,12 @@
 </head>
 <body>
 <div class="wrap">
-  <header class="bingkai-mozaik">
+  <header class="bingkai-tazhib">
     <div class="kicker">Al-Quran Daily</div>
     <h1>Mode Hafalan</h1>
     <p>Ruangan latihan menghafal — ayat demi ayat, pelan-pelan.</p>
   </header>
-  <div class="card bingkai-mozaik">
+  <div class="card bingkai-tazhib">
     <span class="lbl">Segera hadir — sedang disiapkan</span>
     <h2>Mode Hafalan</h2>
     <p>Ruangan ini sedang disiapkan. Nanti, di sini kamu bisa berlatih menghafal potongan ayat yang sudah dibaca: ayat disembunyikan satu-satu, kamu menebak bacaannya sebelum dibuka, lalu pengulangan berjarak membantumu mengingatnya lebih lama.</p>
