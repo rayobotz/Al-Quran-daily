@@ -63,7 +63,7 @@
   /* SAMPUL MUSHAF — GERAKAN BUKA (13 Des 2026): overlay intro sekali per sesi; dihapus dari DOM setelah selesai */
   #sampulMushaf { position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center; background:#f8f5ec; cursor:pointer; }
   #sampulMushaf .panggung { perspective:1400px; display:flex; flex-direction:column; align-items:center; gap:22px; }
-  #sampulMushaf .buku { position:relative; width:min(76vw,300px); aspect-ratio:3/4.1; transform:scale(.96); opacity:0; transition:transform .3s ease, opacity .3s ease; }
+  #sampulMushaf .buku { position:relative; width:min(88vw,360px); aspect-ratio:3/4.1; transform:scale(.96); opacity:0; transition:transform .3s ease, opacity .3s ease; } /* UKURAN BESAR (13 Des 2026, Ray): 343px di iPhone 390 — dulu max 300px */
   #sampulMushaf.muncul .buku { transform:scale(1); opacity:1; }
   #sampulMushaf .halaman { position:absolute; inset:0; border-radius:6px 14px 14px 6px; background:linear-gradient(105deg,#fffdf6,#f6efdd 70%,#efe4c8); box-shadow:0 18px 40px rgba(59,54,45,.28); border:1px solid rgba(125,116,102,.25); overflow:hidden; }
   #sampulMushaf .halaman::before { content:""; position:absolute; inset:14px; border:1px solid rgba(74,122,99,.35); border-radius:4px 10px 10px 4px; }
@@ -89,15 +89,15 @@
     <div class="buku">
       <div class="halaman" aria-hidden="true"></div>
       <div class="sampul" aria-hidden="true">
-        <!-- ORNAMEN MOZAIK MUSHAF (13 Des 2026, ganti sampul ala foto): kisi bintang delapan + bingkai ganda + medalion bintang — SVG murni, tanpa foto, tanpa kaligrafi -->
+        <!-- ORNAMEN MOZAIK MUSHAF (13 Des 2026, ganti sampul ala foto; v2: pola lebih tenang, medalion bercakram roset, pembatas judul) — SVG murni, tanpa foto, tanpa kaligrafi -->
         <svg class="ornamen" viewBox="0 0 300 410" preserveAspectRatio="none" aria-hidden="true">
           <defs>
-            <pattern id="kisiBintang" width="42" height="42" patternUnits="userSpaceOnUse">
-              <g fill="none" stroke="rgba(201,162,90,.30)" stroke-width="1">
-                <rect x="9" y="9" width="24" height="24"/>
-                <rect x="9" y="9" width="24" height="24" transform="rotate(45 21 21)"/>
+            <pattern id="kisiBintang" width="54" height="54" patternUnits="userSpaceOnUse">
+              <g fill="none" stroke="rgba(201,162,90,.18)" stroke-width="1">
+                <rect x="12" y="12" width="30" height="30"/>
+                <rect x="12" y="12" width="30" height="30" transform="rotate(45 27 27)"/>
               </g>
-              <circle cx="21" cy="21" r="2" fill="rgba(201,162,90,.30)"/>
+              <circle cx="27" cy="27" r="2" fill="rgba(201,162,90,.18)"/>
             </pattern>
             <path id="bintangKecil" d="M0 -10 L2.6 -2.6 L10 0 L2.6 2.6 L0 10 L-2.6 2.6 L-10 0 L-2.6 -2.6 Z" fill="rgba(201,162,90,.9)"/>
           </defs>
@@ -108,12 +108,27 @@
           <use href="#bintangKecil" x="278" y="22"/>
           <use href="#bintangKecil" x="22" y="388"/>
           <use href="#bintangKecil" x="278" y="388"/>
-          <g transform="translate(150 156)" fill="none" stroke="rgba(201,162,90,.85)" stroke-width="1.5">
-            <rect x="-52" y="-52" width="104" height="104"/>
-            <rect x="-52" y="-52" width="104" height="104" transform="rotate(45)"/>
-            <circle r="30" stroke-width="1"/>
-            <circle r="7" fill="rgba(201,162,90,.85)" stroke="none"/>
+          <!-- Medalion: cakram tenang + bintang delapan + roset delapan kelopak -->
+          <g transform="translate(150 150)">
+            <circle r="78" fill="#40634f"/>
+            <circle r="78" fill="none" stroke="rgba(201,162,90,.7)" stroke-width="1"/>
+            <circle r="70" fill="none" stroke="rgba(201,162,90,.35)" stroke-width="0.75"/>
+            <g fill="none" stroke="rgba(201,162,90,.9)" stroke-width="1.5">
+              <rect x="-38" y="-38" width="76" height="76"/>
+              <rect x="-38" y="-38" width="76" height="76" transform="rotate(45)"/>
+            </g>
+            <circle r="26" fill="none" stroke="rgba(201,162,90,.7)" stroke-width="1"/>
+            <g fill="rgba(201,162,90,.9)">
+              <circle cx="0" cy="-13" r="3.2"/><circle cx="9.2" cy="-9.2" r="3.2"/><circle cx="13" cy="0" r="3.2"/><circle cx="9.2" cy="9.2" r="3.2"/><circle cx="0" cy="13" r="3.2"/><circle cx="-9.2" cy="9.2" r="3.2"/><circle cx="-13" cy="0" r="3.2"/><circle cx="-9.2" cy="-9.2" r="3.2"/>
+              <circle r="5"/>
+            </g>
           </g>
+          <!-- Pembatas di atas judul -->
+          <g stroke="rgba(201,162,90,.65)" stroke-width="1">
+            <line x1="88" y1="302" x2="132" y2="302"/>
+            <line x1="168" y1="302" x2="212" y2="302"/>
+          </g>
+          <path d="M150 294 L156 302 L150 310 L144 302 Z" fill="rgba(201,162,90,.85)"/>
         </svg>
         <div class="judul">Al-Quran Daily</div>
         <div class="subjudul">Tadabbur Kata &middot; Ilmu Pagi</div>
