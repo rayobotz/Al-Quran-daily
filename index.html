@@ -69,17 +69,13 @@
   #sampulMushaf .halaman::before { content:""; position:absolute; inset:14px; border:1px solid rgba(74,122,99,.35); border-radius:4px 10px 10px 4px; }
   #sampulMushaf .halaman::after { content:""; position:absolute; left:18%; right:18%; top:0; bottom:0; background:repeating-linear-gradient(to bottom, transparent 0 22px, rgba(125,116,102,.14) 22px 23px); }
   #sampulMushaf .sampul { position:absolute; inset:0; border-radius:6px 14px 14px 6px; background:linear-gradient(150deg,#476f5b,#3a5f4b 55%,#2c4a3a); box-shadow:0 18px 40px rgba(59,54,45,.32); transform-origin:left center; backface-visibility:hidden; transition:transform .9s cubic-bezier(.65,.05,.36,1); overflow:hidden; }
-  #sampulMushaf .sampul::before { content:""; position:absolute; inset:0; background:repeating-linear-gradient(45deg, rgba(201,162,90,.10) 0 2px, transparent 2px 26px), repeating-linear-gradient(-45deg, rgba(201,162,90,.10) 0 2px, transparent 2px 26px); }
-  #sampulMushaf .sampul .bingkai { position:absolute; inset:14px; border:1.5px solid rgba(201,162,90,.75); border-radius:4px 10px 10px 4px; }
-  #sampulMushaf .sampul .bingkai::before { content:""; position:absolute; inset:6px; border:1px solid rgba(201,162,90,.45); border-radius:3px 8px 8px 3px; }
-  #sampulMushaf .medalion { position:absolute; left:50%; top:38%; width:104px; height:104px; transform:translate(-50%,-50%) rotate(45deg); border:1.5px solid rgba(201,162,90,.85); border-radius:12px; }
-  #sampulMushaf .medalion::before { content:""; position:absolute; inset:14px; border:1px solid rgba(201,162,90,.6); border-radius:8px; }
-  #sampulMushaf .medalion::after { content:""; position:absolute; inset:34px; background:rgba(201,162,90,.85); border-radius:50%; }
+  #sampulMushaf .sampul svg.ornamen { position:absolute; inset:0; width:100%; height:100%; display:block; }
   #sampulMushaf .sampul .judul { position:absolute; left:0; right:0; bottom:15%; text-align:center; color:#e8d9a8; font-weight:800; letter-spacing:2.5px; font-size:15px; text-transform:uppercase; }
   #sampulMushaf .sampul .subjudul { position:absolute; left:0; right:0; bottom:9.5%; text-align:center; color:rgba(232,217,168,.75); font-size:11px; letter-spacing:1.6px; }
   #sampulMushaf.buka .sampul { transform:rotateY(-180deg); }
   #sampulMushaf .petunjuk { font-size:12.5px; color:#a89d85; letter-spacing:1.2px; opacity:0; transition:opacity .3s ease; }
-  #sampulMushaf.muncul .petunjuk { opacity:1; }
+  #sampulMushaf.muncul .petunjuk { opacity:1; animation:denyut-petunjuk 2.6s ease-in-out infinite; }
+  @keyframes denyut-petunjuk { 0%,100% { opacity:.55; } 50% { opacity:1; } }
   #sampulMushaf.hilang { opacity:0; pointer-events:none; transition:opacity .3s ease; }
   @media (prefers-reduced-motion: reduce) {
     #sampulMushaf .buku, #sampulMushaf .sampul, #sampulMushaf .petunjuk { transition:none !important; }
@@ -93,23 +89,48 @@
     <div class="buku">
       <div class="halaman" aria-hidden="true"></div>
       <div class="sampul" aria-hidden="true">
-        <div class="bingkai"></div>
-        <div class="medalion"></div>
+        <!-- ORNAMEN MOZAIK MUSHAF (13 Des 2026, ganti sampul ala foto): kisi bintang delapan + bingkai ganda + medalion bintang — SVG murni, tanpa foto, tanpa kaligrafi -->
+        <svg class="ornamen" viewBox="0 0 300 410" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <pattern id="kisiBintang" width="42" height="42" patternUnits="userSpaceOnUse">
+              <g fill="none" stroke="rgba(201,162,90,.30)" stroke-width="1">
+                <rect x="9" y="9" width="24" height="24"/>
+                <rect x="9" y="9" width="24" height="24" transform="rotate(45 21 21)"/>
+              </g>
+              <circle cx="21" cy="21" r="2" fill="rgba(201,162,90,.30)"/>
+            </pattern>
+            <path id="bintangKecil" d="M0 -10 L2.6 -2.6 L10 0 L2.6 2.6 L0 10 L-2.6 2.6 L-10 0 L-2.6 -2.6 Z" fill="rgba(201,162,90,.9)"/>
+          </defs>
+          <rect width="300" height="410" fill="url(#kisiBintang)"/>
+          <rect x="14" y="14" width="272" height="382" fill="none" stroke="rgba(201,162,90,.8)" stroke-width="1.5"/>
+          <rect x="22" y="22" width="256" height="366" fill="none" stroke="rgba(201,162,90,.45)" stroke-width="1"/>
+          <use href="#bintangKecil" x="22" y="22"/>
+          <use href="#bintangKecil" x="278" y="22"/>
+          <use href="#bintangKecil" x="22" y="388"/>
+          <use href="#bintangKecil" x="278" y="388"/>
+          <g transform="translate(150 156)" fill="none" stroke="rgba(201,162,90,.85)" stroke-width="1.5">
+            <rect x="-52" y="-52" width="104" height="104"/>
+            <rect x="-52" y="-52" width="104" height="104" transform="rotate(45)"/>
+            <circle r="30" stroke-width="1"/>
+            <circle r="7" fill="rgba(201,162,90,.85)" stroke="none"/>
+          </g>
+        </svg>
         <div class="judul">Al-Quran Daily</div>
         <div class="subjudul">Tadabbur Kata &middot; Ilmu Pagi</div>
       </div>
     </div>
-    <div class="petunjuk">Ketuk di mana saja untuk lanjut</div>
+    <div class="petunjuk">Ketuk untuk membuka</div>
   </div>
 </div>
 
 <script>
-/* SAMPUL MUSHAF — GERAKAN BUKA (13 Des 2026): sekali per sesi; ketuk = lewati; reduced-motion = langsung beranda */
+/* SAMPUL MUSHAF — GERAKAN BUKA (13 Des 2026; perilaku diubah: sampul DIAM tertutup menunggu ketukan Ray, TIDAK membuka otomatis):
+   sekali per sesi; ketuk = buka (rotateY) lalu overlay hilang; reduced-motion = langsung beranda */
 (function () {
   var KUNCI = 'aqd:sampul-dilihat';
   var sampul = document.getElementById('sampulMushaf');
   if (!sampul) return;
-  var selesai = false;
+  var selesai = false, membuka = false;
   function sudahDilihat() {
     try { return window.sessionStorage && sessionStorage.getItem(KUNCI) === '1'; } catch (e) { return false; }
   }
@@ -125,16 +146,19 @@
     sampul.classList.add('hilang');
     setTimeout(hapus, 320);
   }
+  function buka() {
+    if (selesai || membuka) return; membuka = true;
+    sampul.classList.add('buka');
+    setTimeout(tutup, 950); /* setelah rotateY .9s selesai */
+    setTimeout(hapus, 2600); /* pengaman: hanya berlaku SETELAH buka dimulai — sampul yang diam menunggu ketukan tidak boleh terhapus timer */
+  }
   var kurangiGerak = false;
   try { kurangiGerak = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
   if (sudahDilihat() || kurangiGerak) { hapus(); return; }
-  sampul.addEventListener('click', tutup);
+  sampul.addEventListener('click', buka);
   requestAnimationFrame(function () {
     sampul.classList.add('muncul');
-    setTimeout(function () { sampul.classList.add('buka'); }, 380);
-    setTimeout(tutup, 1450);
   });
-  setTimeout(hapus, 2600); /* pengaman: overlay tidak boleh menahan lebih dari ±2,6 dtk apa pun yang terjadi */
 })();
 </script>
 <div class="wrap">
