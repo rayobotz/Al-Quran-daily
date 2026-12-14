@@ -18,7 +18,6 @@
   .area-tombol { margin-top:12px; margin-bottom:16px; }
   .area-tombol .tombol-baca { margin-top:0; }
   .area-tombol .tombol-ilmu { margin-bottom:2px; }
-  .tautan-tipis.bingkai-tazhib { padding:10px 12px; }
   header .kicker { font-size:12px; letter-spacing:2.5px; font-weight:800; color:#4a7a63; text-transform:uppercase; margin-top:24px; }
   header h1 { font-size:30px; font-weight:800; margin-top:8px; line-height:1.35; }
   header .tagline { font-size:15.5px; color:#7d7466; margin-top:10px; line-height:1.7; }
@@ -52,10 +51,13 @@
   /* TOMBOL ILMU PAGI (13 Des 2026): aksi kedua di bawah tombol utama — gaya sekunder (garis), bukan duplikat bilah bawah */
   .tombol-ilmu { display:block; text-align:center; background:#ffffff; color:#3a5f4b; font-weight:800; font-size:16px; padding:13px; border-radius:16px; text-decoration:none; margin-top:10px; border:1.5px solid rgba(74,122,99,.55); box-shadow:0 2px 8px rgba(59,54,45,.05); }
   .tombol-ilmu:active { background:rgba(74,122,99,.10); }
-  /* BAGIAN 2 — TAUTAN TIPIS: pintu ringkas ke halaman yang tidak masuk bagian di atas */
-  .tautan-tipis { text-align:center; font-size:13px; color:#a89d85; margin-bottom:4px; }
-  .tautan-tipis a { color:#7d7466; text-decoration:none; font-weight:700; }
-  .tautan-tipis a:hover { text-decoration:underline; }
+  /* BAGIAN 2 — DAFTAR ISI (14 Des 2026, Ray: paragraf tautan kecil 13px terlihat amatiran): menu daftar isi — baris-baris pintu ke ruangan yang tidak masuk bilah bawah, huruf 16px yang terbaca, tiap baris bisa diketuk penuh. Motif wajik emas (CSS murni), tanpa bintang. */
+  .daftar-isi { padding:4px 16px 8px; margin-bottom:4px; }
+  .daftar-isi .di-judul { text-align:center; font-size:11px; letter-spacing:2.5px; font-weight:800; text-transform:uppercase; color:#4a7a63; padding:10px 0 4px; }
+  .daftar-isi a { display:flex; align-items:center; gap:12px; text-decoration:none; color:#3b362d; font-size:16px; font-weight:700; padding:13px 2px; border-top:1px solid rgba(125,116,102,.18); }
+  .daftar-isi a .di-wajik { width:8px; height:8px; background:#c9a25a; transform:rotate(45deg); flex:none; margin-left:4px; }
+  .daftar-isi a .di-panah { margin-left:auto; color:#4a7a63; font-size:19px; font-weight:800; line-height:1; }
+  .daftar-isi a:active { background:rgba(74,122,99,.08); }
 </style>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -171,8 +173,16 @@
   </div>
   </section>
 
-  <!-- BAGIAN 3 — TAUTAN TIPIS: Asmaul Husna, Histori, Kategori — halamannya tetap utuh, hanya pintunya yang ringkas. -->
-  <p class="tautan-tipis bingkai-tazhib"><a href="asmaul-husna.html">Asmaul Husna</a> &middot; <a href="histori.html">Histori Bacaan</a> &middot; <a href="kategori.html">Kategori Kehidupan</a> &middot; <a href="shalat.html">Bacaan Shalat</a> &middot; <a href="doa.html">Doa Harian</a> &middot; <a href="tuntunan-shalat.html">Tuntunan Shalat</a></p>
+  <!-- BAGIAN 3 — DAFTAR ISI (14 Des 2026): pintu ke 6 ruangan yang tidak masuk bilah bawah — daftar isi mushaf, bukan paragraf tautan kecil. -->
+  <nav class="daftar-isi bingkai-tazhib" aria-label="Daftar isi">
+    <div class="di-judul">Daftar Isi</div>
+    <a href="asmaul-husna.html"><span class="di-wajik"></span>Asmaul Husna<span class="di-panah">›</span></a>
+    <a href="histori.html"><span class="di-wajik"></span>Histori Bacaan<span class="di-panah">›</span></a>
+    <a href="kategori.html"><span class="di-wajik"></span>Kategori Kehidupan<span class="di-panah">›</span></a>
+    <a href="shalat.html"><span class="di-wajik"></span>Bacaan Shalat<span class="di-panah">›</span></a>
+    <a href="doa.html"><span class="di-wajik"></span>Doa Harian<span class="di-panah">›</span></a>
+    <a href="tuntunan-shalat.html"><span class="di-wajik"></span>Tuntunan Shalat<span class="di-panah">›</span></a>
+  </nav>
 
   <footer>Teks Arab dan terjemahan ayat dari quran.com (terjemahan Kemenag RI).<div style="border-top:1px solid rgba(125,116,102,.25); margin-top:14px; padding-top:12px; font-size:13px; color:#a29885; text-align:center;">&copy; 2026 Al-Quran Daily &middot; Dibuat oleh Ray Obotz</div></footer>
 </div>
