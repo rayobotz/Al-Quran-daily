@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ilmu Pagi — Hati yang Diteguhkan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Nunito',sans-serif; background:#f8f5ec; color:#3b362d; font-size:16.5px; min-height:100vh; padding:28px 16px 118px; }
+  .wrap { max-width:520px; margin:0 auto; }
+  header { text-align:center; margin-bottom:26px; }
+  header .kicker { font-size:12px; letter-spacing:2.5px; font-weight:800; color:#4a7a63; text-transform:uppercase; }
+  header h1 { font-size:25px; font-weight:800; margin-top:6px; line-height:1.35; }
+  header p { font-size:14px; color:#7d7466; margin-top:6px; line-height:1.65; }
+  .chip { display:inline-block; background:#edf2ec; color:#3a5f4b; font-weight:800; font-size:12px; letter-spacing:1.2px; text-transform:uppercase; padding:6px 14px; border-radius:999px; margin:10px 3px 0; }
+  .card { background:#ffffff; border-radius:24px; padding:26px 20px; box-shadow:0 2px 16px rgba(59,54,45,.055); margin-bottom:20px; }
+  .ayah { direction:rtl; text-align:center; font-family:'Amiri Quran','Amiri',serif; font-size:34px; line-height:2.35; }
+  .kutipan { direction:rtl; text-align:center; font-family:'Amiri Quran','Amiri',serif; font-size:24px; line-height:2.1; margin:4px 0 6px; }
+  .ayahnum { font-size:11.5px; letter-spacing:1.5px; font-weight:800; color:#4a7a63; text-transform:uppercase; text-align:center; margin-bottom:10px; }
+  .terjemah { font-size:16px; line-height:1.7; text-align:center; }
+  .terjemah .lbl { display:block; font-size:11.5px; letter-spacing:1.5px; font-weight:800; color:#4a7a63; text-transform:uppercase; margin-bottom:10px; }
+  .isi { font-size:16px; line-height:1.75; text-align:left; }
+  .isi .lbl { display:block; font-size:11.5px; letter-spacing:1.5px; font-weight:800; color:#4a7a63; text-transform:uppercase; margin-bottom:10px; }
+  .sumber { font-size:13.5px; line-height:1.75; color:#5c5546; text-align:left; }
+  .sumber li { margin-bottom:9px; margin-left:18px; }
+  .kembali { display:inline-block; text-decoration:none; background:#edf2ec; color:#3a5f4b; font-weight:800; font-size:13.5px; padding:9px 18px; border-radius:999px; }
+  .kembali-wrap { text-align:center; margin-bottom:20px; }
+  footer { text-align:center; font-size:12px; color:#a89d85; line-height:1.7; margin-top:10px; }
+  @keyframes rise { from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+  header, .card, .kembali-wrap, footer { animation:rise .42s cubic-bezier(.22,.61,.36,1) both; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+  }
+</style>
+<style>
+  /* ILUMINASI TAZHIB (13 Des 2026, Ray — referensi iluminasi mushaf klasik): pita arabesque tipis di atas judul; satu keluarga ornamen dengan sampul + beranda. Biru tua + turquoise + emas; TANPA motif runcing, TANPA kaligrafi terbaca, TANPA foto. */
+  .pita-tazhib { text-align:center; margin:0 0 16px; }
+  .pita-tazhib svg { width:min(100%,340px); height:26px; display:inline-block; }
+  .bingkai-tazhib { border:1px solid rgba(201,162,90,.9); outline:1px solid rgba(29,58,95,.55); outline-offset:3px; border-radius:14px; background-color:#ffffff; box-shadow:inset 0 0 0 3px #ffffff, inset 0 0 0 4px rgba(42,143,138,.30); padding:14px; }
+</style>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  /* BILAH NAVIGASI BAWAH (13 Des 2026) */
+  .navbawah { position:fixed; left:0; right:0; bottom:0; z-index:60; display:flex; justify-content:space-around; align-items:stretch; background:rgba(255,255,255,.97); border-top:1px solid rgba(125,116,102,.28); box-shadow:0 -2px 14px rgba(59,54,45,.06); padding:6px 4px calc(8px + env(safe-area-inset-bottom, 0px)); }
+  .navbawah a { display:flex; flex-direction:column; align-items:center; gap:3px; flex:1; min-width:0; text-decoration:none; color:#7d7466; font-size:11px; font-weight:700; line-height:1.2; padding:6px 2px 4px; border-radius:12px; }
+  .navbawah a svg { width:22px; height:22px; }
+  .navbawah a.aktif { color:#3a5f4b; background:rgba(74,122,99,.12); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="pita-tazhib" aria-hidden="true"><svg viewBox="0 0 520 30" aria-hidden="true"><line x1="16" y1="15" x2="208" y2="15" stroke="#c9a25a" stroke-width="1"/><line x1="312" y1="15" x2="504" y2="15" stroke="#c9a25a" stroke-width="1"/><g transform="translate(150 15) rotate(-25) scale(0.62)"><path d="M0 0 C 5 -9 15 -13 20 -13 C 15 -3 7 1 0 0 Z" fill="#2a8f8a" stroke="#c9a25a" stroke-width="0.7"/></g><g transform="translate(370 15) rotate(205) scale(0.62)"><path d="M0 0 C 5 -9 15 -13 20 -13 C 15 -3 7 1 0 0 Z" fill="#6fb3ab" stroke="#c9a25a" stroke-width="0.7"/></g><circle cx="224" cy="15" r="1.9" fill="#c9a25a"/><circle cx="296" cy="15" r="1.9" fill="#c9a25a"/><circle cx="120" cy="15" r="1.5" fill="#c9a25a"/><circle cx="400" cy="15" r="1.5" fill="#c9a25a"/><path d="M260 3 C 269 9 273 13 273 19 C 273 25 267 28 260 28 C 253 28 247 25 247 19 C 247 13 251 9 260 3 Z" fill="none" stroke="#c9a25a" stroke-width="1.1"/><path d="M260 7 C 266 11 269 14 269 19 C 269 23 264 25 260 25 C 256 25 251 23 251 19 C 251 14 254 11 260 7 Z" fill="none" stroke="#1d3a5f" stroke-width="0.7" opacity="0.7"/><g transform="translate(260 17)"><g transform="rotate(-90.0)"><ellipse cx="0" cy="-3.5" rx="2.0" ry="3.5" fill="#2a8f8a" stroke="#c9a25a" stroke-width="1"/></g><g transform="rotate(-18.0)"><ellipse cx="0" cy="-3.5" rx="2.0" ry="3.5" fill="#2a8f8a" stroke="#c9a25a" stroke-width="1"/></g><g transform="rotate(54.0)"><ellipse cx="0" cy="-3.5" rx="2.0" ry="3.5" fill="#2a8f8a" stroke="#c9a25a" stroke-width="1"/></g><g transform="rotate(126.0)"><ellipse cx="0" cy="-3.5" rx="2.0" ry="3.5" fill="#2a8f8a" stroke="#c9a25a" stroke-width="1"/></g><g transform="rotate(198.0)"><ellipse cx="0" cy="-3.5" rx="2.0" ry="3.5" fill="#2a8f8a" stroke="#c9a25a" stroke-width="1"/></g><circle r="1.8" fill="#e3c98f"/></g></svg></div>
+  <header>
+    <div class="kicker">Ilmu Pagi</div>
+    <h1>Hati yang Diteguhkan</h1>
+    <p>Jumat, 18 Desember 2026 · Bacaan tenang ±4 menit — ilmu agama harian yang lahir dari bacaan hari ini: Surah Al-Kahf ayat 11–15.</p>
+    <span class="chip">Petunjuk Harian</span>
+  </header>
+
+  <div class="kembali-wrap"><a class="kembali" href="bedah-kata-2026-12-18.html">← Kembali ke Tadabbur Kata</a></div>
+
+  <div class="card bingkai-tazhib">
+    <div class="ayahnum">Berawal dari Ayat Hari Ini — QS. Al-Kahf (18) Ayat 14</div>
+    <div class="ayah">وَرَبَطْنَا عَلَىٰ قُلُوبِهِمْ إِذْ قَامُوا۟ فَقَالُوا۟ رَبُّنَا رَبُّ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ لَن نَّدْعُوَا۟ مِن دُونِهِۦٓ إِلَـٰهًا ۖ لَّقَدْ قُلْنَآ إِذًا شَطَطًا</div>
+    <div class="terjemah" style="margin-top:14px;"><span class="lbl">Terjemahan (Kemenag RI)</span>“dan Kami teguhkan hati mereka ketika mereka berdiri) lalu mereka berkata, &quot;Tuhan kami adalah Tuhan langit dan bumi; kami tidak menyeru tuhan selain Dia. Sungguh, kalau kami berbuat demikian, tentu kami telah mengucapkan perkataan yang sangat jauh dari kebenaran.&quot;”</div>
+    <div class="isi" style="margin-top:16px;">
+    Bacaan hari ini, Al-Kahf ayat 11–15, mengisahkan para pemuda gua: Allah menidurkan mereka nyenyak selama ratusan tahun, lalu membangunkan mereka — dan yang paling menentukan bukan tidurnya, melainkan ayat 14: "Dan Kami teguhkan hati mereka ketika mereka berdiri." Ilmu Pagi kali ini lahir dari ayat 14: bagaimana hati diteguhkan, dan doa apa yang paling sering dibaca Nabi ﷺ untuk hatinya.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="isi"><span class="lbl">Petunjuk Harian — Hati yang Diteguhkan</span>
+    Kata yang dipakai ayat 14 adalah rabaṭnā — dari akar ra-ba-ṭa, mengikat. Allah 'mengikat' hati mereka, seperti ikatan yang membuat sesuatu tidak goyah. Bukan mereka yang tiba-tiba berani sendiri: keberanian itu datang sesudah Allah meneguhkan. Urutannya penting — Allah yang meneguhkan dulu, baru mereka berdiri dan berkata benar di hadapan raja Decyanus. Inilah pola yang berulang dalam hidup orang beriman: keteguhan bukan hadiah untuk orang yang sudah kuat, melainkan pertolongan yang datang saat seseorang memutuskan untuk berdiri.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="isi"><span class="lbl">Doa yang Paling Sering Dibaca Nabi ﷺ — Hadis Nabi ﷺ</span>
+    Nabi ﷺ sendiri — manusia yang paling teguh hatinya — justru paling sering membaca satu doa pendek untuk hatinya: "Yā muqallibal-qulūb, tsabbit qalbī 'alā dīnik" (Wahai yang membolak-balikkan hati, teguhkanlah hatiku di atas agama-Mu). Umm Salamah, istri beliau, bertanya kenapa doa itu yang paling sering dibaca. Jawab Nabi ﷺ: tidak ada satu manusia pun kecuali hatinya berada di antara dua jari dari jari-jari Allah — siapa yang Dia kehendaki, Dia teguhkan; siapa yang Dia kehendaki, Dia palingkan. Karena itu beliau juga membaca ayat: "Ya Tuhan kami, janganlah Engkau condongkan hati kami kepada kesesatan setelah Engkau berikan petunjuk kepada kami" (QS. Ali 'Imran 3:8). Hati itu berbolak-balik — dan justru karena itulah doa ini dibaca terus-menerus, bukan sekali.
+    </div>
+    <div class="terjemah" style="margin-top:14px;"><span class="lbl">Hadis — dari Umm Salamah, Jami' at-Tirmidhi no. 3522</span>يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ<br>"Wahai (Allah) yang membolak-balikkan hati, teguhkanlah hatiku di atas agama-Mu."</div>
+    <div class="isi" style="margin-top:16px;">
+    Hadis ini diriwayatkan dari Umm Salamah, tercantum dalam Jami' at-Tirmidhi no. 3522 (Kitab Doa), dan diverifikasi dari sunnah.com. Derajatnya: Hasan — at-Tirmidhi sendiri menilainya hasan (وَهَذَا حَدِيثٌ حَسَنٌ). Hadis ini juga punya jalur lain dari Aisyah, an-Nawwas bin Sam'an, Anas, Jabir, dan Abdullah bin Amr, seperti dicatat at-Tirmidhi. Cara memakainya sederhana: bacalah doa pendek ini setiap pagi — seperti doa bangun tidur minggu ini — dan bacalah lagi sebelum percakapan atau keputusan yang membuat hatimu berdebar.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="isi"><span class="lbl">Langkah Kecil Hari Ini — Satu Doa Sebelum Berbicara</span>
+    Hari ini, sebelum percakapan atau keputusan penting apa pun, berhenti sejenak dan ucapkan: "Yā muqallibal-qulūb, tsabbit qalbī 'alā dīnik." Satu kali saja, pelan-pelan, sambil mengingat bahwa hati yang kamu bawa ke percakapan itu bukan kamu yang meneguhkan sendiri — Allah yang meneguhkannya. Lalu jalanilah harimu dengan tenang.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="isi"><span class="lbl">Sumber &amp; Rujukan</span></div>
+    <ul class="sumber">
+      <li>QS. Al-Kahf (18) ayat 11–15 — teks Arab dan terjemahan Kementerian Agama RI, diverifikasi dari quran.com (terjemahan no. 33).</li>
+      <li>Tafsir Kemenag RI untuk QS. Al-Kahf ayat 11–15 — tidur nyenyak sebagai rahmat, hati yang diteguhkan, pengakuan tauhid di hadapan raja Decyanus; dibaca pada 18 Desember 2026.</li>
+      <li>Hadis dari Umm Salamah, Jami' at-Tirmidhi no. 3522 (Kitab Doa), diverifikasi dari sunnah.com. Derajat: Hasan — at-Tirmidhi sendiri menilainya hasan.</li>
+      <li>QS. Ali 'Imran (3) ayat 8 — dikutip dalam hadis di atas (Mu'adh membacakannya sesudah Nabi ﷺ bersabda); teks Arab dan terjemahan Kementerian Agama RI, diverifikasi dari quran.com (terjemahan no. 33).</li>
+    </ul>
+  </div>
+
+  <div class="kembali-wrap"><a class="kembali" href="bedah-kata-2026-12-18.html">← Kembali ke Tadabbur Kata Al-Kahf 11–15</a></div>
+
+  <footer>Teks Arab &amp; terjemahan ayat: quran.com (terjemahan Kemenag RI).<br>Hadis: sunnah.com (Jami' at-Tirmidhi no. 3522).<div style="border-top:1px solid rgba(125,116,102,.25); margin-top:14px; padding-top:12px; font-size:13px; color:#a29885; text-align:center;">&copy; 2026 Al-Quran Daily &middot; Dibuat oleh Ray Obotz</div></footer>
+</div>
+<nav class="navbawah" aria-label="Navigasi utama">
+  <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Beranda</a>
+  <a href="bedah-kata-2026-12-18.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>Tadabbur Kata</a>
+  <a href="hafalan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>Hafalan</a>
+  <a href="tajwid.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>Peta Tajwid</a>
+  <a href="simpanan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>Simpanan</a>
+</nav>
+</body>
+</html>
