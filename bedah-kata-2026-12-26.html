@@ -133,7 +133,7 @@
   .sp-tutup-teks { font-size:19px; font-weight:800; color:#fdfcf4; text-shadow:0 1px 10px rgba(30,36,32,.5); line-height:1.55; max-width:440px; margin-top:auto; }
   .sp-tutup-sub { font-size:14px; color:#e9e3cf; text-shadow:0 1px 8px rgba(30,36,32,.45); line-height:1.65; max-width:440px; margin-top:10px; }
   .sp-pintu-wrap { margin-top:26px; margin-bottom:auto; display:flex; flex-direction:column; gap:12px; align-items:center; }
-  .sp-pintu { background:rgba(255,255,255,.22); background-image:linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,0) 55%); -webkit-backdrop-filter:blur(20px) saturate(1.8) brightness(1.08); backdrop-filter:blur(20px) saturate(1.8) brightness(1.08); border:1px solid rgba(255,255,255,.55); box-shadow:inset 0 1px 1px rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.25), 0 8px 24px rgba(30,45,38,.18); color:#fdfcf4; text-shadow:0 1px 6px rgba(30,36,32,.45); font-family:'Nunito',sans-serif; font-weight:800; font-size:15px; min-height:46px; min-width:250px; padding:12px 28px; border-radius:999px; cursor:pointer; transition:background .25s; }
+  .sp-pintu { background:rgba(255,255,255,.22); background-image:linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,0) 55%); -webkit-backdrop-filter:blur(20px) saturate(1.8) brightness(1.08); backdrop-filter:blur(20px) saturate(1.8) brightness(1.08); border:1px solid rgba(255,255,255,.55); box-shadow:inset 0 1px 1px rgba(255,255,255,.9), inset 0 -1px 0 rgba(255,255,255,.25), 0 8px 24px rgba(30,45,38,.18); color:#fdfcf4; text-shadow:0 1px 6px rgba(30,36,32,.45); font-family:'Nunito',sans-serif; font-weight:800; font-size:15px; min-height:46px; min-width:250px; padding:12px 28px; border-radius:999px; cursor:pointer; touch-action:manipulation; transition:background .25s; }
   .sp-pintu:active { background:rgba(255,255,255,.36); background-image:linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,0) 55%); }
   /* — Animasi panel aktif: bacaan fade+naik, latar menyusut halus — */
   @keyframes spMasuk { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
@@ -706,6 +706,17 @@ function bangunStory(){
   bMakna.onclick = ()=>{ location.href = 'makna-2026-12-26.html'; };
   const bBedah = document.createElement('button'); bBedah.className='sp-pintu'; bBedah.textContent='Tadabbur Kata Lengkap';
   bBedah.onclick = ()=>{ tutupStory(); gulirKeId('detail-2'); };
+  // Ketukan iOS (bug 27 Des 2026 — tombol panel penutup tidak bisa diketuk di iPhone):
+  // Safari iPhone kadang "memakan" klik pertama sesudah snap-scroll (ketukan dipakai
+  // menghentikan guliran, klik tidak jalan), padahal touchend tetap jalan. Jadi tombol
+  // juga merespons touchend ketukan diam (gerak <=10px); klik tetap jalan bila tidak dimakan.
+  function ketukTombol(el, aksi){
+    let sx=0, sy=0;
+    el.addEventListener('touchstart', (e)=>{ const t=e.changedTouches[0]; sx=t.clientX; sy=t.clientY; }, {passive:true});
+    el.addEventListener('touchend', (e)=>{ const t=e.changedTouches[0]; if(Math.abs(t.clientX-sx)<=10 && Math.abs(t.clientY-sy)<=10) aksi(); });
+  }
+  ketukTombol(bMakna, ()=>{ location.href = 'makna-2026-12-26.html'; });
+  ketukTombol(bBedah, ()=>{ tutupStory(); gulirKeId('detail-2'); });
   wrapT.appendChild(bMakna); wrapT.appendChild(bBedah); pT.appendChild(wrapT);
   track.appendChild(pT);
   // Panel yang menjadi aktif: tandai animasi + kemajuan, hentikan ayat panel
