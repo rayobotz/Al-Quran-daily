@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ilmu Pagi — Allah yang Mengatur Segala Urusan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Nunito',sans-serif; background:#f8f5ec; color:#3b362d; font-size:16.5px; min-height:100vh; padding:28px 16px 118px; }
+  .wrap { max-width:520px; margin:0 auto; }
+  header { text-align:center; margin-bottom:26px; }
+  header .kicker { font-size:12px; letter-spacing:2.5px; font-weight:800; color:#4a7a63; text-transform:uppercase; }
+  header h1 { font-size:25px; font-weight:800; margin-top:6px; line-height:1.35; }
+  header p { font-size:14px; color:#7d7466; margin-top:6px; line-height:1.65; }
+  .chip { display:inline-block; background:#edf2ec; color:#3a5f4b; font-weight:800; font-size:12px; letter-spacing:1.2px; text-transform:uppercase; padding:6px 14px; border-radius:999px; margin:10px 3px 0; }
+  .card { background:#ffffff; border-radius:24px; padding:26px 20px; box-shadow:0 2px 16px rgba(59,54,45,.055); margin-bottom:20px; }
+  .ayah { direction:rtl; text-align:center; font-family:'Amiri Quran','Amiri',serif; font-size:34px; line-height:2.35; }
+  .kutipan { direction:rtl; text-align:center; font-family:'Amiri Quran','Amiri',serif; font-size:24px; line-height:2.1; margin:4px 0 6px; }
+  .ayahnum { font-size:11.5px; letter-spacing:1.5px; font-weight:800; color:#4a7a63; text-transform:uppercase; text-align:center; margin-bottom:10px; }
+  .terjemah { font-size:16px; line-height:1.7; text-align:center; }
+  .terjemah .lbl { display:block; font-size:11.5px; letter-spacing:1.5px; font-weight:800; color:#4a7a63; text-transform:uppercase; margin-bottom:10px; }
+  .isi { font-size:16px; line-height:1.75; text-align:left; }
+  .isi .lbl { display:block; font-size:11.5px; letter-spacing:1.5px; font-weight:800; color:#4a7a63; text-transform:uppercase; margin-bottom:10px; }
+  .sumber { font-size:13.5px; line-height:1.75; color:#5c5546; text-align:left; }
+  .sumber li { margin-bottom:9px; margin-left:18px; }
+  .kembali { display:inline-block; text-decoration:none; background:#edf2ec; color:#3a5f4b; font-weight:800; font-size:13.5px; padding:9px 18px; border-radius:999px; }
+  .kembali-wrap { text-align:center; margin-bottom:20px; }
+  footer { text-align:center; font-size:12px; color:#a89d85; line-height:1.7; margin-top:10px; }
+  @keyframes rise { from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+  header, .card, .kembali-wrap, footer { animation:rise .42s cubic-bezier(.22,.61,.36,1) both; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+  }
+</style>
+<style>
+  /* ILUMINASI TAZHIB (13 Des 2026, Ray — referensi iluminasi mushaf klasik): pita arabesque tipis di atas judul; satu keluarga ornamen dengan sampul + beranda. Biru tua + turquoise + emas; TANPA motif runcing, TANPA kaligrafi terbaca, TANPA foto. */
+  .pita-tazhib { text-align:center; margin:0 0 16px; }
+  .pita-tazhib svg { width:min(100%,340px); height:26px; display:inline-block; }
+  .bingkai-tazhib { border:1px solid rgba(201,162,90,.9); outline:1px solid rgba(29,58,95,.55); outline-offset:3px; border-radius:14px; background-color:#ffffff; box-shadow:inset 0 0 0 3px #ffffff, inset 0 0 0 4px rgba(42,143,138,.30); padding:14px; }
+</style>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  /* BILAH NAVIGASI BAWAH (13 Des 2026) */
+  .navbawah { position:fixed; left:0; right:0; bottom:0; z-index:60; display:flex; justify-content:space-around; align-items:stretch; background:rgba(255,255,255,.97); border-top:1px solid rgba(125,116,102,.28); box-shadow:0 -2px 14px rgba(59,54,45,.06); padding:6px 4px calc(8px + env(safe-area-inset-bottom, 0px)); }
+  .navbawah a { display:flex; flex-direction:column; align-items:center; gap:3px; flex:1; min-width:0; text-decoration:none; color:#7d7466; font-size:11px; font-weight:700; line-height:1.2; padding:6px 2px 4px; border-radius:12px; }
+  .navbawah a svg { width:22px; height:22px; }
+  .navbawah a.aktif { color:#3a5f4b; background:rgba(74,122,99,.12); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="pita-tazhib" aria-hidden="true"><svg viewBox="0 0 520 30" aria-hidden="true"><line x1="16" y1="15" x2="208" y2="15" stroke="#c9a25a" stroke-width="1"/><line x1="312" y1="15" x2="504" y2="15" stroke="#c9a25a" stroke-width="1"/><g transform="translate(150 15) rotate(-25) scale(0.62)"><path d="M0 0 C 5 -9 15 -13 20 -13 C 15 -3 7 1 0 0 Z" fill="#2a8f8a" stroke="#c9a25a" stroke-width="0.7"/></g><g transform="translate(370 15) rotate(205) scale(0.62)"><path d="M0 0 C 5 -9 15 -13 20 -13 C 15 -3 7 1 0 0 Z" fill="#6fb3ab" stroke="#c9a25a" stroke-width="0.7"/></g><circle cx="224" cy="15" r="1.9" fill="#c9a25a"/><circle cx="296" cy="15" r="1.9" fill="#c9a25a"/><circle cx="120" cy="15" r="1.5" fill="#c9a25a"/><circle cx="400" cy="15" r="1.5" fill="#c9a25a"/><path d="M260 3 C 269 9 273 13 273 19 C 273 25 267 28 260 28 C 253 28 247 25 247 19 C 247 13 251 9 260 3 Z" fill="none" stroke="#c9a25a" stroke-width="1.1"/><path d="M260 7 C 266 11 269 14 269 19 C 269 23 264 25 260 25 C 256 25 251 23 251 19 C 251 14 254 11 260 7 Z" fill="none" stroke="#1d3a5f" stroke-width="0.7" opacity="0.7"/><g transform="translate(260 17)"><g transform="rotate(-90.0)"><ellipse cx="0" cy="-3.5" rx="2.0" ry="3.5" fill="#2a8f8a" stroke="#c9a25a" stroke-width="1"/></g><g transform="rotate(-18.0)"><ellipse cx="0" cy="-3.5" rx="2.0" ry="3.5" fill="#2a8f8a" stroke="#c9a25a" stroke-width="1"/></g><g transform="rotate(54.0)"><ellipse cx="0" cy="-3.5" rx="2.0" ry="3.5" fill="#2a8f8a" stroke="#c9a25a" stroke-width="1"/></g><g transform="rotate(126.0)"><ellipse cx="0" cy="-3.5" rx="2.0" ry="3.5" fill="#2a8f8a" stroke="#c9a25a" stroke-width="1"/></g><g transform="rotate(198.0)"><ellipse cx="0" cy="-3.5" rx="2.0" ry="3.5" fill="#2a8f8a" stroke="#c9a25a" stroke-width="1"/></g><circle r="1.8" fill="#e3c98f"/></g></svg></div>
+  <header>
+    <div class="kicker">Ilmu Pagi</div>
+    <h1>Allah yang Mengatur Segala Urusan</h1>
+    <p>Selasa, 29 Desember 2026 · Bacaan tenang ±4 menit — ilmu agama harian yang lahir dari bacaan hari ini: Surah As-Sajdah ayat 4–5.</p>
+    <span class="chip">Petunjuk Harian</span>
+  </header>
+
+  <div class="kembali-wrap"><a class="kembali" href="bedah-kata-2026-12-29.html">← Kembali ke Tadabbur Kata</a></div>
+
+  <div class="card bingkai-tazhib">
+    <div class="ayahnum">Berawal dari Ayat Hari Ini — QS. As-Sajdah (32) Ayat 5</div>
+    <div class="ayah">يُدَبِّرُ ٱلْأَمْرَ مِنَ ٱلسَّمَآءِ إِلَى ٱلْأَرْضِ ثُمَّ يَعْرُجُ إِلَيْهِ فِى يَوْمٍ كَانَ مِقْدَارُهُۥٓ أَلْفَ سَنَةٍ مِّمَّا تَعُدُّونَ</div>
+    <div class="terjemah" style="margin-top:14px;"><span class="lbl">Terjemahan (Kemenag RI)</span>“Dia mengatur segala urusan dari langit ke bumi, kemudian (urusan) itu naik kepada-Nya dalam satu hari yang kadarnya (lamanya) adalah seribu tahun menurut perhitunganmu.”</div>
+    <div class="isi" style="margin-top:16px;">
+    Ayat 5 hari ini dibuka dengan satu kata kerja: يُدَبِّرُ — 'Dia mengatur'. Bukan 'Dia pernah mengatur' atau 'Dia akan mengatur', melainkan bentuk sekarang yang terus berjalan: Allah mengatur segala urusan, dari langit ke bumi, lalu urusan itu naik kembali kepada-Nya. Ilmu Pagi kali ini tentang tadbir — pengaturan Allah — dan apa artinya buat kamu yang malam ini masuk shift malam dengan ujian yang makin dekat.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="isi"><span class="lbl">Petunjuk Harian — Allah yang Mengatur Segala Urusan</span>
+    Tadbir artinya pengaturan yang menyeluruh. Tafsir Kemenag menjelaskan ayat 5 ini dengan kalimat yang tegas: hanya Allah-lah yang mengurus, mengatur, mengadakan, dan melenyapkan segala yang ada di dunia ini. Segala yang terjadi sesuai dengan kehendak dan ketetapan-Nya, tidak ada satu pun yang menyimpang. Pengaturan itu dimulai dari langit hingga sampai ke bumi, kemudian urusan itu naik kembali kepada-Nya. Jadi tidak ada urusan yang 'lepas' dari genggaman-Nya — termasuk urusanmu: shift malam ini, ujian 31 Januari, dan semua yang sedang kamu khawatirkan.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="isi"><span class="lbl">Jagalah Allah, Dia Menjagamu — Hadis Nabi ﷺ</span>
+    Yang menarik, ukuran waktu Allah berbeda dengan ukuran kita. Sehari di sisi-Nya sama lamanya dengan seribu tahun menurut hitungan manusia — begitu kata ayat 5. Artinya, jawaban yang kamu tunggu mungkin sedang 'naik' dalam waktu Allah, bukan berarti tidak jalan. Al-Qur'an memberi janji yang sama di tempat lain: 'Barangsiapa bertakwa kepada Allah niscaya Dia akan membukakan jalan keluar baginya, dan Dia memberinya rezeki dari arah yang tidak disangka-sangkanya. Dan barangsiapa bertawakal kepada Allah, niscaya Allah akan mencukupkan (keperluan)nya.' (QS At-Talaq 65:2–3). Jalan keluar itu dijanjikan — waktunya di tangan Allah.
+    </div>
+    <div class="terjemah" style="margin-top:14px;"><span class="lbl">Hadis — dari Ibnu 'Abbas, Jami' at-Tirmidhi no. 2516</span>احْفَظِ اللَّهَ يَحْفَظْكَ احْفَظِ اللَّهَ تَجِدْهُ تُجَاهَكَ إِذَا سَأَلْتَ فَاسْأَلِ اللَّهَ وَإِذَا اسْتَعَنْتَ فَاسْتَعِنْ بِاللَّهِ وَاعْلَمْ أَنَّ الأُمَّةَ لَوِ اجْتَمَعَتْ عَلَى أَنْ يَنْفَعُوكَ بِشَيْءٍ لَمْ يَنْفَعُوكَ إِلاَّ بِشَيْءٍ قَدْ كَتَبَهُ اللَّهُ لَكَ وَلَوِ اجْتَمَعُوا عَلَى أَنْ يَضُرُّوكَ بِشَيْءٍ لَمْ يَضُرُّوكَ إِلاَّ بِشَيْءٍ قَدْ كَتَبَهُ اللَّهُ عَلَيْكَ رُفِعَتِ الأَقْلاَمُ وَجَفَّتِ الصُّحُفُ<br>“Jagalah Allah, niscaya Dia akan menjagamu. Jagalah Allah, niscaya kamu mendapati-Nya di hadapanmu. Jika kamu meminta, mintalah kepada Allah, dan jika kamu memohon pertolongan, mohonlah pertolongan kepada Allah. Ketahuilah, seandainya seluruh umat berkumpul untuk memberi manfaat kepadamu, mereka tidak akan mampu kecuali yang telah Allah tetapkan untukmu. Dan seandainya mereka berkumpul untuk mencelakakanmu, mereka tidak akan mampu kecuali yang telah Allah tetapkan atasmu. Pena-pena telah diangkat dan lembaran-lembaran telah kering.”</div>
+    <div class="isi" style="margin-top:16px;">
+    Hadis ini diriwayatkan dari Ibnu 'Abbas, tercantum dalam Jami' at-Tirmidhi no. 2516 (Kitab Shifat al-Qiyamah), dan diverifikasi dari sunnah.com. At-Tirmidhi menilainya hasan sahih, sedangkan Darussalam menilainya hasan — perbedaan penilaian itu dicatat apa adanya. Isinya nyambung langsung dengan ayat 5 hari ini: Allah yang mengatur segala urusan adalah Allah yang sama yang menjagamu kalau kamu menjaga perintah-Nya. 'Menjaga Allah' di sini bukan menjaga Allah — Allah tidak butuh dijaga — melainkan menjaga perintah dan larangan-Nya: salat, kejujuran, amanah di tempat kerja.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="isi"><span class="lbl">Langkah Kecil Hari Ini — Satu Kekhawatiran, Satu Serahan</span>
+    Sebelum berangkat shift malam nanti, ambil satu menit: baca As-Sajdah ayat 5 sekali dengan pelan, lalu sebutkan satu hal yang paling kamu khawatirkan hari ini — ujian, Dhera, uang, apa pun — dan ucapkan dalam hati: 'Ini urusan-Mu, ya Allah — aku kerjakan bagianku.' Bagianmu malam ini sederhana: kerja dengan baik, dan kalau sempat, baca satu halaman lagi sebelum tidur. Sisanya sudah diatur.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="isi"><span class="lbl">Sumber &amp; Rujukan</span></div>
+    <ul class="sumber">
+      <li>QS. As-Sajdah (32) ayat 4–5 — teks Arab dan terjemahan Kementerian Agama RI, diverifikasi dari quran.com (terjemahan no. 33).</li>
+      <li>Tafsir Kemenag RI untuk QS. As-Sajdah ayat 4–5 — enam masa penciptaan, pengaturan Allah dari langit ke bumi, dan sehari di sisi Allah sama dengan seribu tahun; dibaca dari siraj.id pada 29 Desember 2026.</li>
+      <li>Hadis dari Ibnu 'Abbas, Jami' at-Tirmidhi no. 2516 (Kitab Shifat al-Qiyamah), diverifikasi dari sunnah.com. Derajat: at-Tirmidhi: hasan sahih; Darussalam: Hasan.</li>
+      <li>QS. At-Talaq (65) ayat 2–3 — jalan keluar bagi orang bertakwa dan kecukupan bagi orang yang bertawakal; teks Arab dan terjemahan Kementerian Agama RI, diverifikasi dari quran.com (terjemahan no. 33).</li>
+    </ul>
+  </div>
+
+  <div class="kembali-wrap"><a class="kembali" href="bedah-kata-2026-12-29.html">← Kembali ke Tadabbur Kata As-Sajdah 4–5</a></div>
+
+  <footer>Teks Arab &amp; terjemahan ayat: quran.com (terjemahan Kemenag RI).<br>Hadis: sunnah.com (Jami' at-Tirmidhi no. 2516).<div style="border-top:1px solid rgba(125,116,102,.25); margin-top:14px; padding-top:12px; font-size:13px; color:#a29885; text-align:center;">&copy; 2026 Al-Quran Daily &middot; Dibuat oleh Ray Obotz</div></footer>
+</div>
+<nav class="navbawah" aria-label="Navigasi utama">
+  <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Beranda</a>
+  <a href="bedah-kata-2026-12-29.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>Tadabbur Kata</a>
+  <a href="hafalan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>Hafalan</a>
+  <a href="tajwid.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>Peta Tajwid</a>
+  <a href="simpanan.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>Simpanan</a>
+</nav>
+</body>
+</html>
